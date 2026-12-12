@@ -1,0 +1,11 @@
+# Secrets
+.env
+
+# Environments and caches
+venv/
+__pycache__/
+.deepeval/
+.claude/
+
+# Local vector database (rebuilt by re-adding sources)
+chroma_store/

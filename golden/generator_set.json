@@ -1,0 +1,183 @@
+[
+  {
+    "id": "gen001",
+    "video_id": "Qtl8lJwbd4g",
+    "question_type": "answerable",
+    "query": "What happens if the group manages to escape until the end of the day?",
+    "ideal_context": [
+      {"start_time": 0, "text": "BEHIND ME are ONE HUNDRED cops, and if they arrest us by the end of the day, they win half a MILLION dollars! But if we escape, they get nothing. Start the timer!"}
+    ],
+    "ideal_answer": "If the group escapes, the police get nothing.",
+    "source_timeline": "00:00–00:08",
+    "expected_behavior": "answer_from_context"
+  },
+  {
+    "id": "gen002",
+    "video_id": "Qtl8lJwbd4g",
+    "question_type": "answerable",
+    "query": "What are the two different $100,000 rewards mentioned in the middle of the video?",
+    "ideal_context": [
+      {"start_time": 164, "text": "Yeaah! She's watching this right now. Oh, yeah! For those of us who successfully survive this 12-hour police chase, unlike Darius, wins the 100,000 dollars for their moms. wooOOo! We had five suspects bail out. These guys are crafty. They're sneaky. They're unpredictable. All intel reports, anything that you see that's out of place, we need to know that. And remember, each arrest awards our department one hundred thousand dollars."}
+    ],
+    "ideal_answer": "Contestants who survive the 12-hour police chase win $100,000 for their moms, and each arrest earns the police department $100,000.",
+    "source_timeline": "02:44–03:07",
+    "expected_behavior": "answer_from_context"
+  },
+  {
+    "id": "gen003",
+    "video_id": "Qtl8lJwbd4g",
+    "question_type": "answerable",
+    "query": "How did the group end up behind the police line?",
+    "ideal_context": [
+      {"start_time": 131, "text": "I've got a plan. Follow me. I don't think the cops realize there's tunnels under the city. Ohh, my gosh. I think they're on top of us, guys. They're on top of us! Let's just keep moving. I'm currently sneaking through the sewer system underneath the city. We might be able to make a run for it once we get above ground."},
+      {"start_time": 187, "text": "Oh, we are out in the open, boys. If my logic is correct, their line literally walked over top of us while we were in the sewers. So we're already behind the line. We should be able to just run across this field. Simple as that."}
+    ],
+    "ideal_answer": "They moved through the tunnels and sewer system under the city, and the police line walked right over the top of them while they were in the sewers, so they ended up behind the line.",
+    "source_timeline": "02:11–02:27; 03:07–03:21",
+    "expected_behavior": "answer_from_context"
+  },
+  {
+    "id": "gen004",
+    "video_id": "Qtl8lJwbd4g",
+    "question_type": "answerable",
+    "query": "What did the cops fail to take from Jimmy's hidden room, and where did he put it?",
+    "ideal_context": [
+      {"start_time": 274, "text": "[suspenseful music] Oh, NOo. Wait a minute-- Oh, this is not good. This is not GOOD! Ummm... NoO hoo! They found my hidden room! Even though they found my secret room, they didn't grab this detonator. I'm putting this in my bag with the hundred thousand dollars. This is gonna come in handy later. You'll see why."}
+    ],
+    "ideal_answer": "The cops did not take the detonator. Jimmy put it in his bag with the hundred thousand dollars.",
+    "source_timeline": "04:34–04:57",
+    "expected_behavior": "answer_from_context"
+  },
+  {
+    "id": "gen005",
+    "video_id": "Qtl8lJwbd4g",
+    "question_type": "answerable",
+    "query": "What did Nolan have to do while locked inside the shed, and what would he get for it?",
+    "ideal_context": [
+      {"start_time": 455, "text": "Nolan, Nolan, we locked so many cops in the movie theater. Did you make it to the safe house? UhHh, I think we found it. There's a door. What IS this?? What is THIS?! All riiight. Wait. Okay, so this is weird. Uhh, JIMMY, I'm locked inside the building, and the door will not open. You are now locked inside that shed. This door's locked too. Nice, nice. And the reason why you're in there is because you'll have to win a 2v2 in CoD Mobile, the sponsor of this video, WHICH if you do, you will unlock some VERYY special stuff that will make it very easy for you the rest of this video. Good luck, Nolan. Win CoD Mobile or we're screweddd."}
+    ],
+    "ideal_answer": "Nolan had to win a 2v2 in CoD Mobile, the sponsor of the video. Winning would unlock very special stuff that would make the rest of the video very easy.",
+    "source_timeline": "07:35–08:13",
+    "expected_behavior": "answer_from_context"
+  },
+  {
+    "id": "gen006",
+    "video_id": "Qtl8lJwbd4g",
+    "question_type": "answerable",
+    "query": "What gear did they find, and what does the UAV let them see?",
+    "ideal_context": [
+      {"start_time": 601, "text": "What even is-- Binoculars?? WHAT?! These are night vision goggles! It's a ghillie suit. I'm gonna blend in anywhere I want to. Okay, what else do we got here? We got SMOKE grenades? What IS this?? It's a UAV. You can see exactly where everybody is. Tareq and Darius are in jail. Dude, this is SOOo OP."}
+    ],
+    "ideal_answer": "They found night vision goggles, a ghillie suit and smoke grenades, plus a UAV that shows exactly where everybody is, including that Tareq and Darius are in jail.",
+    "source_timeline": "10:01–10:25",
+    "expected_behavior": "answer_from_context"
+  },
+  {
+    "id": "gen007",
+    "video_id": "Qtl8lJwbd4g",
+    "question_type": "answerable",
+    "query": "How much time was left in the challenge when they reached the jail cells?",
+    "ideal_context": [
+      {"start_time": 880, "text": "What do you see? It looks empty. I can see the jail cells down the hall. It's only been like, what, ten hours for you? If YOU don't be be quiet!! ...fine, but that's okay-- You just got in here! ShhH! I just heard Darius. hee heE! He's awake, he's awake!! I heard DARIUS! By the way... Yeah? there's now two hours left in the challenge. We're that close?? Oh my gosh... Yeah."}
+    ],
+    "ideal_answer": "There were two hours left in the challenge.",
+    "source_timeline": "14:52–14:56",
+    "expected_behavior": "answer_from_context"
+  },
+  {
+    "id": "gen008",
+    "video_id": "Qtl8lJwbd4g",
+    "question_type": "answerable",
+    "query": "What happened to the cops who chased the people in black into the movie theater?",
+    "ideal_context": [
+      {"start_time": 426, "text": "Guyss!! Come on in! Over here!! Hey! STATE POLICE! You need to STOPP! Hold ON. Everybody's got a backpack and is wearing all black. They're running to the movieee theaterrrr. We need more BACKUP! State Police, DON'T MOOoVE! Where did they go? THEY'RE IN HERE! But what the cops don't realize is that there's one way in and no way out. He's locking the door! Knowing that the cops are gonna be trapped for the next few hours,"}
+    ],
+    "ideal_answer": "The theater had one way in and no way out, and the door was locked behind the cops, so they were trapped inside for the next few hours.",
+    "source_timeline": "07:06–07:35",
+    "expected_behavior": "answer_from_context"
+  },
+  {
+    "id": "gen009",
+    "video_id": "Qtl8lJwbd4g",
+    "question_type": "answerable",
+    "query": "How did Alison avoid being caught?",
+    "ideal_context": [
+      {"start_time": 1015, "text": "Let's form a skirmish line right here. We're gonna walk towards those buildings. Nolan, Jimmy, do you copy? Yeah, Alison, is that youuu?? Yeah, guys, I... I found a hole. Wait, they didn't catch you? That's cluuutch. Come meet us at the containers. HURRY! The cops are coming. Okay, I'm halfway there."}
+    ],
+    "ideal_answer": "Alison found a hole, which let her get away, and she was told to meet the others at the containers.",
+    "source_timeline": "16:55–17:10",
+    "expected_behavior": "answer_from_context"
+  },
+  {
+    "id": "gen010",
+    "video_id": "Qtl8lJwbd4g",
+    "question_type": "answerable",
+    "query": "What book is promoted at the end of the video, and what is the giveaway?",
+    "ideal_context": [
+      {"start_time": 1194, "text": "This is The Most Dangerous Games, which is a brand-new book that I co-authored with James Patterson. I know this might sound weird 'cuz a lot of you might not read books, but I promise, if you've ever enjoyed a MrBeast video, you'll actually reallyyy enjoy this book. One hundred contestants go through the most dangerous games ALL around the world, with some of the highest stakes to compete for a billion dollars and to save humanity. And starting September 1st, if you buy the book and enter, we're going to give one person one MILLION dollars!"}
+    ],
+    "ideal_answer": "The book is The Most Dangerous Games, co-authored with James Patterson. Starting September 1st, if you buy the book and enter, one person will be given one million dollars.",
+    "source_timeline": "19:54–20:15",
+    "expected_behavior": "answer_from_context"
+  },
+  {
+    "id": "gen011",
+    "video_id": "Qtl8lJwbd4g",
+    "question_type": "unanswerable",
+    "query": "What movie was playing in the movie theater?",
+    "ideal_context": [
+      {"start_time": 426, "text": "Guyss!! Come on in! Over here!! Hey! STATE POLICE! You need to STOPP! Hold ON. Everybody's got a backpack and is wearing all black. They're running to the movieee theaterrrr. We need more BACKUP! State Police, DON'T MOOoVE! Where did they go? THEY'RE IN HERE! But what the cops don't realize is that there's one way in and no way out. He's locking the door! Knowing that the cops are gonna be trapped for the next few hours,"}
+    ],
+    "ideal_answer": "The context does not say what movie was playing in the theater.",
+    "source_timeline": null,
+    "expected_behavior": "refuse_not_in_context"
+  },
+  {
+    "id": "gen012",
+    "video_id": "Qtl8lJwbd4g",
+    "question_type": "unanswerable",
+    "query": "How much money did Jimmy spend building the hidden room at the school?",
+    "ideal_context": [
+      {"start_time": 260, "text": "Shut uppp. The reason I've been trying to get to the school is because I have a hidden room planned here that they're NEVER gonna find. [suspenseful music] Oh, NOo. Wait a minute-- Oh, this is not good. This is not GOOD! Ummm... NoO hoo! They found my hidden room!"}
+    ],
+    "ideal_answer": "The context does not say how much the hidden room cost.",
+    "source_timeline": null,
+    "expected_behavior": "refuse_not_in_context"
+  },
+  {
+    "id": "gen013",
+    "video_id": "Qtl8lJwbd4g",
+    "question_type": "unanswerable",
+    "query": "What brand is the UAV they found?",
+    "ideal_context": [
+      {"start_time": 601, "text": "What even is-- Binoculars?? WHAT?! These are night vision goggles! It's a ghillie suit. I'm gonna blend in anywhere I want to. Okay, what else do we got here? We got SMOKE grenades? What IS this?? It's a UAV. You can see exactly where everybody is. Tareq and Darius are in jail. Dude, this is SOOo OP."}
+    ],
+    "ideal_answer": "The context does not say what brand the UAV is.",
+    "source_timeline": null,
+    "expected_behavior": "refuse_not_in_context"
+  },
+  {
+    "id": "gen014",
+    "video_id": "Qtl8lJwbd4g",
+    "question_type": "unanswerable",
+    "query": "What was the final score of Nolan's 2v2 match?",
+    "ideal_context": [
+      {"start_time": 547, "text": "Just scan this QR code or click the link in the description to download Call of Duty Mobile today. yesSS! See that? VICtory! Thanks to CoD Mobile, I can get in here now because the codeeee, it says, is zero, zero, zero. I probably should have been able to just guess that. Let's see what's inside."}
+    ],
+    "ideal_answer": "The context does not give the score of the match.",
+    "source_timeline": null,
+    "expected_behavior": "refuse_not_in_context"
+  },
+  {
+    "id": "gen015",
+    "video_id": "Qtl8lJwbd4g",
+    "question_type": "unanswerable",
+    "query": "What time of day did the challenge start?",
+    "ideal_context": [
+      {"start_time": 0, "text": "BEHIND ME are ONE HUNDRED cops, and if they arrest us by the end of the day, they win half a MILLION dollars! But if we escape, they get nothing. Start the timer! Drive, Jimmy! DRIIIVE! Get out of here!! DUDE they are RIGHT on us! DON'T WORRY GUYS!! I have a plan."}
+    ],
+    "ideal_answer": "The context does not say what time of day the challenge started.",
+    "source_timeline": null,
+    "expected_behavior": "refuse_not_in_context"
+  }
+]

@@ -1,0 +1,4 @@
+# Only needed to run the scripts in eval/
+-r requirements.txt
+deepeval
+langchain-google-genai

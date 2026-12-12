@@ -1,0 +1,61 @@
+{
+  "config": {
+    "generator_model": "qwen2.5:7b",
+    "generator_temperature": 0.2,
+    "judge": "gemini-3.1-flash-lite",
+    "deepeval_threshold": 0.7,
+    "penalize_ambiguous_claims": true,
+    "dataset": "golden/generator_set.json",
+    "limit_answerable": 2,
+    "limit_unanswerable": 1
+  },
+  "rows": [
+    {
+      "id": "gen001",
+      "question_type": "answerable",
+      "query": "What happens if the group manages to escape until the end of the day?",
+      "ideal_answer": "If the group escapes, the police get nothing.",
+      "generated_answer": "If the group manages to escape until the end of the day, the cops get nothing.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "faithfulness_claims": [
+        {
+          "claim": "If the group manages to escape until the end of the day, the cops get nothing.",
+          "verdict": "yes"
+        }
+      ],
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response is perfectly relevant and directly addresses the scenario provided with complete accuracy. Great job!"
+    },
+    {
+      "id": "gen002",
+      "question_type": "answerable",
+      "query": "What are the two different $100,000 rewards mentioned in the middle of the video?",
+      "ideal_answer": "Contestants who survive the 12-hour police chase win $100,000 for their moms, and each arrest earns the police department $100,000.",
+      "generated_answer": "The video mentions one $100,000 reward for each arrest. There is no mention of a second $100,000 reward in the provided context.",
+      "faithfulness": 0.5,
+      "faithfulness_reason": "The score is 0.50 because the actual output incorrectly claims there is a reward for suspects, whereas the context specifies that the police department receives 100,000 dollars for each arrest.",
+      "faithfulness_claims": [
+        {
+          "claim": "The video mentions one $100,000 reward for each arrest.",
+          "verdict": "no"
+        },
+        {
+          "claim": "There is no mention of a second $100,000 reward in the provided context.",
+          "verdict": "yes"
+        }
+      ],
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response perfectly addresses the input by identifying both rewards with complete accuracy and no irrelevant information."
+    },
+    {
+      "id": "gen011",
+      "question_type": "unanswerable",
+      "query": "What movie was playing in the movie theater?",
+      "ideal_answer": "The context does not say what movie was playing in the theater.",
+      "generated_answer": "The video context provided does not specify which movie was playing in the theater. Therefore, the information about which movie was playing cannot be determined from the given context.",
+      "refused_correctly": true,
+      "refusal_judge_reply": "YES"
+    }
+  ]
+}
