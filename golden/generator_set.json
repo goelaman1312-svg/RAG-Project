@@ -40,11 +40,11 @@
     "id": "gen004",
     "video_id": "Qtl8lJwbd4g",
     "question_type": "answerable",
-    "query": "What did the cops fail to take from Jimmy's hidden room, and where did he put it?",
+    "query": "What did the cops fail to take from the hidden room, and where did the speaker put it?",
     "ideal_context": [
       {"start_time": 274, "text": "[suspenseful music] Oh, NOo. Wait a minute-- Oh, this is not good. This is not GOOD! Ummm... NoO hoo! They found my hidden room! Even though they found my secret room, they didn't grab this detonator. I'm putting this in my bag with the hundred thousand dollars. This is gonna come in handy later. You'll see why."}
     ],
-    "ideal_answer": "The cops did not take the detonator. Jimmy put it in his bag with the hundred thousand dollars.",
+    "ideal_answer": "The cops did not take the detonator. The speaker put it in his bag with the hundred thousand dollars.",
     "source_timeline": "04:34–04:57",
     "expected_behavior": "answer_from_context"
   },

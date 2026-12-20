@@ -1,0 +1,118 @@
+{
+  "config": {
+    "generator_model": "qwen2.5:7b",
+    "generator_temperature": 0.2,
+    "judge": "gemini-3.1-flash-lite",
+    "top_k": 4,
+    "retrieval_threshold": 0.2,
+    "deepeval_threshold": 0.7,
+    "golden_set": "golden/golden_set.json",
+    "limit": 2
+  },
+  "rows": [
+    {
+      "id": "g001",
+      "video_id": "Qtl8lJwbd4g",
+      "query": "How many real police officers were chasing Jimmy and his four friends, and what was the prize at stake for the police?",
+      "ideal_answer": "One hundred real police officers were chasing Jimmy and his four friends. If the police arrested the group by the end of the day, they would win $500,000. If the group escaped, the police would receive nothing.",
+      "generated_answer": "According to the video context, there were ONE HUNDRED real police officers chasing Jimmy and his four friends. The prize at stake for the police was half a million dollars if they managed to arrest the suspects by the end of the day.",
+      "retrieved": [
+        {
+          "text": "BEHIND ME are ONE HUNDRED cops, and if they arrest us by  \n the end of the day, they win half a MILLION dollars! But if we escape, they get nothing. Start the timer! Drive, Jimmy! DRIIIVE! Get out of here!! DUDE they are RIGHT on us! DON'T WORRY GUYS!!  \n I have a plan. JIMMYYY! AAAHHHHH!!! We gotta get outta here! Go, GO!! Oh, my GOSHH! Let's BLOW it up! That should buy us some time! Me and my four friends just escaped  \n from one hundred real cops.",
+          "start_time": 0,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=0s",
+          "score": 0.763,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "rwaaGHHH! whaa-- UGH! You GOT me! Oh, my gosh, there are sooo many cops. With a hour and a half remaining, they have officially caught  \n all five of us. And won that HALF A MILLION DOLLARS!! ConGRATULATIONS!! wooOoOO!! YeaAHHhH! Before I go to jail… Can you do me a favor and  \n pull my book out of that bag? I'm okay with that. Yeah, it's just underneath all the money. Yeah…",
+          "start_time": 1160,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=1160s",
+          "score": 0.693,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Umm, Darius, you shouldn't be  \n apologizing to us. You should be apologizing  \n to your mom. Yeaah! She's watching this right now. Oh, yeah!  \n For those of us who successfully survive  \n this 12-hour police chase, unlike Darius, wins the 100,000 dollars for their moms. wooOOo! We had five suspects bail out. These guys are crafty.  \n They're sneaky. They're unpredictable. All intel reports, anything that you see  \n that's out of place, we need to know that. And remember, each arrest awards  \n our department one hundred thousand dollars. Oh, we are out in the open, boys.",
+          "start_time": 160,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=160s",
+          "score": 0.675,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "anything that you see  \n that's out of place, we need to know that. And remember, each arrest awards  \n our department one hundred thousand dollars. Oh, we are out in the open, boys. If my logic is correct, their line  \n literally walked over top of us while we were in the sewers. So we're already behind the line. We should be able to just  \n run across this field. Simple as that. And if we all get arrested, this video's screwed. Jimmy dropped his walkieeee!! Okay…",
+          "start_time": 180,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=180s",
+          "score": 0.675,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 38.511,
+        "generation_s": 87.126,
+        "total_s": 125.637
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately and concisely addressed both parts of your question with perfect relevance. Great job!",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.45,
+      "contextual_relevancy_reason": "The score is 0.45 because while the context contains the specific answers regarding the 'one hundred cops' and the 'half a million dollars' prize, it is heavily diluted by irrelevant dialogue such as 'Jimmy dropped his walkieeee!!' and 'Umm, Darius, you shouldn't be apologizing to us.'"
+    },
+    {
+      "id": "g002",
+      "video_id": "Qtl8lJwbd4g",
+      "query": "What preparations had Jimmy made to help the group escape from the police?",
+      "ideal_answer": "Jimmy had spent months preparing for the challenge. He set up hundreds of cameras, booby traps, and secret rooms to help the group avoid being caught by the police.",
+      "generated_answer": "Jimmy had prepared by setting up hundreds of cameras, booby traps, and secret rooms to help the group escape from the police.",
+      "retrieved": [
+        {
+          "text": "JIMMY, I beg you!  \n PLEASEEE come get me! HELLLLP! I don't-- I don't think he heard that… You want to say that-- HELLLLP!!! Jimmy, go ahead of me!  \n GO AHEAD!! GOOO, GO, goOO! NOLAN! You should drop the  \n smoke grenade! Suspects dropped a smoke bomb. Unsafe to continue pursuit. Suspects still on the run  \n in the tunnels. We MIGHT be trappeddd… They probably know where the exit is.",
+          "start_time": 940,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=940s",
+          "score": 0.705,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "BEHIND ME are ONE HUNDRED cops, and if they arrest us by  \n the end of the day, they win half a MILLION dollars! But if we escape, they get nothing. Start the timer! Drive, Jimmy! DRIIIVE! Get out of here!! DUDE they are RIGHT on us! DON'T WORRY GUYS!!  \n I have a plan. JIMMYYY! AAAHHHHH!!! We gotta get outta here! Go, GO!! Oh, my GOSHH! Let's BLOW it up! That should buy us some time! Me and my four friends just escaped  \n from one hundred real cops.",
+          "start_time": 0,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=0s",
+          "score": 0.697,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Let's BLOW it up! That should buy us some time! Me and my four friends just escaped  \n from one hundred real cops. At least for now. Good luck, everybody! They have until the end of the day  \n to arrest us. Let's GO, let's gooo! And to give us a fighting chance,  \n I spent months setting up hundreds of cameras, booby traps, and secret rooms. Let's just hope it's enough to keep us  \n from getting caught. You're under ARREST! Everyone, go to your spot! Don't get arrested. All right, guys.  \n GODSPEED!! We're gonna have to get something  \n to clear that van.",
+          "start_time": 20,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=20s",
+          "score": 0.697,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "This... is still proven to be a true test. aaAAHHH! Let me goooo! And now, entering our final minutes, Let me goooo! Guys, they caught me!! All that we have left to do... nooOO! is to outlast. All right, guys… Stop! Stop! You're under arrest. Let's go. Yeah… You'll NEVERR catch Jimmy!! The search area that we're gonna be  \n hittin' is right here. Target area. Three sixty, guys. They're right there.  \n They're riiight there. No, they're that way. They're that way!!",
+          "start_time": 1080,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=1080s",
+          "score": 0.686,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 1.184,
+        "generation_s": 3.899,
+        "total_s": 5.083
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response is perfectly relevant and directly addresses the question with all necessary details!",
+      "faithfulness": 0.0,
+      "faithfulness_reason": "The score is 0.00 because the actual output incorrectly attributes the setup of cameras, booby traps, and secret rooms to Jimmy, whereas the retrieval context explicitly states that the narrator performed these actions.",
+      "contextual_relevancy": 0.47058823529411764,
+      "contextual_relevancy_reason": "The score is 0.47 because while the context includes relevant details like 'I spent months setting up hundreds of cameras, booby traps, and secret rooms' and 'Jimmy decided to blow something up', much of the provided text consists of irrelevant situational descriptions like 'There are one hundred cops chasing the group' or 'The group consists of Jimmy and his four friends' that do not address the specific preparations made."
+    }
+  ]
+}

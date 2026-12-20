@@ -38,9 +38,9 @@ RETRIEVAL_THRESHOLD = 0.20          # similarity cutoff used by the retriever
 THRESHOLD = 0.7                     # DeepEval pass mark
 
 # Start with 1-2 while debugging. None = all answerable questions.
-LIMIT = None
+LIMIT = None  
 
-OUTPUT_PATH = "eval/results/pipeline_run1.json"
+OUTPUT_PATH = "eval/results/pipeline_run1_baseline.json"
 
 
 # ============================================================

@@ -24,7 +24,7 @@ THRESHOLD = 0.7
 LIMIT_ANSWERABLE = None
 LIMIT_UNANSWERABLE = None
 
-OUTPUT_PATH = "eval/results/gen_run1_full_baseline.json"
+OUTPUT_PATH = "eval/results/gen_run2_baseline.json"
 
 # ============================================================
 # HELPERS

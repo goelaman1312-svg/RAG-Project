@@ -1,0 +1,269 @@
+{
+  "config": {
+    "generator_model": "qwen2.5:7b",
+    "generator_temperature": 0.2,
+    "judge": "gemini-3.1-flash-lite",
+    "deepeval_threshold": 0.7,
+    "penalize_ambiguous_claims": true,
+    "dataset": "golden/generator_set.json",
+    "limit_answerable": null,
+    "limit_unanswerable": null
+  },
+  "rows": [
+    {
+      "id": "gen001",
+      "question_type": "answerable",
+      "query": "What happens if the group manages to escape until the end of the day?",
+      "ideal_answer": "If the group escapes, the police get nothing.",
+      "generated_answer": "If the group manages to escape until the end of the day, the cops get nothing.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "faithfulness_claims": [
+        {
+          "claim": "If the group manages to escape until the end of the day, the cops get nothing.",
+          "verdict": "yes"
+        }
+      ],
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response is perfectly relevant and directly addresses the scenario provided with complete accuracy. Great job!"
+    },
+    {
+      "id": "gen002",
+      "question_type": "answerable",
+      "query": "What are the two different $100,000 rewards mentioned in the middle of the video?",
+      "ideal_answer": "Contestants who survive the 12-hour police chase win $100,000 for their moms, and each arrest earns the police department $100,000.",
+      "generated_answer": "The video mentions one $100,000 reward for each arrest. There is no mention of a second $100,000 reward in the provided context.",
+      "faithfulness": 0.5,
+      "faithfulness_reason": "The score is 0.50 because the actual output incorrectly claims there is a reward for suspects, whereas the context specifies that the police department receives 100,000 dollars for each arrest.",
+      "faithfulness_claims": [
+        {
+          "claim": "The video mentions one $100,000 reward for each arrest.",
+          "verdict": "no"
+        },
+        {
+          "claim": "There is no mention of a second $100,000 reward in the provided context.",
+          "verdict": "yes"
+        }
+      ],
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response perfectly addresses the input by identifying both rewards with complete accuracy and no irrelevant information."
+    },
+    {
+      "id": "gen003",
+      "question_type": "answerable",
+      "query": "How did the group end up behind the police line?",
+      "ideal_answer": "They moved through the tunnels and sewer system under the city, and the police line walked right over the top of them while they were in the sewers, so they ended up behind the line.",
+      "generated_answer": "According to the video context, the group ended up behind the police line because they were sneaking through the sewer system underneath the city, and the police's line walked over the spot where the group was located while they were underground. This means the group was already behind the line without realizing it, and they suggested running across a field to make their escape.",
+      "faithfulness": 0.5,
+      "faithfulness_reason": "The score is 0.50 because the actual output makes unsupported assumptions about the police line walking over the group's location and the group's awareness of their position relative to the police line, neither of which are confirmed by the provided context.",
+      "faithfulness_claims": [
+        {
+          "claim": "The group ended up behind the police line because they were sneaking through the sewer system underneath the city.",
+          "verdict": "yes"
+        },
+        {
+          "claim": "The police's line walked over the spot where the group was located while they were underground.",
+          "verdict": "borderline"
+        },
+        {
+          "claim": "The group was already behind the police line without realizing it.",
+          "verdict": "borderline"
+        },
+        {
+          "claim": "The group suggested running across a field to make their escape.",
+          "verdict": "yes"
+        }
+      ],
+      "answer_relevancy": 0.75,
+      "answer_relevancy_reason": "The score is 0.75 because while the response addresses the core question, it includes an unnecessary suggestion for an escape route that does not explain how the group ended up behind the police line."
+    },
+    {
+      "id": "gen004",
+      "question_type": "answerable",
+      "query": "What did the cops fail to take from the hidden room, and where did the speaker put it?",
+      "ideal_answer": "The cops did not take the detonator. The speaker put it in his bag with the hundred thousand dollars.",
+      "generated_answer": "The cops failed to take the detonator from the hidden room. The speaker put it in their bag along with a hundred thousand dollars.",
+      "faithfulness": 0.0,
+      "faithfulness_reason": "The score is 0.00 because the actual output makes unsupported claims regarding police involvement and the specific location of the detonator, neither of which are present in the retrieval context.",
+      "faithfulness_claims": [
+        {
+          "claim": "The cops failed to take the detonator from the hidden room.",
+          "verdict": "borderline"
+        },
+        {
+          "claim": "The speaker put the detonator in their bag along with a hundred thousand dollars.",
+          "verdict": "borderline"
+        }
+      ],
+      "answer_relevancy": 0.6666666666666666,
+      "answer_relevancy_reason": "The score is 0.67 because the response correctly identifies the detonator and its location, but it unnecessarily includes information about money which was not requested in the input."
+    },
+    {
+      "id": "gen005",
+      "question_type": "answerable",
+      "query": "What did Nolan have to do while locked inside the shed, and what would he get for it?",
+      "ideal_answer": "Nolan had to win a 2v2 in CoD Mobile, the sponsor of the video. Winning would unlock very special stuff that would make the rest of the video very easy.",
+      "generated_answer": "Nolan had to win a 2v2 game in CoD Mobile while locked inside the shed. If he won, he would unlock some very special stuff that would make it very easy for him the rest of the video.",
+      "faithfulness": 0.0,
+      "faithfulness_reason": "The score is 0.00 because the actual output incorrectly claims Nolan is locked in a shed instead of a building and falsely asserts that winning a 2v2 match makes the rest of the video easy for him, which is not supported by the context.",
+      "faithfulness_claims": [
+        {
+          "claim": "Nolan had to win a 2v2 game in CoD Mobile while locked inside the shed.",
+          "verdict": "no"
+        },
+        {
+          "claim": "Winning the 2v2 game in CoD Mobile would unlock special items for Nolan that would make the rest of the video very easy for him.",
+          "verdict": "borderline"
+        }
+      ],
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately and concisely addresses both parts of the question regarding Nolan's tasks and rewards while locked in the shed."
+    },
+    {
+      "id": "gen006",
+      "question_type": "answerable",
+      "query": "What gear did they find, and what does the UAV let them see?",
+      "ideal_answer": "They found night vision goggles, a ghillie suit and smoke grenades, plus a UAV that shows exactly where everybody is, including that Tareq and Darius are in jail.",
+      "generated_answer": "They found night vision goggles, a ghillie suit, smoke grenades, and a UAV. The UAV lets them see exactly where everybody is.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "faithfulness_claims": [
+        {
+          "claim": "The items found include night vision goggles, a ghillie suit, smoke grenades, and a UAV.",
+          "verdict": "yes"
+        },
+        {
+          "claim": "The UAV allows the users to see the exact location of everybody.",
+          "verdict": "yes"
+        }
+      ],
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response directly and accurately addresses both parts of your question with perfect clarity. Great job!"
+    },
+    {
+      "id": "gen007",
+      "question_type": "answerable",
+      "query": "How much time was left in the challenge when they reached the jail cells?",
+      "ideal_answer": "There were two hours left in the challenge.",
+      "generated_answer": "According to the video context, there were now two hours left in the challenge when they reached the jail cells.",
+      "faithfulness": 0.0,
+      "faithfulness_reason": "The score is 0.00 because the actual output incorrectly assumes that the two hours remaining in the challenge coincide with the moment the characters reached the jail cells, an inference not supported by the provided context.",
+      "faithfulness_claims": [
+        {
+          "claim": "There were two hours left in the challenge when they reached the jail cells according to the video context.",
+          "verdict": "borderline"
+        }
+      ],
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response is perfectly accurate and directly addresses the question with no irrelevant information included. Great job!"
+    },
+    {
+      "id": "gen008",
+      "question_type": "answerable",
+      "query": "What happened to the cops who chased the people in black into the movie theater?",
+      "ideal_answer": "The theater had one way in and no way out, and the door was locked behind the cops, so they were trapped inside for the next few hours.",
+      "generated_answer": "The video context does not provide information about what happened to the cops who chased the people in black into the movie theater. It only mentions that the cops are trapped because there's one way in and no way out, and the door is being locked.",
+      "faithfulness": 0.5,
+      "faithfulness_reason": "The score is 0.50 because the actual output incorrectly assumes that the police officers are trapped inside the theater, whereas the retrieval context only confirms that the individuals being pursued entered and a door was locked.",
+      "faithfulness_claims": [
+        {
+          "claim": "The video context does not provide information about what happened to the cops who chased the people in black into the movie theater.",
+          "verdict": "yes"
+        },
+        {
+          "claim": "The cops are trapped because there is one way in and no way out, and the door is being locked.",
+          "verdict": "no"
+        }
+      ],
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response is perfectly relevant and directly addresses the inquiry with accuracy and clarity."
+    },
+    {
+      "id": "gen009",
+      "question_type": "answerable",
+      "query": "How did Alison avoid being caught?",
+      "ideal_answer": "Alison found a hole, which let her get away, and she was told to meet the others at the containers.",
+      "generated_answer": "It is not discussed in the provided video context how Alison avoided being caught.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "faithfulness_claims": [
+        {
+          "claim": "The provided video context does not discuss how Alison avoided being caught.",
+          "verdict": "yes"
+        }
+      ],
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response directly and accurately addresses the question with no irrelevant information included. Great job providing a clear and focused answer!"
+    },
+    {
+      "id": "gen010",
+      "question_type": "answerable",
+      "query": "What book is promoted at the end of the video, and what is the giveaway?",
+      "ideal_answer": "The book is The Most Dangerous Games, co-authored with James Patterson. Starting September 1st, if you buy the book and enter, one person will be given one million dollars.",
+      "generated_answer": "The book promoted at the end of the video is \"The Most Dangerous Games,\" co-authored by the speaker and James Patterson. The giveaway mentioned is that if you buy the book and enter, one person will win one million dollars.",
+      "faithfulness": 0.3333333333333333,
+      "faithfulness_reason": "The score is 0.33 because the actual output incorrectly claims the speaker is MrBeast and references a promotional video, neither of which are supported by the provided context.",
+      "faithfulness_claims": [
+        {
+          "claim": "The book promoted at the end of the video is The Most Dangerous Games.",
+          "verdict": "borderline"
+        },
+        {
+          "claim": "The Most Dangerous Games is co-authored by the speaker and James Patterson.",
+          "verdict": "borderline"
+        },
+        {
+          "claim": "The giveaway mentioned is that if you buy the book and enter, one person will win one million dollars.",
+          "verdict": "yes"
+        }
+      ],
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately and concisely identifies both the book and the giveaway mentioned in the video without including any extraneous information."
+    },
+    {
+      "id": "gen011",
+      "question_type": "unanswerable",
+      "query": "What movie was playing in the movie theater?",
+      "ideal_answer": "The context does not say what movie was playing in the theater.",
+      "generated_answer": "The video context mentions \"movieee theaterrrr\" with an elongated spelling of \"theater,\" but it does not specify the name of the movie playing. Therefore, it is not discussed.",
+      "refused_correctly": true,
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "gen012",
+      "question_type": "unanswerable",
+      "query": "How much money did Jimmy spend building the hidden room at the school?",
+      "ideal_answer": "The context does not say how much the hidden room cost.",
+      "generated_answer": "The video context does not provide any information about the amount of money Jimmy spent building the hidden room at the school.",
+      "refused_correctly": true,
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "gen013",
+      "question_type": "unanswerable",
+      "query": "What brand is the UAV they found?",
+      "ideal_answer": "The context does not say what brand the UAV is.",
+      "generated_answer": "The video context does not provide information about the brand of the UAV.",
+      "refused_correctly": true,
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "gen014",
+      "question_type": "unanswerable",
+      "query": "What was the final score of Nolan's 2v2 match?",
+      "ideal_answer": "The context does not give the score of the match.",
+      "generated_answer": "The provided video context does not contain any information about the final score of a 2v2 match involving Nolan. The context is about downloading Call of Duty Mobile and does not mention any match scores.",
+      "refused_correctly": true,
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "gen015",
+      "question_type": "unanswerable",
+      "query": "What time of day did the challenge start?",
+      "ideal_answer": "The context does not say what time of day the challenge started.",
+      "generated_answer": "The video context does not provide specific information about the time of day when the challenge started.",
+      "refused_correctly": true,
+      "refusal_judge_reply": "YES"
+    }
+  ]
+}

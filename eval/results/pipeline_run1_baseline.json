@@ -1,0 +1,534 @@
+{
+  "config": {
+    "generator_model": "qwen2.5:7b",
+    "generator_temperature": 0.2,
+    "judge": "gemini-3.1-flash-lite",
+    "top_k": 4,
+    "retrieval_threshold": 0.2,
+    "deepeval_threshold": 0.7,
+    "golden_set": "golden/golden_set.json",
+    "limit": null
+  },
+  "rows": [
+    {
+      "id": "g001",
+      "video_id": "Qtl8lJwbd4g",
+      "query": "How many real police officers were chasing Jimmy and his four friends, and what was the prize at stake for the police?",
+      "ideal_answer": "One hundred real police officers were chasing Jimmy and his four friends. If the police arrested the group by the end of the day, they would win $500,000. If the group escaped, the police would receive nothing.",
+      "generated_answer": "According to the video context, there were one hundred real police officers chasing Jimmy and his four friends. The prize at stake for the police was half a million dollars if they managed to arrest the suspects by the end of the day.",
+      "retrieved": [
+        {
+          "text": "BEHIND ME are ONE HUNDRED cops, and if they arrest us by  \n the end of the day, they win half a MILLION dollars! But if we escape, they get nothing. Start the timer! Drive, Jimmy! DRIIIVE! Get out of here!! DUDE they are RIGHT on us! DON'T WORRY GUYS!!  \n I have a plan. JIMMYYY! AAAHHHHH!!! We gotta get outta here! Go, GO!! Oh, my GOSHH! Let's BLOW it up! That should buy us some time! Me and my four friends just escaped  \n from one hundred real cops.",
+          "start_time": 0,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=0s",
+          "score": 0.763,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "rwaaGHHH! whaa-- UGH! You GOT me! Oh, my gosh, there are sooo many cops. With a hour and a half remaining, they have officially caught  \n all five of us. And won that HALF A MILLION DOLLARS!! ConGRATULATIONS!! wooOoOO!! YeaAHHhH! Before I go to jail… Can you do me a favor and  \n pull my book out of that bag? I'm okay with that. Yeah, it's just underneath all the money. Yeah…",
+          "start_time": 1160,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=1160s",
+          "score": 0.693,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Umm, Darius, you shouldn't be  \n apologizing to us. You should be apologizing  \n to your mom. Yeaah! She's watching this right now. Oh, yeah!  \n For those of us who successfully survive  \n this 12-hour police chase, unlike Darius, wins the 100,000 dollars for their moms. wooOOo! We had five suspects bail out. These guys are crafty.  \n They're sneaky. They're unpredictable. All intel reports, anything that you see  \n that's out of place, we need to know that. And remember, each arrest awards  \n our department one hundred thousand dollars. Oh, we are out in the open, boys.",
+          "start_time": 160,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=160s",
+          "score": 0.675,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "anything that you see  \n that's out of place, we need to know that. And remember, each arrest awards  \n our department one hundred thousand dollars. Oh, we are out in the open, boys. If my logic is correct, their line  \n literally walked over top of us while we were in the sewers. So we're already behind the line. We should be able to just  \n run across this field. Simple as that. And if we all get arrested, this video's screwed. Jimmy dropped his walkieeee!! Okay…",
+          "start_time": 180,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=180s",
+          "score": 0.675,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 4.323,
+        "generation_s": 16.361,
+        "total_s": 20.684
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately and concisely addressed both parts of your question with perfect relevance. Great job!",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.45,
+      "contextual_relevancy_reason": "The score is 0.45 because while the context contains the specific answers regarding the 'one hundred cops' and the 'half a million dollars' prize, it is heavily diluted by irrelevant dialogue such as 'Jimmy dropped his walkieeee!!' and 'Umm, Darius, you shouldn't be apologizing to us.'"
+    },
+    {
+      "id": "g002",
+      "video_id": "Qtl8lJwbd4g",
+      "query": "What preparations were made to help the group escape?",
+      "ideal_answer": "The narrator spent months preparing for the challenge. He set up hundreds of cameras, booby traps, and secret rooms to help the group avoid being caught by the police.",
+      "generated_answer": "The group made several preparations to help them escape, including setting up hundreds of cameras, booby traps, and secret rooms.",
+      "retrieved": [
+        {
+          "text": "Not good, not good. We gotta get out of here quick, 'cuz they might be waiting for us. Come ON, Nolan! I'm following you. This way. Alison sacrificed herself. Unit searching south end of the tunnel. Send units to the north end. One of the suspects in a ghillie suit! There's only ONE WAY out of that tunnel! FIND THE EXIT! GO, GOOO, GO!!!!",
+          "start_time": 980,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=980s",
+          "score": 0.68,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Let's BLOW it up! That should buy us some time! Me and my four friends just escaped  \n from one hundred real cops. At least for now. Good luck, everybody! They have until the end of the day  \n to arrest us. Let's GO, let's gooo! And to give us a fighting chance,  \n I spent months setting up hundreds of cameras, booby traps, and secret rooms. Let's just hope it's enough to keep us  \n from getting caught. You're under ARREST! Everyone, go to your spot! Don't get arrested. All right, guys.  \n GODSPEED!! We're gonna have to get something  \n to clear that van.",
+          "start_time": 20,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=20s",
+          "score": 0.678,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Let's just hope it's enough to keep us  \n from getting caught. You're under ARREST! Everyone, go to your spot! Don't get arrested. All right, guys.  \n GODSPEED!! We're gonna have to get something  \n to clear that van. I'm the LAST ONE they're gonna catch. JIMMY! Where are we goin'?! Our first destination's right up here. We should've done more  \n cardio before this. Here we go, baby. Darius hid inside a fort covered in hay, we all quickly changed our clothes… I'm gonna change starting now. All right. and Alison… We are here with the trash.",
+          "start_time": 40,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=40s",
+          "score": 0.661,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Suspects dropped a smoke bomb. Unsafe to continue pursuit. Suspects still on the run  \n in the tunnels. We MIGHT be trappeddd… They probably know where the exit is. OHh, NOO! We could be COOKED!! This could be it!! ALISON!! Did we lose her? Ohh, my God. Why did Alison stop? Not good, not good. We gotta get out of here quick, 'cuz they might be waiting for us. Come ON, Nolan! I'm following you. This way. Alison sacrificed herself.",
+          "start_time": 960,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=960s",
+          "score": 0.657,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 14.468,
+        "generation_s": 11.681,
+        "total_s": 26.149
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response directly and accurately addresses the preparations made for the group's escape without including any irrelevant information.",
+      "faithfulness": 0.0,
+      "faithfulness_reason": "The score is 0.00 because the actual output incorrectly claims there were hundreds of cameras, whereas the context only mentions the narrator set up cameras without specifying a quantity.",
+      "contextual_relevancy": 0.24,
+      "contextual_relevancy_reason": "The score is 0.24 because while the context contains relevant actions like 'setting up hundreds of cameras, booby traps, and secret rooms' and 'dropped a smoke bomb,' the vast majority of the provided text consists of irrelevant emotional commentary, pursuit updates, and commands that do not describe preparations for the escape."
+    },
+    {
+      "id": "g003",
+      "video_id": "Qtl8lJwbd4g",
+      "query": "How was Darius hiding at the beginning of the challenge, and what happened to him shortly afterward?",
+      "ideal_answer": "Darius initially hid inside a fort covered with hay. However, he was arrested by the police within approximately ten minutes of the challenge beginning.",
+      "generated_answer": "At the beginning of the challenge, Darius was hiding inside a fort covered in hay. Shortly afterward, Darius was arrested.",
+      "retrieved": [
+        {
+          "text": "Darius hid inside a fort covered in hay, we all quickly changed our clothes… I'm gonna change starting now. All right. and Alison… We are here with the trash. and before we knew it… We got the fire out! Everybody, SPLIT UP!! the cops were already on our tail. POLICE!! Tareq, we're on our way. Over and out. Okay, meet me at the market. What about these straw bales right here? That looks a little suspicious. Where we at, baby?? MrBeaAasst! This is somethin'. We're on somebody.",
+          "start_time": 60,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=60s",
+          "score": 0.733,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "To do what I'm thinking, I need to get on top of  \n a really tall building. At this point, we're halfway  \n into the challenge. You-- Just GO! Protect me!! The majority of our hideouts  \n have been exposed, and Darius has been arrested. which is why what you're about to see is my backup master plan,  \n hopefully unfolding as I intended. And it all starts with what  \n Nolan is about to do. aHEM!",
+          "start_time": 320,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=320s",
+          "score": 0.727,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "I'm currently sneaking through  \n the sewer system underneath the city. We might be able to make a run for it  \n once we get above ground. There's a safe room where  \n I left this detonator. Hopefully, the cops won't get there  \n before we do. OHh, yeeaah. OhHhh! Hey, guys. If you can hear me, they somehow found me.  \n I don't know how, They found Darius. but please, JUST RUN! Find the best hiding spot-- Umm, Darius, you shouldn't be  \n apologizing to us. You should be apologizing  \n to your mom. Yeaah! She's watching this right now. Oh, yeah!  \n For those of us who successfully survive  \n this 12-hour police chase,",
+          "start_time": 140,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=140s",
+          "score": 0.722,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "allows this TV to swap through  \n every single camera across the city. I suspect that they'll be back  \n at this school, so I need you to back up. rGHehh! OHhkay. Ohhkay… hahh… OKAyy… Nolan, I got the detonator. Okay… All right. This might be the riskiest part  \n of the entire video. To do what I'm thinking, I need to get on top of  \n a really tall building. At this point, we're halfway  \n into the challenge. You-- Just GO! Protect me!! The majority of our hideouts  \n have been exposed, and Darius has been arrested.",
+          "start_time": 300,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=300s",
+          "score": 0.711,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 3.222,
+        "generation_s": 14.335,
+        "total_s": 17.557
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately and concisely addresses both parts of the question regarding Darius's hiding method and the subsequent events.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.35294117647058826,
+      "contextual_relevancy_reason": "The score is 0.35 because while the context confirms 'Darius hid inside a fort covered in hay' and 'Darius was found by the police shortly after,' the majority of the provided text consists of irrelevant statements like 'We all quickly changed our clothes' and 'Nolan, I got the detonator' which do not address the specific details of his hiding or capture."
+    },
+    {
+      "id": "g004",
+      "video_id": "Qtl8lJwbd4g",
+      "query": "What weakness was identified in the police strategy of forming a line and sweeping through the city?",
+      "ideal_answer": "The speaker explained that if the group managed to sneak past the police line, the officers might not suspect buildings they had already searched. This could give the group an opportunity to hide or move through areas that the police believed were already clear.",
+      "generated_answer": "The weakness identified in the police strategy is that if the group can somehow sneak past the line, the police won't suspect them to be in buildings they have already searched. If there was ever a time to penetrate the line, it would be now.",
+      "retrieved": [
+        {
+          "text": "and are going and checking  \n every nook and cranny. Only weakness in that strategy, though is if we can somehow sneak  \n past the line, they're not gonna suspect us to be  \n in buildings they already searched. If there was ever a time to penetrate  \n the line, it would be now. I've got a plan.  \n Follow me. I don't think the cops realize  \n there's tunnels under the city. Ohh, my gosh.  \n I think they're… on top of us, guys.  \n They're on top of us! Let's just keep moving. I'm currently sneaking through  \n the sewer system underneath the city. We might be able to make a run for it  \n once we get above ground. There's a safe room where  \n I left this detonator. Hopefully, the cops won't get there  \n before we do.",
+          "start_time": 120,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=120s",
+          "score": 0.712,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "WHAT?! What's your name?  \n Is it Darius? rghhHHh!! AGgHHGH! LET ME GOOO! Let me GOOoOO!! Yeahh, it's only been ten minutes, and Darius has already been arrested. I see so many cops, yoOoo! They're forming a line and  \n sweeping the city. I'm officially at the market. Tareq, we're heading your way. All right, I'll be ready. A'ight, Tareq, hand me the map. They clearly formed a straight line and are going and checking  \n every nook and cranny. Only weakness in that strategy, though is if we can somehow sneak  \n past the line, they're not gonna suspect us to be  \n in buildings they already searched. If there was ever a time to penetrate  \n the line, it would be now.",
+          "start_time": 100,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=100s",
+          "score": 0.687,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Sooo I sent my doppelganger  \n to police HQ with a brilliant plan to  \n distract the cops. HONK HONK! Yeahh, let's go check it out!! Yeaahh… All right. Last chance to chicken out. Nahh, I'll just stay in the middle.  \n I feel kinda safe right here. I'll sit in the back so I can run away  \n faster than you guys. We're about to walk underneath  \n the entiiiire city. I'm gonna show you an uncut shot  \n of how long this tunnel is.",
+          "start_time": 820,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=820s",
+          "score": 0.647,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "So, we're gonna circle around here. Oh, nooo. I think they're coming. Oh, gosh… Riiight there, right thERE!  \n I see eyes! Right there in the trees. Eleven hours ago, we set out to pull off  \n the impossible. Even in a city ENTIRELY designed to  \n outsmart and outrun one hundred cops. This... is still proven to be a true test. aaAAHHH! Let me goooo! And now, entering our final minutes, Let me goooo! Guys, they caught me!! All that we have left to do... nooOO! is to outlast.",
+          "start_time": 1060,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=1060s",
+          "score": 0.645,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 1.171,
+        "generation_s": 7.298,
+        "total_s": 8.469
+      },
+      "answer_relevancy": 0.3333333333333333,
+      "answer_relevancy_reason": "The score is 0.33 because the response failed to identify the specific tactical weakness requested, instead providing vague assertions and irrelevant suggestions.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.35714285714285715,
+      "contextual_relevancy_reason": "The score is 0.36 because while the context contains relevant statements identifying that the weakness is 'if someone sneaks past the line, the police will not suspect them to be in buildings they have already searched,' the majority of the provided text consists of irrelevant dialogue about sewers, detonators, and arrests that does not address the police strategy."
+    },
+    {
+      "id": "g005",
+      "video_id": "Qtl8lJwbd4g",
+      "query": "How did the underground sewer system help the group, and what did they hope to do after passing the police line?",
+      "ideal_answer": "The sewer system allowed the group to move beneath the city while the police searched above ground. The police line passed over them while they were in the sewers, leaving them behind the line. They hoped to reach the surface and run across an open field.",
+      "generated_answer": "The underground sewer system helped the group by providing a way to move undetected beneath the city. After passing the police line, they hoped to make a run for it once they got above ground. Additionally, there was a plan to use the underground entrance into the prison from the sewer system to help Darius and Tareq escape.",
+      "retrieved": [
+        {
+          "text": "and are going and checking  \n every nook and cranny. Only weakness in that strategy, though is if we can somehow sneak  \n past the line, they're not gonna suspect us to be  \n in buildings they already searched. If there was ever a time to penetrate  \n the line, it would be now. I've got a plan.  \n Follow me. I don't think the cops realize  \n there's tunnels under the city. Ohh, my gosh.  \n I think they're… on top of us, guys.  \n They're on top of us! Let's just keep moving. I'm currently sneaking through  \n the sewer system underneath the city. We might be able to make a run for it  \n once we get above ground. There's a safe room where  \n I left this detonator. Hopefully, the cops won't get there  \n before we do.",
+          "start_time": 120,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=120s",
+          "score": 0.7,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "I'm currently sneaking through  \n the sewer system underneath the city. We might be able to make a run for it  \n once we get above ground. There's a safe room where  \n I left this detonator. Hopefully, the cops won't get there  \n before we do. OHh, yeeaah. OhHhh! Hey, guys. If you can hear me, they somehow found me.  \n I don't know how, They found Darius. but please, JUST RUN! Find the best hiding spot-- Umm, Darius, you shouldn't be  \n apologizing to us. You should be apologizing  \n to your mom. Yeaah! She's watching this right now. Oh, yeah!  \n For those of us who successfully survive  \n this 12-hour police chase,",
+          "start_time": 140,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=140s",
+          "score": 0.688,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "*lights buzzing* Dispatch, it's Nightcrawler. It's a daaang ghost town out here. Anyone else seein' anything? We'll just have to wait  \n until they slip up. Alright guys, the sewer system has an  \n underground entrance into the prison. What if we use that to help  \n Darius and Tareq escape? I'm over it. Darius, can you reach my hand? Don't go too fast.  \n Don't get caught. Power of FRIENDship! I'll see you there in five minutes.",
+          "start_time": 620,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=620s",
+          "score": 0.686,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "anything that you see  \n that's out of place, we need to know that. And remember, each arrest awards  \n our department one hundred thousand dollars. Oh, we are out in the open, boys. If my logic is correct, their line  \n literally walked over top of us while we were in the sewers. So we're already behind the line. We should be able to just  \n run across this field. Simple as that. And if we all get arrested, this video's screwed. Jimmy dropped his walkieeee!! Okay…",
+          "start_time": 180,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=180s",
+          "score": 0.666,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 0.049,
+        "generation_s": 9.534,
+        "total_s": 9.583
+      },
+      "answer_relevancy": 0.6,
+      "answer_relevancy_reason": "The score is 0.60 because the response includes extraneous details about a prison entrance plan and focuses on identifying individuals rather than addressing the specific goals the group intended to pursue after passing the police line.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.5,
+      "contextual_relevancy_reason": "The score is 0.50 because while the context confirms the group uses the sewers to 'bypass the police line' and hopes to 'reach a safe room' or 'run across the field' after, much of the provided text contains irrelevant filler like 'Jimmy dropped his walkie' or 'Darius should be apologizing to his mom' that fails to address the specific query."
+    },
+    {
+      "id": "g006",
+      "video_id": "Qtl8lJwbd4g",
+      "query": "What was the purpose of the remote that was left behind, and how could it help the group?",
+      "ideal_answer": "A remote had been left behind that allowed the television to switch between cameras positioned around the city. This gave the group a way to view different camera feeds and monitor activity across the city.",
+      "generated_answer": "The remote that was left behind allowed the TV to swap through every single camera across the city. This means that the group could potentially monitor the cameras to see if anyone was approaching or searching for them. It could help the group by giving them an advantage in surveillance, allowing them to anticipate the movements of the police or others who might be looking for them.",
+      "retrieved": [
+        {
+          "text": "Wait a minute-- Oh, this is not good. This is not GOOD! Ummm… NoO hoo! They found my hidden room! Even though they found my secret room,  \n they didn't grab this detonator. I'm putting this in my bag with  \n the hundred thousand dollars. This is gonna come in handy later.  \n You'll see why. Thankfully, the cops didn't realize  \n that this remote allows this TV to swap through  \n every single camera across the city. I suspect that they'll be back  \n at this school, so I need you to back up. rGHehh!",
+          "start_time": 280,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=280s",
+          "score": 0.658,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "I can't believe I just got away!! Shout out to Nolan,  \n I was COOKED. Okay, guys, I'm on my way over  \n the movie theater. Alison, where are you at?? Behind the movie theater. Jimmy, I SEE YOU.  \n I see you, I see youuu!! I'm behind you. OH! There you are. Ok, nice to see you again. OhH, my GOSH. You might be wondering  \n why they haven't found us. Turn the night vision off. This is what they see without a flashlight. So obviously, you guys can see everything, but it's really hard with  \n the naked eye right now.",
+          "start_time": 720,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=720s",
+          "score": 0.602,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "allows this TV to swap through  \n every single camera across the city. I suspect that they'll be back  \n at this school, so I need you to back up. rGHehh! OHhkay. Ohhkay… hahh… OKAyy… Nolan, I got the detonator. Okay… All right. This might be the riskiest part  \n of the entire video. To do what I'm thinking, I need to get on top of  \n a really tall building. At this point, we're halfway  \n into the challenge. You-- Just GO! Protect me!! The majority of our hideouts  \n have been exposed, and Darius has been arrested.",
+          "start_time": 300,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=300s",
+          "score": 0.589,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "OhH, my GOSH. You might be wondering  \n why they haven't found us. Turn the night vision off. This is what they see without a flashlight. So obviously, you guys can see everything, but it's really hard with  \n the naked eye right now. All right, Nolan, I'm with Alison.  \n How far out are you? Uhh, I have the movie theater in sight. Well, how 'bout you-- Gimme oneee second. ughH! HAHAA hA HAa haaha! HAHAa ha HA! Yes, Nolan? You see this?",
+          "start_time": 740,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=740s",
+          "score": 0.577,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 0.046,
+        "generation_s": 10.031,
+        "total_s": 10.077
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response perfectly addresses the purpose and utility of the remote, providing a clear and accurate explanation without any irrelevant information.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.1,
+      "contextual_relevancy_reason": "The score is 0.10 because while the context contains the relevant statement that 'the remote allows the TV to swap through every single camera across the city,' the vast majority of the provided text consists of irrelevant dialogue about 'the detonator,' 'hideouts,' and general character interactions that fail to address the purpose of the remote."
+    },
+    {
+      "id": "g007",
+      "video_id": "Qtl8lJwbd4g",
+      "query": "What was the plan involving more than 50 doppelgangers and the movie theater?",
+      "ideal_answer": "The plan was to send more than 50 doppelgangers to a movie theater as part of a distraction. The plan involved getting the police inside the theater and locking them in, preventing them from continuing their search as intended.",
+      "generated_answer": "The plan involving more than 50 doppelgangers and the movie theater was to have the doppelgangers take the cops to the movie theater and then lock the door behind them, trapping the cops inside.",
+      "retrieved": [
+        {
+          "text": "Anyways, my next plan is  \n a little bit more useful. Let me introduce you to  \n my doppelganger. Wait, uHh, do a smile. Okaayy… He's not the only doppelganger here. I have over fifty doppelgangers  \n in the city. I need you to take all my doppelgangers  \n to the movie theater, and when a bunch of cops go to search it, lock the door behind them. I can do it, brother. All right, Godspeed. Good luck. Go, GO! Scanning. Guyss!! Come on in! Over here!! Hey! STATE POLICE! You need to STOPP!",
+          "start_time": 400,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=400s",
+          "score": 0.729,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Sooo I sent my doppelganger  \n to police HQ with a brilliant plan to  \n distract the cops. HONK HONK! Yeahh, let's go check it out!! Yeaahh… All right. Last chance to chicken out. Nahh, I'll just stay in the middle.  \n I feel kinda safe right here. I'll sit in the back so I can run away  \n faster than you guys. We're about to walk underneath  \n the entiiiire city. I'm gonna show you an uncut shot  \n of how long this tunnel is.",
+          "start_time": 820,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=820s",
+          "score": 0.633,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "booOOom booOOOMM We can't see anything. We're not gonna catch him. aghHHhh!! ahHhhHH! AaahhHHHH!!! OH MYY GOOOOSHH Oh my, GOSH! I LOVE YOU, MOM! We gotta go! We GOTTA go. OHH MYY GOODD that was the coolest thing  \n I've ever done. Nolan, you're welcome. Anyways, my next plan is  \n a little bit more useful. Let me introduce you to  \n my doppelganger. Wait, uHh, do a smile.",
+          "start_time": 380,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=380s",
+          "score": 0.623,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Where did they go? THEY'RE IN HERE! But what the cops don't realize  \n is that there's one way in and no way out. He's locking the door! Knowing that the cops are gonna be  \n trapped for the next few hours, I subjected them to one of  \n my all-time classics: Me counting to  \n a hundred thousand. One. Two… Three? Fourrr… Fiiive! Nolan, Nolan, we locked so  \n many cops in the movie theater. Did you make it to the safe house? UhHh, I think we found it. There's a door. What IS this?? What is THIS?! All riiight.",
+          "start_time": 440,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=440s",
+          "score": 0.599,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 0.159,
+        "generation_s": 6.945,
+        "total_s": 7.104
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response perfectly addresses the query with complete accuracy and no irrelevant information. Great job!",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.23076923076923078,
+      "contextual_relevancy_reason": "The score is 0.23 because while the context contains relevant statements like 'I need you to take all my doppelgangers to the movie theater,' the majority of the provided text consists of irrelevant filler, such as 'I LOVE YOU, MOM!' and unrelated discussions about 'walking underneath the city' or 'police HQ,' which fail to address the specific plan details."
+    },
+    {
+      "id": "g008",
+      "video_id": "Qtl8lJwbd4g",
+      "query": "What was the plan to help Darius and Tareq escape from jail, and how was the police headquarters involved?",
+      "ideal_answer": "The plan was to use an underground tunnel that connected directly to the jail and also led to the police headquarters area. The tunnel offered a possible route for the rescue and an escape route if the group was spotted. The speaker also sent his doppelganger to the police headquarters to distract the officers while the plan was carried out.",
+      "generated_answer": "The plan to help Darius and Tareq escape from jail involved using the sewer system to enter the prison. Specifically, the narrator suggested using the underground entrance from the sewer system to help them escape. The police headquarters were involved because it was mentioned that the police were forming a line and sweeping the city, making the sewer entrance a potential way to sneak past the police without them suspecting the escapees were in buildings they had already searched. However, the direct involvement of the police headquarters in the escape plan was not explicitly stated; it was more about avoiding the police headquarters due to the tunnel leading out of it.",
+      "retrieved": [
+        {
+          "text": "which also happens to be  \n the police headquarters. And if they spot us,  \n that tunnel is the only way out. You know, we are literally  \n going into the one place we are TRYING to avoid  \n right now. Breaking these guys out of jail might be  \n the dumbest thing I've ever done, but I couldn't let Tareq and Darius go home  \n with nothing for their moms. Sooo I sent my doppelganger  \n to police HQ with a brilliant plan to  \n distract the cops. HONK HONK! Yeahh, let's go check it out!!",
+          "start_time": 800,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=800s",
+          "score": 0.804,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "WHAT?! What's your name?  \n Is it Darius? rghhHHh!! AGgHHGH! LET ME GOOO! Let me GOOoOO!! Yeahh, it's only been ten minutes, and Darius has already been arrested. I see so many cops, yoOoo! They're forming a line and  \n sweeping the city. I'm officially at the market. Tareq, we're heading your way. All right, I'll be ready. A'ight, Tareq, hand me the map. They clearly formed a straight line and are going and checking  \n every nook and cranny. Only weakness in that strategy, though is if we can somehow sneak  \n past the line, they're not gonna suspect us to be  \n in buildings they already searched. If there was ever a time to penetrate  \n the line, it would be now.",
+          "start_time": 100,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=100s",
+          "score": 0.755,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "*lights buzzing* Dispatch, it's Nightcrawler. It's a daaang ghost town out here. Anyone else seein' anything? We'll just have to wait  \n until they slip up. Alright guys, the sewer system has an  \n underground entrance into the prison. What if we use that to help  \n Darius and Tareq escape? I'm over it. Darius, can you reach my hand? Don't go too fast.  \n Don't get caught. Power of FRIENDship! I'll see you there in five minutes.",
+          "start_time": 620,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=620s",
+          "score": 0.719,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Darius hid inside a fort covered in hay, we all quickly changed our clothes… I'm gonna change starting now. All right. and Alison… We are here with the trash. and before we knew it… We got the fire out! Everybody, SPLIT UP!! the cops were already on our tail. POLICE!! Tareq, we're on our way. Over and out. Okay, meet me at the market. What about these straw bales right here? That looks a little suspicious. Where we at, baby?? MrBeaAasst! This is somethin'. We're on somebody.",
+          "start_time": 60,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=60s",
+          "score": 0.711,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 2.98,
+        "generation_s": 29.162,
+        "total_s": 32.142
+      },
+      "answer_relevancy": 0.8571428571428571,
+      "answer_relevancy_reason": "The score is 0.86 because the response provides a clear overview of the escape plan, but it includes extraneous details about general police activity that do not directly address the specific involvement of the headquarters.",
+      "faithfulness": 0.8333333333333334,
+      "faithfulness_reason": "The score is 0.83 because the actual output incorrectly omits or misrepresents the fact that the narrator sent a doppelganger to the police headquarters, which is explicitly stated in the retrieval context.",
+      "contextual_relevancy": 0.5625,
+      "contextual_relevancy_reason": "The score is 0.56 because while the context provides key details like using the 'sewer system' and a 'doppelganger' to distract police at 'police HQ', it is heavily diluted by irrelevant exclamations and unrelated narrative filler like 'straw bales' and 'meeting at a market'."
+    },
+    {
+      "id": "g009",
+      "video_id": "Qtl8lJwbd4g",
+      "query": "What role did the smoke grenade play during the police pursuit, and what happened to Alison?",
+      "ideal_answer": "Nolan was instructed to drop a smoke grenade during the pursuit. The police then said it was unsafe to continue chasing them. Alison sacrificed herself during this part of the escape, allowing the others to continue their attempt to get away.",
+      "generated_answer": "The smoke grenade was dropped by the suspects, making it unsafe to continue the pursuit. Alison sacrificed herself during the escape, as mentioned in the context: \"Alison sacrificed herself.\"",
+      "retrieved": [
+        {
+          "text": "Suspects dropped a smoke bomb. Unsafe to continue pursuit. Suspects still on the run  \n in the tunnels. We MIGHT be trappeddd… They probably know where the exit is. OHh, NOO! We could be COOKED!! This could be it!! ALISON!! Did we lose her? Ohh, my God. Why did Alison stop? Not good, not good. We gotta get out of here quick, 'cuz they might be waiting for us. Come ON, Nolan! I'm following you. This way. Alison sacrificed herself.",
+          "start_time": 960,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=960s",
+          "score": 0.786,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "JIMMY, I beg you!  \n PLEASEEE come get me! HELLLLP! I don't-- I don't think he heard that… You want to say that-- HELLLLP!!! Jimmy, go ahead of me!  \n GO AHEAD!! GOOO, GO, goOO! NOLAN! You should drop the  \n smoke grenade! Suspects dropped a smoke bomb. Unsafe to continue pursuit. Suspects still on the run  \n in the tunnels. We MIGHT be trappeddd… They probably know where the exit is.",
+          "start_time": 940,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=940s",
+          "score": 0.663,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Not good, not good. We gotta get out of here quick, 'cuz they might be waiting for us. Come ON, Nolan! I'm following you. This way. Alison sacrificed herself. Unit searching south end of the tunnel. Send units to the north end. One of the suspects in a ghillie suit! There's only ONE WAY out of that tunnel! FIND THE EXIT! GO, GOOO, GO!!!!",
+          "start_time": 980,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=980s",
+          "score": 0.662,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Yeah, Alison, is that youuu?? Yeah, guys, I…  \n I found a hole. Wait, they didn't catch you? That's cluuutch. Come meet us at the containers. HURRY! The cops are coming. Okay, I'm halfway there. We're gonna converge on this last location. Let's execute. Let's GO! Switch to night vision. But we need-- I see flashlights. Lights on all this stuff right hereee! Go this way. Come on, come on!!",
+          "start_time": 1020,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=1020s",
+          "score": 0.66,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 2.089,
+        "generation_s": 5.299,
+        "total_s": 7.388
+      },
+      "answer_relevancy": 0.75,
+      "answer_relevancy_reason": "The score is 0.75 because the response provides context about the pursuit's conclusion but fails to address the specific questions regarding the smoke grenade's function and Alison's ultimate fate.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.42857142857142855,
+      "contextual_relevancy_reason": "The score is 0.43 because while the context correctly identifies that 'Nolan dropped a smoke grenade' and 'Alison sacrificed herself,' these details are overshadowed by a large volume of irrelevant dialogue regarding tunnel navigation and police unit movements that fails to address the specific circumstances of the pursuit."
+    },
+    {
+      "id": "g010",
+      "video_id": "Qtl8lJwbd4g",
+      "query": "At the end of the challenge, how many participants had the police caught, how much time remained, and how much money did the police win?",
+      "ideal_answer": "With one and a half hours remaining, the police had caught all five participants. As a result, the police won the $500,000 prize.",
+      "generated_answer": "At the end of the challenge, the police caught all five participants, with only an hour and a half remaining. The police won half a million dollars.",
+      "retrieved": [
+        {
+          "text": "rwaaGHHH! whaa-- UGH! You GOT me! Oh, my gosh, there are sooo many cops. With a hour and a half remaining, they have officially caught  \n all five of us. And won that HALF A MILLION DOLLARS!! ConGRATULATIONS!! wooOoOO!! YeaAHHhH! Before I go to jail… Can you do me a favor and  \n pull my book out of that bag? I'm okay with that. Yeah, it's just underneath all the money. Yeah…",
+          "start_time": 1160,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=1160s",
+          "score": 0.746,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "BEHIND ME are ONE HUNDRED cops, and if they arrest us by  \n the end of the day, they win half a MILLION dollars! But if we escape, they get nothing. Start the timer! Drive, Jimmy! DRIIIVE! Get out of here!! DUDE they are RIGHT on us! DON'T WORRY GUYS!!  \n I have a plan. JIMMYYY! AAAHHHHH!!! We gotta get outta here! Go, GO!! Oh, my GOSHH! Let's BLOW it up! That should buy us some time! Me and my four friends just escaped  \n from one hundred real cops.",
+          "start_time": 0,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=0s",
+          "score": 0.729,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Umm, Darius, you shouldn't be  \n apologizing to us. You should be apologizing  \n to your mom. Yeaah! She's watching this right now. Oh, yeah!  \n For those of us who successfully survive  \n this 12-hour police chase, unlike Darius, wins the 100,000 dollars for their moms. wooOOo! We had five suspects bail out. These guys are crafty.  \n They're sneaky. They're unpredictable. All intel reports, anything that you see  \n that's out of place, we need to know that. And remember, each arrest awards  \n our department one hundred thousand dollars. Oh, we are out in the open, boys.",
+          "start_time": 160,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=160s",
+          "score": 0.697,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Let's BLOW it up! That should buy us some time! Me and my four friends just escaped  \n from one hundred real cops. At least for now. Good luck, everybody! They have until the end of the day  \n to arrest us. Let's GO, let's gooo! And to give us a fighting chance,  \n I spent months setting up hundreds of cameras, booby traps, and secret rooms. Let's just hope it's enough to keep us  \n from getting caught. You're under ARREST! Everyone, go to your spot! Don't get arrested. All right, guys.  \n GODSPEED!! We're gonna have to get something  \n to clear that van.",
+          "start_time": 20,
+          "url": "https://www.youtube.com/watch?v=Qtl8lJwbd4g&t=20s",
+          "score": 0.687,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 28.606,
+        "generation_s": 5.044,
+        "total_s": 33.649
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately and concisely addressed all parts of the question with no irrelevant information included. Great job!",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.631578947368421,
+      "contextual_relevancy_reason": "The score is 0.63 because while the context contains relevant details like 'With a hour and a half remaining, they have officially caught all five of us' and 'won that HALF A MILLION DOLLARS!!', it is cluttered with irrelevant statements such as 'I spent months setting up hundreds of cameras' and 'Oh, we are out in the open, boys' which do not address the user's specific questions."
+    }
+  ]
+}
