@@ -1,5 +1,5 @@
-from typing import List, Dict, Any
-from src.config import OLLAMA_BASE_URL
+from typing import List, Dict, Any, Optional
+from src.config import OLLAMA_BASE_URL, RETRIEVAL_MODE
 from langchain_ollama import OllamaEmbeddings
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
@@ -64,7 +64,28 @@ def add_document_chunks(doc_id: str, filename: str, chunks: List[Dict[str, Any]]
 def make_url(video_id: str, start_time:int)-> str:
     return f"https://www.youtube.com/watch?v={video_id}&t={start_time}s"
 
-def retrieve(video_id: str, question: str, k: int = 4, threshold: float = 0.20) -> List[Dict[str, Any]]:
+VALID_MODES = ("vector", "hybrid", "hybrid_rerank")
+
+
+def retrieve(
+    video_id: str,
+    question: str,
+    k: int = 4,
+    threshold: float = 0.20,
+    mode: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    """Find the best chunks for a question. `mode` picks the search method;
+    when not given, RETRIEVAL_MODE from the settings is used."""
+    mode = mode or RETRIEVAL_MODE
+    if mode not in VALID_MODES:
+        raise ValueError(f"Unknown retrieval mode {mode!r}. Choose one of: {', '.join(VALID_MODES)}")
+    if mode != "vector":
+        raise NotImplementedError(f"Retrieval mode {mode!r} is not built yet.")
+    return _vector_search(video_id, question, k, threshold)
+
+
+def _vector_search(video_id: str, question: str, k: int, threshold: float) -> List[Dict[str, Any]]:
+    """Meaning search only (the original behaviour)."""
     results = get_store().similarity_search_with_relevance_scores(
         query=f"search_query: {question}", k=k, filter={"video_id": video_id}
     )
