@@ -77,9 +77,9 @@ def chunk_hits_place(chunk, kind, places):
     return covered
 
 
-def score_question(item, k, threshold):
+def score_question(item, k, threshold, mode):
     kind, places = expected_places(item)
-    chunks = retrieve(item["source_id"], item["query"], k=k, threshold=threshold)
+    chunks = retrieve(item["source_id"], item["query"], k=k, threshold=threshold, mode=mode)
 
     good = []          # does each returned chunk come from the right place?
     covered = set()
@@ -140,7 +140,7 @@ def summarize(rows):
     print("\nQuestions where the right place was NOT found:", ", ".join(missed) or "none")
 
 
-def run(name, k, threshold):
+def run(name, k, threshold, mode):
     items = load_answerable()
     for source in {i["source_id"] for i in items}:
         if not is_ingested(source):
@@ -148,7 +148,7 @@ def run(name, k, threshold):
 
     rows = []
     for item in items:
-        row = score_question(item, k, threshold)
+        row = score_question(item, k, threshold, mode)
         rows.append(row)
         mark = "found " if row["found"] else "MISSED"
         print(f"{row['id']}  {mark}  precision={row['precision']:.2f}  chunks={row['n_chunks']}")
@@ -163,6 +163,7 @@ def run(name, k, threshold):
                 "config": {
                     "name": name,
                     "golden_set": GOLDEN_PATH,
+                    "search_mode": mode or "default (RETRIEVAL_MODE)",
                     "top_k": k,
                     "retrieval_threshold": threshold,
                     "chunk_window_sec": CHUNK_WINDOW_SEC,
@@ -181,5 +182,7 @@ if __name__ == "__main__":
     parser.add_argument("--name", default="baseline", help="label for this run (used in the output file name)")
     parser.add_argument("--k", type=int, default=DEFAULT_K)
     parser.add_argument("--threshold", type=float, default=DEFAULT_THRESHOLD)
+    parser.add_argument("--mode", default=None, choices=["vector", "hybrid", "hybrid_rerank"],
+                        help="search method; default is RETRIEVAL_MODE from the settings")
     args = parser.parse_args()
-    run(args.name, args.k, args.threshold)
+    run(args.name, args.k, args.threshold, args.mode)

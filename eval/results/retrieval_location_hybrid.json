@@ -1,0 +1,1503 @@
+{
+  "config": {
+    "name": "hybrid",
+    "golden_set": "golden/golden_set_v2.json",
+    "search_mode": "hybrid",
+    "top_k": 4,
+    "retrieval_threshold": 0.2,
+    "chunk_window_sec": 30
+  },
+  "rows": [
+    {
+      "id": "g001",
+      "source_id": "Qtl8lJwbd4g",
+      "query": "How many real police officers were chasing Jimmy and his four friends, and what was the prize at stake for the police?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          0,
+          26
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 0,
+          "page": null,
+          "score": 0.763,
+          "right_place": true
+        },
+        {
+          "start_time": 20,
+          "page": null,
+          "score": 0.673,
+          "right_place": true
+        },
+        {
+          "start_time": 1140,
+          "page": null,
+          "score": 0.645,
+          "right_place": false
+        },
+        {
+          "start_time": 180,
+          "page": null,
+          "score": 0.675,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g002",
+      "source_id": "Qtl8lJwbd4g",
+      "query": "What preparations were made to help the group escape?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          34,
+          40
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.25,
+      "first_hit_rank": 4,
+      "returned": [
+        {
+          "start_time": 620,
+          "page": null,
+          "score": 0.642,
+          "right_place": false
+        },
+        {
+          "start_time": 0,
+          "page": null,
+          "score": 0.625,
+          "right_place": false
+        },
+        {
+          "start_time": 980,
+          "page": null,
+          "score": 0.68,
+          "right_place": false
+        },
+        {
+          "start_time": 20,
+          "page": null,
+          "score": 0.678,
+          "right_place": true
+        }
+      ]
+    },
+    {
+      "id": "g003",
+      "source_id": "Qtl8lJwbd4g",
+      "query": "How was Darius hiding at the beginning of the challenge, and what happened to him shortly afterward?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          60,
+          63
+        ],
+        [
+          106,
+          108
+        ]
+      ],
+      "n_chunks": 4,
+      "found": false,
+      "coverage": 0.0,
+      "precision": 0.0,
+      "first_hit_rank": null,
+      "returned": [
+        {
+          "start_time": 320,
+          "page": null,
+          "score": 0.727,
+          "right_place": false
+        },
+        {
+          "start_time": 300,
+          "page": null,
+          "score": 0.711,
+          "right_place": false
+        },
+        {
+          "start_time": 140,
+          "page": null,
+          "score": 0.722,
+          "right_place": false
+        },
+        {
+          "start_time": 880,
+          "page": null,
+          "score": 0.673,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g004",
+      "source_id": "Qtl8lJwbd4g",
+      "query": "What weakness was identified in the police strategy of forming a line and sweeping through the city?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          112,
+          126
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 120,
+          "page": null,
+          "score": 0.712,
+          "right_place": true
+        },
+        {
+          "start_time": 100,
+          "page": null,
+          "score": 0.687,
+          "right_place": true
+        },
+        {
+          "start_time": 140,
+          "page": null,
+          "score": 0.642,
+          "right_place": false
+        },
+        {
+          "start_time": 820,
+          "page": null,
+          "score": 0.647,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g005",
+      "source_id": "Qtl8lJwbd4g",
+      "query": "How did the underground sewer system help the group, and what did they hope to do after passing the police line?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          132,
+          143
+        ],
+        [
+          191,
+          200
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 0.5,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 120,
+          "page": null,
+          "score": 0.7,
+          "right_place": true
+        },
+        {
+          "start_time": 620,
+          "page": null,
+          "score": 0.686,
+          "right_place": false
+        },
+        {
+          "start_time": 140,
+          "page": null,
+          "score": 0.688,
+          "right_place": true
+        },
+        {
+          "start_time": 780,
+          "page": null,
+          "score": 0.644,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g006",
+      "source_id": "Qtl8lJwbd4g",
+      "query": "What was the purpose of the remote that was left behind, and how could it help the group?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          289,
+          300
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.25,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 280,
+          "page": null,
+          "score": 0.658,
+          "right_place": true
+        },
+        {
+          "start_time": 720,
+          "page": null,
+          "score": 0.602,
+          "right_place": false
+        },
+        {
+          "start_time": 620,
+          "page": null,
+          "score": 0.559,
+          "right_place": false
+        },
+        {
+          "start_time": 960,
+          "page": null,
+          "score": 0.545,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g007",
+      "source_id": "Qtl8lJwbd4g",
+      "query": "What was the plan involving more than 50 doppelgangers and the movie theater?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          404,
+          450
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.75,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 400,
+          "page": null,
+          "score": 0.729,
+          "right_place": true
+        },
+        {
+          "start_time": 820,
+          "page": null,
+          "score": 0.633,
+          "right_place": false
+        },
+        {
+          "start_time": 380,
+          "page": null,
+          "score": 0.623,
+          "right_place": true
+        },
+        {
+          "start_time": 440,
+          "page": null,
+          "score": 0.599,
+          "right_place": true
+        }
+      ]
+    },
+    {
+      "id": "g008",
+      "source_id": "Qtl8lJwbd4g",
+      "query": "What was the plan to help Darius and Tareq escape from jail, and how was the police headquarters involved?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          634,
+          645
+        ],
+        [
+          798,
+          822
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 800,
+          "page": null,
+          "score": 0.804,
+          "right_place": true
+        },
+        {
+          "start_time": 620,
+          "page": null,
+          "score": 0.719,
+          "right_place": true
+        },
+        {
+          "start_time": 100,
+          "page": null,
+          "score": 0.755,
+          "right_place": false
+        },
+        {
+          "start_time": 60,
+          "page": null,
+          "score": 0.711,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g009",
+      "source_id": "Qtl8lJwbd4g",
+      "query": "What role did the smoke grenade play during the police pursuit, and what happened to Alison?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          948,
+          989
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 960,
+          "page": null,
+          "score": 0.786,
+          "right_place": true
+        },
+        {
+          "start_time": 940,
+          "page": null,
+          "score": 0.663,
+          "right_place": true
+        },
+        {
+          "start_time": 600,
+          "page": null,
+          "score": 0.62,
+          "right_place": false
+        },
+        {
+          "start_time": 60,
+          "page": null,
+          "score": 0.614,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g010",
+      "source_id": "Qtl8lJwbd4g",
+      "query": "At the end of the challenge, how many participants had the police caught, how much time remained, and how much money did the police win?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          1169,
+          1174
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.25,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 1160,
+          "page": null,
+          "score": 0.746,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": null,
+          "score": 0.729,
+          "right_place": false
+        },
+        {
+          "start_time": 160,
+          "page": null,
+          "score": 0.697,
+          "right_place": false
+        },
+        {
+          "start_time": 20,
+          "page": null,
+          "score": 0.687,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g021",
+      "source_id": "CqOfi41LfDw",
+      "query": "What is the goal of this StatQuest series on neural networks, and what does Part 1 cover?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          37,
+          57
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 2,
+      "returned": [
+        {
+          "start_time": 0,
+          "page": null,
+          "score": 0.745,
+          "right_place": false
+        },
+        {
+          "start_time": 40,
+          "page": null,
+          "score": 0.681,
+          "right_place": true
+        },
+        {
+          "start_time": 360,
+          "page": null,
+          "score": 0.664,
+          "right_place": false
+        },
+        {
+          "start_time": 20,
+          "page": null,
+          "score": 0.641,
+          "right_place": true
+        }
+      ]
+    },
+    {
+      "id": "g022",
+      "source_id": "CqOfi41LfDw",
+      "query": "How are neural networks fit to data according to the video, and where in the series is that explained?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          252,
+          266
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.25,
+      "first_hit_rank": 3,
+      "returned": [
+        {
+          "start_time": 40,
+          "page": null,
+          "score": 0.784,
+          "right_place": false
+        },
+        {
+          "start_time": 220,
+          "page": null,
+          "score": 0.776,
+          "right_place": false
+        },
+        {
+          "start_time": 240,
+          "page": null,
+          "score": 0.743,
+          "right_place": true
+        },
+        {
+          "start_time": 60,
+          "page": null,
+          "score": 0.745,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g023",
+      "source_id": "CqOfi41LfDw",
+      "query": "How does the presenter's way of drawing neural networks differ from what most tutorials do?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          86,
+          111
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.75,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 80,
+          "page": null,
+          "score": 0.769,
+          "right_place": true
+        },
+        {
+          "start_time": 20,
+          "page": null,
+          "score": 0.713,
+          "right_place": false
+        },
+        {
+          "start_time": 100,
+          "page": null,
+          "score": 0.715,
+          "right_place": true
+        },
+        {
+          "start_time": 60,
+          "page": null,
+          "score": 0.685,
+          "right_place": true
+        }
+      ]
+    },
+    {
+      "id": "g024",
+      "source_id": "CqOfi41LfDw",
+      "query": "In the drug example, which dosages were effective and which were not?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          124,
+          155
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 120,
+          "page": null,
+          "score": 0.832,
+          "right_place": true
+        },
+        {
+          "start_time": 140,
+          "page": null,
+          "score": 0.77,
+          "right_place": true
+        },
+        {
+          "start_time": 920,
+          "page": null,
+          "score": 0.742,
+          "right_place": false
+        },
+        {
+          "start_time": 160,
+          "page": null,
+          "score": 0.68,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g025",
+      "source_id": "CqOfi41LfDw",
+      "query": "Why can't a straight line be fit to the drug dosage data to make predictions?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          165,
+          179
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 160,
+          "page": null,
+          "score": 0.763,
+          "right_place": true
+        },
+        {
+          "start_time": 140,
+          "page": null,
+          "score": 0.745,
+          "right_place": true
+        },
+        {
+          "start_time": 840,
+          "page": null,
+          "score": 0.734,
+          "right_place": false
+        },
+        {
+          "start_time": 120,
+          "page": null,
+          "score": 0.701,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g026",
+      "source_id": "CqOfi41LfDw",
+      "query": "What does a neural network consist of, and what do the numbers along its connections represent?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          221,
+          246
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 220,
+          "page": null,
+          "score": 0.872,
+          "right_place": true
+        },
+        {
+          "start_time": 200,
+          "page": null,
+          "score": 0.791,
+          "right_place": true
+        },
+        {
+          "start_time": 840,
+          "page": null,
+          "score": 0.755,
+          "right_place": false
+        },
+        {
+          "start_time": 860,
+          "page": null,
+          "score": 0.768,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g027",
+      "source_id": "CqOfi41LfDw",
+      "query": "What are the curved or bent lines inside the nodes called, and which one does this video use?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          308,
+          375
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.75,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 320,
+          "page": null,
+          "score": 0.748,
+          "right_place": true
+        },
+        {
+          "start_time": 260,
+          "page": null,
+          "score": 0.751,
+          "right_place": false
+        },
+        {
+          "start_time": 280,
+          "page": null,
+          "score": 0.738,
+          "right_place": true
+        },
+        {
+          "start_time": 300,
+          "page": null,
+          "score": 0.736,
+          "right_place": true
+        }
+      ]
+    },
+    {
+      "id": "g028",
+      "source_id": "CqOfi41LfDw",
+      "query": "Which activation functions does the video say are more common in practice than the sigmoid that most people use when teaching?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          356,
+          372
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 340,
+          "page": null,
+          "score": 0.752,
+          "right_place": true
+        },
+        {
+          "start_time": 360,
+          "page": null,
+          "score": 0.739,
+          "right_place": true
+        },
+        {
+          "start_time": 540,
+          "page": null,
+          "score": 0.731,
+          "right_place": false
+        },
+        {
+          "start_time": 380,
+          "page": null,
+          "score": 0.716,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g029",
+      "source_id": "CqOfi41LfDw",
+      "query": "How many input nodes, output nodes and hidden-layer nodes does the simple neural network in the video have?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          384,
+          406
+        ],
+        [
+          469,
+          471
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.75,
+      "first_hit_rank": 2,
+      "returned": [
+        {
+          "start_time": 420,
+          "page": null,
+          "score": 0.803,
+          "right_place": false
+        },
+        {
+          "start_time": 440,
+          "page": null,
+          "score": 0.802,
+          "right_place": true
+        },
+        {
+          "start_time": 400,
+          "page": null,
+          "score": 0.781,
+          "right_place": true
+        },
+        {
+          "start_time": 460,
+          "page": null,
+          "score": 0.771,
+          "right_place": true
+        }
+      ]
+    },
+    {
+      "id": "g030",
+      "source_id": "CqOfi41LfDw",
+      "query": "What are hidden layers, and how does the video say you decide how many to use?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          429,
+          456
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 440,
+          "page": null,
+          "score": 0.767,
+          "right_place": true
+        },
+        {
+          "start_time": 420,
+          "page": null,
+          "score": 0.755,
+          "right_place": true
+        },
+        {
+          "start_time": 480,
+          "page": null,
+          "score": 0.726,
+          "right_place": false
+        },
+        {
+          "start_time": 1060,
+          "page": null,
+          "score": 0.66,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g031",
+      "source_id": "CqOfi41LfDw",
+      "query": "For the top node in the hidden layer, what does the activation function output when the dosage is zero, and how is it calculated?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          507,
+          611
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.75,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 500,
+          "page": null,
+          "score": 0.859,
+          "right_place": true
+        },
+        {
+          "start_time": 480,
+          "page": null,
+          "score": 0.799,
+          "right_place": true
+        },
+        {
+          "start_time": 520,
+          "page": null,
+          "score": 0.764,
+          "right_place": true
+        },
+        {
+          "start_time": 740,
+          "page": null,
+          "score": 0.752,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g032",
+      "source_id": "CqOfi41LfDw",
+      "query": "How is the final green squiggle produced from the blue and orange curves?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          898,
+          921
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 880,
+          "page": null,
+          "score": 0.783,
+          "right_place": true
+        },
+        {
+          "start_time": 900,
+          "page": null,
+          "score": 0.769,
+          "right_place": true
+        },
+        {
+          "start_time": 280,
+          "page": null,
+          "score": 0.721,
+          "right_place": false
+        },
+        {
+          "start_time": 1060,
+          "page": null,
+          "score": 0.703,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g033",
+      "source_id": "CqOfi41LfDw",
+      "query": "What does the network predict for a dosage of 0.5, and what conclusion does the video draw?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          923,
+          992
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 2,
+      "returned": [
+        {
+          "start_time": 160,
+          "page": null,
+          "score": 0.753,
+          "right_place": false
+        },
+        {
+          "start_time": 920,
+          "page": null,
+          "score": 0.743,
+          "right_place": true
+        },
+        {
+          "start_time": 660,
+          "page": null,
+          "score": 0.738,
+          "right_place": false
+        },
+        {
+          "start_time": 940,
+          "page": null,
+          "score": 0.708,
+          "right_place": true
+        }
+      ]
+    },
+    {
+      "id": "g034",
+      "source_id": "CqOfi41LfDw",
+      "query": "Why are these models called neural networks, and what does the presenter say they should be called instead?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          1002,
+          1028
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 1000,
+          "page": null,
+          "score": 0.79,
+          "right_place": true
+        },
+        {
+          "start_time": 1020,
+          "page": null,
+          "score": 0.743,
+          "right_place": true
+        },
+        {
+          "start_time": 20,
+          "page": null,
+          "score": 0.774,
+          "right_place": false
+        },
+        {
+          "start_time": 100,
+          "page": null,
+          "score": 0.745,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g035",
+      "source_id": "CqOfi41LfDw",
+      "query": "What are weights and biases in this network, and how do they turn the identical activation functions into the final squiggle?",
+      "expected_kind": "time",
+      "expected": [
+        [
+          1030,
+          1062
+        ]
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 1040,
+          "page": null,
+          "score": 0.836,
+          "right_place": true
+        },
+        {
+          "start_time": 1020,
+          "page": null,
+          "score": 0.792,
+          "right_place": true
+        },
+        {
+          "start_time": 340,
+          "page": null,
+          "score": 0.701,
+          "right_place": false
+        },
+        {
+          "start_time": 380,
+          "page": null,
+          "score": 0.7,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g043",
+      "source_id": "doc_bdfaa68d8984",
+      "query": "What network architecture does the paper propose, and what does it do away with?",
+      "expected_kind": "page",
+      "expected": [
+        1
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.25,
+      "first_hit_rank": 3,
+      "returned": [
+        {
+          "start_time": 0,
+          "page": 2,
+          "score": 0.598,
+          "right_place": false
+        },
+        {
+          "start_time": 0,
+          "page": 5,
+          "score": 0.603,
+          "right_place": false
+        },
+        {
+          "start_time": 0,
+          "page": 1,
+          "score": 0.59,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 7,
+          "score": 0.598,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g044",
+      "source_id": "doc_bdfaa68d8984",
+      "query": "What BLEU score did the big Transformer reach on the WMT 2014 English-to-German task, and how long was it trained?",
+      "expected_kind": "page",
+      "expected": [
+        8
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 0,
+          "page": 8,
+          "score": 0.795,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 8,
+          "score": 0.807,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 1,
+          "score": 0.762,
+          "right_place": false
+        },
+        {
+          "start_time": 0,
+          "page": 10,
+          "score": 0.703,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g045",
+      "source_id": "doc_bdfaa68d8984",
+      "query": "What limitation of recurrent models does the paper give as the motivation for the Transformer?",
+      "expected_kind": "page",
+      "expected": [
+        2
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.75,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 0,
+          "page": 2,
+          "score": 0.763,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 10,
+          "score": 0.687,
+          "right_place": false
+        },
+        {
+          "start_time": 0,
+          "page": 2,
+          "score": 0.704,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 2,
+          "score": 0.662,
+          "right_place": true
+        }
+      ]
+    },
+    {
+      "id": "g046",
+      "source_id": "doc_bdfaa68d8984",
+      "query": "How is the Transformer's encoder built?",
+      "expected_kind": "page",
+      "expected": [
+        3
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.25,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 0,
+          "page": 3,
+          "score": 0.791,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 2,
+          "score": 0.707,
+          "right_place": false
+        },
+        {
+          "start_time": 0,
+          "page": 10,
+          "score": 0.682,
+          "right_place": false
+        },
+        {
+          "start_time": 0,
+          "page": 8,
+          "score": 0.693,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g047",
+      "source_id": "doc_bdfaa68d8984",
+      "query": "How does the decoder differ from the encoder, and what is the purpose of masking in its self-attention?",
+      "expected_kind": "page",
+      "expected": [
+        3
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 0,
+          "page": 3,
+          "score": 0.764,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 5,
+          "score": 0.795,
+          "right_place": false
+        },
+        {
+          "start_time": 0,
+          "page": 5,
+          "score": 0.709,
+          "right_place": false
+        },
+        {
+          "start_time": 0,
+          "page": 3,
+          "score": 0.719,
+          "right_place": true
+        }
+      ]
+    },
+    {
+      "id": "g048",
+      "source_id": "doc_bdfaa68d8984",
+      "query": "Why does scaled dot-product attention divide the dot products by the square root of dk?",
+      "expected_kind": "page",
+      "expected": [
+        4
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.75,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 0,
+          "page": 4,
+          "score": 0.804,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 4,
+          "score": 0.826,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 4,
+          "score": 0.785,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 1,
+          "score": 0.679,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g049",
+      "source_id": "doc_bdfaa68d8984",
+      "query": "Why does the Transformer use multi-head attention, and how many heads and what dimensions does the base model use?",
+      "expected_kind": "page",
+      "expected": [
+        5
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.25,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 0,
+          "page": 5,
+          "score": 0.842,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 9,
+          "score": 0.732,
+          "right_place": false
+        },
+        {
+          "start_time": 0,
+          "page": 4,
+          "score": 0.716,
+          "right_place": false
+        },
+        {
+          "start_time": 0,
+          "page": 1,
+          "score": 0.766,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g050",
+      "source_id": "doc_bdfaa68d8984",
+      "query": "How does the Transformer know the order of the tokens, given that it has no recurrence or convolution?",
+      "expected_kind": "page",
+      "expected": [
+        6
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.25,
+      "first_hit_rank": 3,
+      "returned": [
+        {
+          "start_time": 0,
+          "page": 2,
+          "score": 0.667,
+          "right_place": false
+        },
+        {
+          "start_time": 0,
+          "page": 1,
+          "score": 0.667,
+          "right_place": false
+        },
+        {
+          "start_time": 0,
+          "page": 6,
+          "score": 0.642,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 2,
+          "score": 0.68,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g051",
+      "source_id": "doc_bdfaa68d8984",
+      "query": "Did the Transformer generalize to tasks other than translation, and what was the result?",
+      "expected_kind": "page",
+      "expected": [
+        10
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 0,
+          "page": 10,
+          "score": 0.773,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 10,
+          "score": 0.762,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 1,
+          "score": 0.751,
+          "right_place": false
+        },
+        {
+          "start_time": 0,
+          "page": 9,
+          "score": 0.694,
+          "right_place": false
+        }
+      ]
+    },
+    {
+      "id": "g052",
+      "source_id": "doc_bdfaa68d8984",
+      "query": "In the model-variation experiments, how did single-head attention compare with the best setting, and what happened when sinusoidal positional encoding was replaced with learned positional embeddings?",
+      "expected_kind": "page",
+      "expected": [
+        9
+      ],
+      "n_chunks": 4,
+      "found": true,
+      "coverage": 1.0,
+      "precision": 0.5,
+      "first_hit_rank": 1,
+      "returned": [
+        {
+          "start_time": 0,
+          "page": 9,
+          "score": 0.748,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 9,
+          "score": 0.737,
+          "right_place": true
+        },
+        {
+          "start_time": 0,
+          "page": 6,
+          "score": 0.735,
+          "right_place": false
+        },
+        {
+          "start_time": 0,
+          "page": 6,
+          "score": 0.734,
+          "right_place": false
+        }
+      ]
+    }
+  ]
+}
