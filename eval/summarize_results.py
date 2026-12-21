@@ -38,6 +38,7 @@ def summarize(path):
         "file": path.replace("\\", "/").split("/")[-1],
         "date": (cfg.get("run_date") or "-")[:10],
         "commit": (cfg.get("git_commit") or "-") + ("*" if cfg.get("git_dirty") else ""),
+        "search": cfg.get("search_mode") or ("vector" if "pipeline" in path else "-"),
         "n_ans": len(answerable),
         **{m: avg(answerable, m) for m in PIPELINE_METRICS},
         "refusals": f"{refused_ok}/{len(refusal)}" if refusal else "-",
@@ -48,7 +49,7 @@ def summarize(path):
 
 def main(paths):
     paths = paths or sorted(glob.glob("eval/results/pipeline_v2_*.json")) + sorted(glob.glob("eval/results/gen_run*.json")) + sorted(glob.glob("eval/results/pipeline_run*.json"))
-    cols = ["file", "date", "commit", "n_ans", *PIPELINE_METRICS, "refusals", "clarify", "latency"]
+    cols = ["file", "date", "commit", "search", "n_ans", *PIPELINE_METRICS, "refusals", "clarify", "latency"]
     print("| " + " | ".join(cols) + " |")
     print("|" + "---|" * len(cols))
     for p in paths:

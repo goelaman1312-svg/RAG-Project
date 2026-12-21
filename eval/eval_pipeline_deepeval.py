@@ -77,18 +77,21 @@ def load_items(source_id, limit):
     return items
 
 
-def output_path(source_id, limit):
+def output_path(source_id, limit, mode):
     suffix = f"_limit{limit}" if limit is not None else ""
-    return f"eval/results/pipeline_v2_{source_id}{suffix}.json"
+    # "vector" keeps the original file names, so the saved baselines are never overwritten.
+    prefix = "pipeline_v2" if mode == "vector" else f"pipeline_v2_{mode}"
+    return f"eval/results/{prefix}_{source_id}{suffix}.json"
 
 
-def save_results(path, source_id, limit, rows):
+def save_results(path, source_id, limit, rows, mode):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     output = {
         "config": {
             "generator_model": GENERATOR_MODEL,
             "generator_temperature": TEMPERATURE,
             "judge": JUDGE_MODEL,
+            "search_mode": mode,
             "top_k": TOP_K,
             "retrieval_threshold": RETRIEVAL_THRESHOLD,
             "deepeval_threshold": THRESHOLD,
@@ -195,7 +198,7 @@ def score_ambiguous(item, result, judge, row):
 # EVALUATION
 # ============================================================
 
-def load_finished_rows(path):
+def load_finished_rows(path, mode):
     """For --resume: return {question id: saved row} for questions that already
     finished without a pipeline error. Refuses if the saved run used different
     settings, so results from two different setups are never mixed."""
@@ -209,13 +212,16 @@ def load_finished_rows(path):
         "golden_hash": now["golden_hash"],
         "generator_model": GENERATOR_MODEL,
         "judge": JUDGE_MODEL,
+        "search_mode": mode,
         "top_k": TOP_K,
         "retrieval_threshold": RETRIEVAL_THRESHOLD,
     }
     for key, value in expected.items():
-        if old.get(key) != value:
+        # files saved before --mode existed were all made with the "vector" search
+        saved_value = old.get(key, "vector") if key == "search_mode" else old.get(key)
+        if saved_value != value:
             raise RuntimeError(
-                f"Cannot resume: saved run has {key}={old.get(key)!r} but now it is "
+                f"Cannot resume: saved run has {key}={saved_value!r} but now it is "
                 f"{value!r}. Run again without --resume."
             )
     finished = {r["id"]: r for r in saved["rows"] if "error" not in r}
@@ -223,12 +229,12 @@ def load_finished_rows(path):
     return finished
 
 
-def run(source_id, limit, resume=False):
-    path = output_path(source_id, limit)
+def run(source_id, limit, mode="vector", resume=False):
+    path = output_path(source_id, limit, mode)
     items = load_items(source_id, limit)
-    finished = load_finished_rows(path) if resume else {}
+    finished = load_finished_rows(path, mode) if resume else {}
     print(f"Loaded {len(items)} questions for source {source_id}.")
-    print(f"Generator: {GENERATOR_MODEL} | Judge: {JUDGE_MODEL} | k={TOP_K}")
+    print(f"Generator: {GENERATOR_MODEL} | Judge: {JUDGE_MODEL} | k={TOP_K} | search: {mode}")
     print(f"Output: {path}")
 
     judge = GeminiJudge()
@@ -255,13 +261,13 @@ def run(source_id, limit, resume=False):
         # ---- run the real pipeline (retriever -> generator) ----
         try:
             result = run_pipeline(
-                source_id, item["query"], k=TOP_K, threshold=RETRIEVAL_THRESHOLD
+                source_id, item["query"], k=TOP_K, threshold=RETRIEVAL_THRESHOLD, mode=mode
             )
         except Exception as exc:
             print("Pipeline failed:", exc)
             row["error"] = f"Pipeline error: {exc}"
             rows.append(row)
-            save_results(path, source_id, limit, rows)
+            save_results(path, source_id, limit, rows, mode)
             continue
 
         row["generated_answer"] = result["answer"]
@@ -282,7 +288,7 @@ def run(source_id, limit, resume=False):
             row["error"] = f"Unknown question_type: {qtype}"
 
         rows.append(row)
-        save_results(path, source_id, limit, rows)
+        save_results(path, source_id, limit, rows, mode)
 
     return rows, path
 
@@ -323,11 +329,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", required=True, help="source_id from golden_set_v2.json")
     parser.add_argument("--limit", type=int, default=None, help="only the first N questions (smoke test)")
+    parser.add_argument("--mode", default="vector", choices=["vector", "hybrid", "hybrid_rerank"],
+                        help="search method to test (default vector = the saved baseline setup)")
     parser.add_argument("--resume", action="store_true",
                         help="keep finished questions from the saved file and run only the rest")
     args = parser.parse_args()
     try:
-        results, out_path = run(args.source, args.limit, resume=args.resume)
+        results, out_path = run(args.source, args.limit, mode=args.mode, resume=args.resume)
         summarize(results, out_path)
     except KeyboardInterrupt:
         print("\nEvaluation interrupted by user.")

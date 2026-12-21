@@ -4,7 +4,7 @@ Uses retrieve() from src/retriever.py and generate_answer() from
 src/generator.py unchanged, so the whole system can be evaluated in one call.
 """
 import time
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from src.retriever import retrieve
 from src.generator import generate_answer
@@ -20,6 +20,7 @@ def run_pipeline(
     question: str,
     k: int = DEFAULT_K,
     threshold: float = DEFAULT_THRESHOLD,
+    mode: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Retrieve chunks for the question, then generate an answer from them.
 
@@ -30,7 +31,7 @@ def run_pipeline(
       latency           - seconds spent in retrieval, generation and total
     """
     t0 = time.perf_counter()
-    sources: List[Dict[str, Any]] = retrieve(video_id, question, k=k, threshold=threshold)
+    sources: List[Dict[str, Any]] = retrieve(video_id, question, k=k, threshold=threshold, mode=mode)
     t1 = time.perf_counter()
 
     if sources:
