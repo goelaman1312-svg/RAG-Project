@@ -133,3 +133,31 @@ def score_correctness(judge, test_case, threshold, row):
         row["answer_correctness"] = None
         row["answer_correctness_reason"] = f"Judge error: {type(exc).__name__}: {exc}"
         print(f"answer_correctness failed: {exc}")
+
+
+# ----------------------------------------------------------------------
+# Run metadata: so every saved result says exactly what produced it
+# ----------------------------------------------------------------------
+def run_metadata(golden_path):
+    """Date, git commit (and whether the tree had uncommitted changes) and a
+    short hash of the golden file, to store in every result file."""
+    import datetime
+    import hashlib
+    import subprocess
+
+    def git(*args):
+        try:
+            return subprocess.run(
+                ["git", *args], capture_output=True, text=True, timeout=10
+            ).stdout.strip()
+        except Exception:
+            return ""
+
+    with open(golden_path, "rb") as f:
+        golden_hash = hashlib.sha256(f.read()).hexdigest()[:10]
+    return {
+        "run_date": datetime.datetime.now().isoformat(timespec="seconds"),
+        "git_commit": git("rev-parse", "--short", "HEAD") or None,
+        "git_dirty": bool(git("status", "--porcelain")),
+        "golden_hash": golden_hash,
+    }

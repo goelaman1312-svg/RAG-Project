@@ -7,7 +7,7 @@ from deepeval.test_case import LLMTestCase
 from deepeval.metrics import FaithfulnessMetric, AnswerRelevancyMetric
 
 from src.generator import generate_answer, GENERATOR_MODEL, TEMPERATURE
-from eval.judge import GeminiJudge, JUDGE_MODEL, score_correctness
+from eval.judge import GeminiJudge, JUDGE_MODEL, score_correctness, run_metadata
 
 load_dotenv()
 
@@ -57,6 +57,7 @@ def save_results(rows):
             "dataset": DATASET_PATH,
             "limit_answerable": LIMIT_ANSWERABLE,
             "limit_unanswerable": LIMIT_UNANSWERABLE,
+            **run_metadata(DATASET_PATH),
         },
         "rows": rows,
     }

@@ -33,7 +33,7 @@ from deepeval.metrics import (
 
 from src.pipeline import run_pipeline, NO_CONTEXT_ANSWER
 from src.generator import GENERATOR_MODEL, TEMPERATURE
-from eval.judge import GeminiJudge, JUDGE_MODEL, score_correctness
+from eval.judge import GeminiJudge, JUDGE_MODEL, score_correctness, run_metadata
 from eval.eval_generator_deepeval import check_refusal
 
 load_dotenv()
@@ -91,6 +91,7 @@ def save_results(path, source_id, limit, rows):
             "golden_set": GOLDEN_PATH,
             "source_id": source_id,
             "limit": limit,
+            **run_metadata(GOLDEN_PATH),
         },
         "rows": rows,
     }
