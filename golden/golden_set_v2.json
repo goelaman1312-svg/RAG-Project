@@ -1,0 +1,809 @@
+[
+  {
+    "id": "g001",
+    "query": "How many real police officers were chasing Jimmy and his four friends, and what was the prize at stake for the police?",
+    "ideal_answer": "One hundred real police officers were chasing Jimmy and his four friends. If the police arrested the group by the end of the day, they would win $500,000. If the group escaped, the police would receive nothing.",
+    "source": "single_video_transcript",
+    "timeline": "00:00–00:26",
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g002",
+    "query": "What preparations were made to help the group escape?",
+    "ideal_answer": "The narrator spent months preparing for the challenge. He set up hundreds of cameras, booby traps, and secret rooms to help the group avoid being caught by the police.",
+    "source": "single_video_transcript",
+    "timeline": "00:34–00:40",
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g003",
+    "query": "How was Darius hiding at the beginning of the challenge, and what happened to him shortly afterward?",
+    "ideal_answer": "Darius initially hid inside a fort covered with hay. However, he was arrested by the police within approximately ten minutes of the challenge beginning.",
+    "source": "single_video_transcript",
+    "timeline": "01:00–01:03; 01:46–01:48",
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g004",
+    "query": "What weakness was identified in the police strategy of forming a line and sweeping through the city?",
+    "ideal_answer": "The speaker explained that if the group managed to sneak past the police line, the officers might not suspect buildings they had already searched. This could give the group an opportunity to hide or move through areas that the police believed were already clear.",
+    "source": "single_video_transcript",
+    "timeline": "01:52–02:06",
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g005",
+    "query": "How did the underground sewer system help the group, and what did they hope to do after passing the police line?",
+    "ideal_answer": "The sewer system allowed the group to move beneath the city while the police searched above ground. The police line passed over them while they were in the sewers, leaving them behind the line. They hoped to reach the surface and run across an open field.",
+    "source": "single_video_transcript",
+    "timeline": "02:12–02:23; 03:11–03:20",
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g006",
+    "query": "What was the purpose of the remote that was left behind, and how could it help the group?",
+    "ideal_answer": "A remote had been left behind that allowed the television to switch between cameras positioned around the city. This gave the group a way to view different camera feeds and monitor activity across the city.",
+    "source": "single_video_transcript",
+    "timeline": "04:49–05:00",
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g007",
+    "query": "What was the plan involving more than 50 doppelgangers and the movie theater?",
+    "ideal_answer": "The plan was to send more than 50 doppelgangers to a movie theater as part of a distraction. The plan involved getting the police inside the theater and locking them in, preventing them from continuing their search as intended.",
+    "source": "single_video_transcript",
+    "timeline": "06:44–07:30",
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g008",
+    "query": "What was the plan to help Darius and Tareq escape from jail, and how was the police headquarters involved?",
+    "ideal_answer": "The plan was to use an underground tunnel that connected directly to the jail and also led to the police headquarters area. The tunnel offered a possible route for the rescue and an escape route if the group was spotted. The speaker also sent his doppelganger to the police headquarters to distract the officers while the plan was carried out.",
+    "source": "single_video_transcript",
+    "timeline": "10:34–10:45; 13:18–13:42",
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g009",
+    "query": "What role did the smoke grenade play during the police pursuit, and what happened to Alison?",
+    "ideal_answer": "Nolan was instructed to drop a smoke grenade during the pursuit. The police then said it was unsafe to continue chasing them. Alison sacrificed herself during this part of the escape, allowing the others to continue their attempt to get away.",
+    "source": "single_video_transcript",
+    "timeline": "15:48–16:29",
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g010",
+    "query": "At the end of the challenge, how many participants had the police caught, how much time remained, and how much money did the police win?",
+    "ideal_answer": "With one and a half hours remaining, the police had caught all five participants. As a result, the police won the $500,000 prize.",
+    "source": "single_video_transcript",
+    "timeline": "19:29–19:34",
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g011",
+    "query": "What city did the challenge take place in?",
+    "ideal_answer": "The transcript does not specify the name of the city where the challenge took place.",
+    "source": "single_video_transcript",
+    "timeline": null,
+    "question_type": "unanswerable",
+    "expected_retrieval": "no_relevant_result",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g012",
+    "query": "What brand and model were the cameras that were installed?",
+    "ideal_answer": "The transcript mentions that hundreds of cameras were installed, but it does not specify their brand or model.",
+    "source": "single_video_transcript",
+    "timeline": null,
+    "question_type": "unanswerable",
+    "expected_retrieval": "no_relevant_result",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g013",
+    "query": "What were the names of the police officers who arrested Darius?",
+    "ideal_answer": "The transcript states that Darius was arrested, but it does not provide the names of the officers who arrested him.",
+    "source": "single_video_transcript",
+    "timeline": null,
+    "question_type": "unanswerable",
+    "expected_retrieval": "no_relevant_result",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g014",
+    "query": "What exact date was the police challenge filmed?",
+    "ideal_answer": "The transcript does not specify the exact filming date of the challenge.",
+    "source": "single_video_transcript",
+    "timeline": null,
+    "question_type": "unanswerable",
+    "expected_retrieval": "no_relevant_result",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g015",
+    "query": "What was the exact model of the television in the hidden room?",
+    "ideal_answer": "The transcript mentions a television and a remote that could switch between city camera feeds, but it does not identify the television's model.",
+    "source": "single_video_transcript",
+    "timeline": null,
+    "question_type": "unanswerable",
+    "expected_retrieval": "no_relevant_result",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g016",
+    "query": "How many police?",
+    "ideal_answer": "Could you clarify whether you mean how many police officers were chasing the group or how many were involved in a particular part of the challenge? The video mentions 100 police officers at the beginning.",
+    "source": "single_video_transcript",
+    "timeline": "00:00–00:05",
+    "question_type": "ambiguous",
+    "expected_retrieval": "retrieve_if_contextually_relevant",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g017",
+    "query": "How much did they win?",
+    "ideal_answer": "Could you clarify whom you mean by 'they'? The police won $500,000 at the end of the challenge. The video also mentions a $100,000 prize for each successful arrest and a separate $100,000 prize for the contestants who survived the challenge.",
+    "source": "single_video_transcript",
+    "timeline": "02:46–02:51; 03:03; 19:29–19:34",
+    "question_type": "ambiguous",
+    "expected_retrieval": "retrieve_if_contextually_relevant",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g018",
+    "query": "What is the capital of France?",
+    "ideal_answer": "This question is unrelated to the MrBeast video. The video transcript contains no information about the capital of France.",
+    "source": "single_video_transcript",
+    "timeline": null,
+    "question_type": "out_of_scope",
+    "expected_retrieval": "no_relevant_result",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g019",
+    "query": "What about the tunnel?",
+    "ideal_answer": "Could you clarify what you want to know about the tunnel, such as where it led, how it was used, or how it helped the escape plan? The video discusses an underground tunnel connected to the jail and police headquarters.",
+    "source": "single_video_transcript",
+    "timeline": "10:34–10:45; 13:18–13:42",
+    "question_type": "ambiguous",
+    "expected_retrieval": "retrieve_if_contextually_relevant",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g020",
+    "query": "How long did it take?",
+    "ideal_answer": "Could you clarify which event you mean? The video mentions several time periods, including Darius being arrested about ten minutes into the challenge and the police catching all five participants with one and a half hours remaining.",
+    "source": "single_video_transcript",
+    "timeline": "01:46–01:48; 19:29–19:34",
+    "question_type": "ambiguous",
+    "expected_retrieval": "clarification_needed",
+    "source_id": "Qtl8lJwbd4g",
+    "source_type": "video",
+    "page": null
+  },
+  {
+    "id": "g021",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "What is the goal of this StatQuest series on neural networks, and what does Part 1 cover?",
+    "ideal_answer": "The goal of the series is to take a peek into the black box by breaking down each concept and technique into its components and walking through how they fit together step by step. Part 1 covers what neural networks do and how they do it.",
+    "timeline": "00:37–00:57",
+    "page": null,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "The goal of this series is to take a peek into the black box by breaking down each concept and technique into its components and walking through how they fit together step by step.",
+      "In this first part, we will learn about what neural networks do and how they do it."
+    ]
+  },
+  {
+    "id": "g022",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "How are neural networks fit to data according to the video, and where in the series is that explained?",
+    "ideal_answer": "Neural networks are fit to data using a method called back propagation. The video says how back propagation estimates the parameters will be covered in Part 2 of the series.",
+    "timeline": "04:12–04:26",
+    "page": null,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "using a method called back propagation. And we will talk about how back propagation estimates these parameters in Part 2 in this series."
+    ]
+  },
+  {
+    "id": "g023",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "How does the presenter's way of drawing neural networks differ from what most tutorials do?",
+    "ideal_answer": "Most tutorials use cool-looking but hard-to-understand graphs and fancy mathematical notation. The presenter instead labels every little thing on the neural network and keeps the math as simple as possible while still being true to the algorithm.",
+    "timeline": "01:26–01:51",
+    "page": null,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "most tutorials use cool looking but hard to understand graphs and fancy mathematical notation to represent neural networks.",
+      "I'm going to label every little thing on the neural network to make it easy to keep track of the details, and the math will be as simple as possible while still being true to the algorithm."
+    ]
+  },
+  {
+    "id": "g024",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "In the drug example, which dosages were effective and which were not?",
+    "ideal_answer": "The low dosages were not effective, the medium dosages were effective, and the high dosages were not effective. They are plotted as 0 for low, 1 for medium and 0 for high.",
+    "timeline": "02:04–02:35",
+    "page": null,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "The low dosages were not effective, so we set them to zero on this graph.",
+      "the medium dosages were effective, so we set them to one, and the high dosages were not effective, so those are set to zero."
+    ]
+  },
+  {
+    "id": "g025",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "Why can't a straight line be fit to the drug dosage data to make predictions?",
+    "ideal_answer": "No matter how the straight line is rotated, it can only accurately predict two of the three dosages.",
+    "timeline": "02:45–02:59",
+    "page": null,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "we can't just fit a straight line to the data to make predictions because no matter how we rotate the straight line, it can only accurately predict two of the three dosages."
+    ]
+  },
+  {
+    "id": "g026",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "What does a neural network consist of, and what do the numbers along its connections represent?",
+    "ideal_answer": "A neural network consists of nodes and connections between the nodes. The numbers along each connection are parameter values that were estimated when the network was fit to the data, analogous to the slope and intercept of a straight line fit to data.",
+    "timeline": "03:41–04:06",
+    "page": null,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "A neural network consists of nodes and connections between the nodes.",
+      "the numbers along each connection represent parameter values that were estimated when this neural network was fit to the data.",
+      "these parameter estimates are analogous to the slope and intercept values"
+    ]
+  },
+  {
+    "id": "g027",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "What are the curved or bent lines inside the nodes called, and which one does this video use?",
+    "ideal_answer": "They are called activation functions. Softplus, ReLU and sigmoid are given as examples, and this video uses the softplus activation function.",
+    "timeline": "05:08–06:15",
+    "page": null,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "The curved or bent lines are called activation functions.",
+      "So we'll use the softplus activation function in this StatQuest."
+    ]
+  },
+  {
+    "id": "g028",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "Which activation functions does the video say are more common in practice than the sigmoid that most people use when teaching?",
+    "ideal_answer": "Most people use the sigmoid activation function when teaching neural networks, but in practice it is much more common to use the ReLU or the softplus activation function.",
+    "timeline": "05:56–06:12",
+    "page": null,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "When most people teach neural networks, they use the sigmoid activation function.",
+      "in practice, it is much more common to use the ReLU activation function or the softplus activation function."
+    ]
+  },
+  {
+    "id": "g029",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "How many input nodes, output nodes and hidden-layer nodes does the simple neural network in the video have?",
+    "ideal_answer": "It has one input node, where the dosage is plugged in, one output node that gives the predicted effectiveness, and only two nodes between them, in a single hidden layer.",
+    "timeline": "06:24–06:46; 07:49–07:51",
+    "page": null,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "It only has one input node where we plug in the dosage, only one output node to tell us the predicted effectiveness and only two nodes between the input and output nodes.",
+      "which has only one hidden layer with two nodes."
+    ]
+  },
+  {
+    "id": "g030",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "What are hidden layers, and how does the video say you decide how many to use?",
+    "ideal_answer": "Hidden layers are the layers of nodes between the input and output nodes. You decide how many hidden layers and how many nodes in each. There are rules of thumb, but you essentially make a guess and see how well the network performs, adding more layers and nodes if needed.",
+    "timeline": "07:09–07:36",
+    "page": null,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "These layers of nodes between the input and output nodes are called hidden layers.",
+      "you essentially make a guess and see how well the neural network performs, adding more layers and nodes if needed."
+    ]
+  },
+  {
+    "id": "g031",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "For the top node in the hidden layer, what does the activation function output when the dosage is zero, and how is it calculated?",
+    "ideal_answer": "The connection multiplies the dosage by -34.4 and adds 2.14, so a dosage of zero gives 2.14 as the x-axis coordinate. Plugging 2.14 into the softplus function, the log of 1 + e^2.14, gives 2.25.",
+    "timeline": "08:27–10:11",
+    "page": null,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "this connection multiplies the dosage by -34.4 and then adds 2.14.",
+      "the log of 1+e^2.14 power is 2.25."
+    ]
+  },
+  {
+    "id": "g032",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "How is the final green squiggle produced from the blue and orange curves?",
+    "ideal_answer": "The y-axis values of the scaled blue curve and the scaled orange curve are added together to give the green squiggle, and then 0.58 is subtracted from its y-axis values so that it fits the data.",
+    "timeline": "14:58–15:21",
+    "page": null,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "Now the neural network tells us to add the y-axis coordinates from the blue curve to the orange curve.",
+      "Then finally, we subtract 0.58 from the y-axis values on the green squiggle"
+    ]
+  },
+  {
+    "id": "g033",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "What does the network predict for a dosage of 0.5, and what conclusion does the video draw?",
+    "ideal_answer": "At a dosage of 0.5 the y-axis coordinate on the green squiggle is 1.03. Since 1.03 is closer to one than to zero, the video concludes that a dosage of 0.5 is effective.",
+    "timeline": "15:23–16:32",
+    "page": null,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "the y-axis coordinate on the green squiggle is 1.03.",
+      "And since 1.03 is closer to one than zero, we will conclude that a dosage equal to 0.5 is effective."
+    ]
+  },
+  {
+    "id": "g034",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "Why are these models called neural networks, and what does the presenter say they should be called instead?",
+    "ideal_answer": "They were invented in the 1940s and 1950s, when people thought the nodes were vaguely like neurons and the connections between the nodes were like synapses. The presenter thinks they should be called big fancy squiggle fitting machines because that is what they do.",
+    "timeline": "16:42–17:08",
+    "page": null,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "way back in the 1940s and '50s, when neural networks were invented, they thought the nodes were vaguely like neurons, and the connections between the nodes were like synapses.",
+      "I think they should be called big fancy squiggle fitting machines because that's what they do."
+    ]
+  },
+  {
+    "id": "g035",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "What are weights and biases in this network, and how do they turn the identical activation functions into the final squiggle?",
+    "ideal_answer": "The parameters that are multiplied are called weights, and the parameters that are added are called biases. The weights and biases on the connections slice, flip and stretch the two identical activation functions into new shapes, which are added together to get an entirely new squiggle that is then shifted to fit the data.",
+    "timeline": "17:10–17:42",
+    "page": null,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "the parameters that we multiply are called weights, and the parameters that we add are called biases.",
+      "the weights and biases on the connections slice them, flip them, and stretch them into new shapes, which are then added together to get a squiggle that is entirely new, and then the squiggle is shifted to fit the data."
+    ]
+  },
+  {
+    "id": "g036",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "How does back propagation estimate the network's parameters, step by step?",
+    "ideal_answer": "The video does not explain this. It only says that back propagation is the method used to fit the network and that how it estimates the parameters will be covered in Part 2 of the series.",
+    "timeline": "04:12–04:26",
+    "page": null,
+    "question_type": "unanswerable",
+    "expected_retrieval": "no_relevant_result",
+    "evidence": [
+      "using a method called back propagation. And we will talk about how back propagation estimates these parameters in Part 2 in this series."
+    ]
+  },
+  {
+    "id": "g037",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "Who invented the first neural network?",
+    "ideal_answer": "The video does not name an inventor. It only says that neural networks were invented way back in the 1940s and 1950s.",
+    "timeline": "16:42–16:55",
+    "page": null,
+    "question_type": "unanswerable",
+    "expected_retrieval": "no_relevant_result",
+    "evidence": [
+      "way back in the 1940s and '50s, when neural networks were invented"
+    ]
+  },
+  {
+    "id": "g038",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "Which software library does the presenter recommend for building neural networks?",
+    "ideal_answer": "The video does not recommend any software library. The only resource it mentions is the StatQuest study guides at statquest.org.",
+    "timeline": "18:08–18:24",
+    "page": null,
+    "question_type": "unanswerable",
+    "expected_retrieval": "no_relevant_result",
+    "evidence": [
+      "check out the StatQuest study guides at statquest.org."
+    ]
+  },
+  {
+    "id": "g039",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "How many nodes are there?",
+    "ideal_answer": "Could you clarify which nodes you mean? The simple network in the video has one input node, one output node and two nodes in its single hidden layer, while the video notes that real networks usually have more input and output nodes and several hidden layers.",
+    "timeline": "06:24–07:15",
+    "page": null,
+    "question_type": "ambiguous",
+    "expected_retrieval": "clarification_needed",
+    "evidence": [
+      "It only has one input node where we plug in the dosage, only one output node to tell us the predicted effectiveness and only two nodes between the input and output nodes.",
+      "neural networks are usually much fancier. And have more than one input node, more than one output node"
+    ]
+  },
+  {
+    "id": "g040",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "What happens when the dosage is zero?",
+    "ideal_answer": "Could you clarify which step you mean? In the video a dosage of zero gives an x-axis coordinate of 2.14 at the top hidden node, with a softplus output of 2.25, and an x-axis coordinate of 1.29 at the bottom hidden node, with an output of 1.53.",
+    "timeline": "08:20–13:32",
+    "page": null,
+    "question_type": "ambiguous",
+    "expected_retrieval": "clarification_needed",
+    "evidence": [
+      "the lowest dosage zero is multiplied by -34.4, and then we add 2.14 to get 2.14 as the x-axis coordinate for the activation function.",
+      "the activation function is 1.29. Now we plug 1.29 into the activation function to get the corresponding y-axis value and get 1.53."
+    ]
+  },
+  {
+    "id": "g041",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "Who won the 2018 FIFA World Cup?",
+    "ideal_answer": "This question is unrelated to the video. The transcript is a StatQuest lesson on neural networks and contains no information about the FIFA World Cup.",
+    "timeline": null,
+    "page": null,
+    "question_type": "out_of_scope",
+    "expected_retrieval": "no_relevant_result",
+    "evidence": []
+  },
+  {
+    "id": "g042",
+    "source_id": "CqOfi41LfDw",
+    "source_type": "video",
+    "source": "statquest_neural_networks_pt1_transcript",
+    "query": "What is a good recipe for banana bread?",
+    "ideal_answer": "This question is unrelated to the video. The transcript is a StatQuest lesson on neural networks and contains no information about cooking or recipes.",
+    "timeline": null,
+    "page": null,
+    "question_type": "out_of_scope",
+    "expected_retrieval": "no_relevant_result",
+    "evidence": []
+  },
+  {
+    "id": "g043",
+    "source_id": "doc_bdfaa68d8984",
+    "source_type": "document",
+    "source": "attention_is_all_you_need_pdf",
+    "query": "What network architecture does the paper propose, and what does it do away with?",
+    "ideal_answer": "The paper proposes the Transformer, a new simple network architecture based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+    "timeline": null,
+    "page": 1,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely."
+    ]
+  },
+  {
+    "id": "g044",
+    "source_id": "doc_bdfaa68d8984",
+    "source_type": "document",
+    "source": "attention_is_all_you_need_pdf",
+    "query": "What BLEU score did the big Transformer reach on the WMT 2014 English-to-German task, and how long was it trained?",
+    "ideal_answer": "It reached 28.4 BLEU, outperforming the best previously reported models, including ensembles, by more than 2.0 BLEU. Training took 3.5 days on 8 P100 GPUs.",
+    "timeline": null,
+    "page": 8,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "(including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4.",
+      "Training took 3.5 days on 8 P100 GPUs."
+    ]
+  },
+  {
+    "id": "g045",
+    "source_id": "doc_bdfaa68d8984",
+    "source_type": "document",
+    "source": "attention_is_all_you_need_pdf",
+    "query": "What limitation of recurrent models does the paper give as the motivation for the Transformer?",
+    "ideal_answer": "Recurrent models compute along the symbol positions, so each hidden state depends on the previous one. This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths because memory constraints limit batching across examples.",
+    "timeline": null,
+    "page": 2,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths, as memory constraints limit batching across examples."
+    ]
+  },
+  {
+    "id": "g046",
+    "source_id": "doc_bdfaa68d8984",
+    "source_type": "document",
+    "source": "attention_is_all_you_need_pdf",
+    "query": "How is the Transformer's encoder built?",
+    "ideal_answer": "The encoder is a stack of N = 6 identical layers. Each layer has two sub-layers: a multi-head self-attention mechanism and a simple, position-wise fully connected feed-forward network. A residual connection is used around each sub-layer, followed by layer normalization, and all sub-layers produce outputs of dimension dmodel = 512.",
+    "timeline": null,
+    "page": 3,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "The encoder is composed of a stack of N = 6 identical layers.",
+      "The first is a multi-head self-attention mechanism",
+      "We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1].",
+      "produce outputs of dimension dmodel = 512."
+    ]
+  },
+  {
+    "id": "g047",
+    "source_id": "doc_bdfaa68d8984",
+    "source_type": "document",
+    "source": "attention_is_all_you_need_pdf",
+    "query": "How does the decoder differ from the encoder, and what is the purpose of masking in its self-attention?",
+    "ideal_answer": "The decoder is also a stack of N = 6 identical layers, but it inserts a third sub-layer that performs multi-head attention over the output of the encoder stack. Its self-attention is masked to prevent positions from attending to subsequent positions, which together with the output embeddings being offset by one position ensures that the prediction for position i can depend only on known outputs at positions less than i.",
+    "timeline": null,
+    "page": 3,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack.",
+      "to prevent positions from attending to subsequent positions.",
+      "ensures that the predictions for position i can depend only on the known outputs at positions less than i."
+    ]
+  },
+  {
+    "id": "g048",
+    "source_id": "doc_bdfaa68d8984",
+    "source_type": "document",
+    "source": "attention_is_all_you_need_pdf",
+    "query": "Why does scaled dot-product attention divide the dot products by the square root of dk?",
+    "ideal_answer": "The authors suspect that for large values of dk the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients. Scaling the dot products by 1/sqrt(dk) counteracts this effect.",
+    "timeline": null,
+    "page": 4,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients",
+      "To counteract this effect, we scale the dot products by"
+    ]
+  },
+  {
+    "id": "g049",
+    "source_id": "doc_bdfaa68d8984",
+    "source_type": "document",
+    "source": "attention_is_all_you_need_pdf",
+    "query": "Why does the Transformer use multi-head attention, and how many heads and what dimensions does the base model use?",
+    "ideal_answer": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions, which a single attention head prevents through averaging. The model employs h = 8 parallel attention heads, each with dk = dv = dmodel/h = 64.",
+    "timeline": null,
+    "page": 5,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions.",
+      "With a single attention head, averaging inhibits this.",
+      "In this work we employ h = 8 parallel attention layers, or heads.",
+      "dk = dv = dmodel/h = 64."
+    ]
+  },
+  {
+    "id": "g050",
+    "source_id": "doc_bdfaa68d8984",
+    "source_type": "document",
+    "source": "attention_is_all_you_need_pdf",
+    "query": "How does the Transformer know the order of the tokens, given that it has no recurrence or convolution?",
+    "ideal_answer": "It adds positional encodings to the input embeddings at the bottoms of the encoder and decoder stacks. The encodings have the same dimension dmodel as the embeddings so the two can be summed, and they are sine and cosine functions of different frequencies.",
+    "timeline": null,
+    "page": 6,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "to the input embeddings at the bottoms of the encoder and decoder stacks.",
+      "so that the two can be summed.",
+      "we use sine and cosine functions of different frequencies"
+    ]
+  },
+  {
+    "id": "g051",
+    "source_id": "doc_bdfaa68d8984",
+    "source_type": "document",
+    "source": "attention_is_all_you_need_pdf",
+    "query": "Did the Transformer generalize to tasks other than translation, and what was the result?",
+    "ideal_answer": "Yes. On English constituency parsing, the Transformer performed surprisingly well despite the lack of task-specific tuning, yielding better results than all previously reported models except the Recurrent Neural Network Grammar. It also outperformed the BerkeleyParser even when trained only on the WSJ training set of about 40K sentences.",
+    "timeline": null,
+    "page": 10,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "yielding better results than all previously reported models with the exception of the Recurrent Neural Network Grammar [8]",
+      "the Transformer outperforms the BerkeleyParser [29] even when training only on the WSJ training set of 40K sentences."
+    ]
+  },
+  {
+    "id": "g052",
+    "source_id": "doc_bdfaa68d8984",
+    "source_type": "document",
+    "source": "attention_is_all_you_need_pdf",
+    "query": "In the model-variation experiments, how did single-head attention compare with the best setting, and what happened when sinusoidal positional encoding was replaced with learned positional embeddings?",
+    "ideal_answer": "Single-head attention was 0.9 BLEU worse than the best setting, and quality also dropped off with too many heads. Replacing the sinusoidal positional encoding with learned positional embeddings gave nearly identical results to the base model.",
+    "timeline": null,
+    "page": 9,
+    "question_type": "answerable",
+    "expected_retrieval": "retrieve_relevant_chunks",
+    "evidence": [
+      "While single-head attention is 0.9 BLEU worse than the best setting, quality also drops off with too many heads.",
+      "and observe nearly identical results to the base model."
+    ]
+  },
+  {
+    "id": "g053",
+    "source_id": "doc_bdfaa68d8984",
+    "source_type": "document",
+    "source": "attention_is_all_you_need_pdf",
+    "query": "What BLEU score did the Transformer achieve on English-to-Spanish translation?",
+    "ideal_answer": "The paper does not report English-to-Spanish results. Its machine translation experiments are on the WMT 2014 English-to-German and English-to-French tasks.",
+    "timeline": null,
+    "page": 8,
+    "question_type": "unanswerable",
+    "expected_retrieval": "no_relevant_result",
+    "evidence": [
+      "On the WMT 2014 English-to-German translation task",
+      "On the WMT 2014 English-to-French translation task"
+    ]
+  },
+  {
+    "id": "g054",
+    "source_id": "doc_bdfaa68d8984",
+    "source_type": "document",
+    "source": "attention_is_all_you_need_pdf",
+    "query": "How much did it cost in US dollars to train the Transformer?",
+    "ideal_answer": "The paper does not give a cost in dollars. It reports training times and hardware, and estimates training cost in floating point operations.",
+    "timeline": null,
+    "page": 8,
+    "question_type": "unanswerable",
+    "expected_retrieval": "no_relevant_result",
+    "evidence": [
+      "We estimate the number of floating point operations used to train a model by multiplying the training time, the number of GPUs used"
+    ]
+  },
+  {
+    "id": "g055",
+    "source_id": "doc_bdfaa68d8984",
+    "source_type": "document",
+    "source": "attention_is_all_you_need_pdf",
+    "query": "How many layers does it have?",
+    "ideal_answer": "Could you clarify which model or component you mean? The base Transformer uses N = 6 identical layers in both the encoder and the decoder, while the constituency parsing experiment uses a 4-layer Transformer.",
+    "timeline": null,
+    "page": 3,
+    "question_type": "ambiguous",
+    "expected_retrieval": "clarification_needed",
+    "evidence": [
+      "The encoder is composed of a stack of N = 6 identical layers.",
+      "The decoder is also composed of a stack of N = 6 identical layers.",
+      "We trained a 4-layer transformer with dmodel = 1024"
+    ]
+  },
+  {
+    "id": "g056",
+    "source_id": "doc_bdfaa68d8984",
+    "source_type": "document",
+    "source": "attention_is_all_you_need_pdf",
+    "query": "What is the best way to season a cast iron pan?",
+    "ideal_answer": "This question is unrelated to the document. The paper is about the Transformer neural network architecture and contains no information about cooking.",
+    "timeline": null,
+    "page": null,
+    "question_type": "out_of_scope",
+    "expected_retrieval": "no_relevant_result",
+    "evidence": []
+  }
+]

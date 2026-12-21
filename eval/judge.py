@@ -85,3 +85,51 @@ class GeminiJudge(DeepEvalBaseLLM):
 
     def get_model_name(self):
         return self.model_name
+
+
+# ----------------------------------------------------------------------
+# Answer correctness (GEval): is the answer factually right vs the ideal?
+# ----------------------------------------------------------------------
+CORRECTNESS_STEPS = [
+    "Read the expected output and list its key facts: names, numbers, "
+    "causes, and relationships.",
+    "Check whether the actual output states each key fact from the expected "
+    "output, allowing different wording.",
+    "Penalize any statement in the actual output that contradicts the "
+    "expected output or states a different fact.",
+    "Do not penalize extra detail that does not contradict the expected "
+    "output, and do not penalize style or length.",
+    "Give a high score only if the actual output contains all the key facts "
+    "without contradiction; give a low score if key facts are missing or wrong.",
+]
+
+
+def score_correctness(judge, test_case, threshold, row):
+    """Add 'answer_correctness' and its reason to `row` using a DeepEval GEval metric.
+
+    Needs test_case.input, actual_output and expected_output.
+    """
+    from deepeval.metrics import GEval
+    from deepeval.test_case import SingleTurnParams
+
+    try:
+        metric = GEval(
+            name="Answer Correctness",
+            evaluation_params=[
+                SingleTurnParams.INPUT,
+                SingleTurnParams.ACTUAL_OUTPUT,
+                SingleTurnParams.EXPECTED_OUTPUT,
+            ],
+            evaluation_steps=CORRECTNESS_STEPS,
+            model=judge,
+            threshold=threshold,
+            async_mode=False,
+        )
+        metric.measure(test_case)
+        row["answer_correctness"] = float(metric.score) if metric.score is not None else None
+        row["answer_correctness_reason"] = metric.reason
+        print(f"answer_correctness: {row['answer_correctness']}")
+    except Exception as exc:
+        row["answer_correctness"] = None
+        row["answer_correctness_reason"] = f"Judge error: {type(exc).__name__}: {exc}"
+        print(f"answer_correctness failed: {exc}")

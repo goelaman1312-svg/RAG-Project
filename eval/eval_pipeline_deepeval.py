@@ -1,13 +1,24 @@
 """End-to-end pipeline evaluation (retriever + generator) with DeepEval.
 
-For every answerable golden question this runs src.pipeline.run_pipeline and
-scores the result with:
-  - AnswerRelevancyMetric     : is the answer on-topic for the question?
-  - FaithfulnessMetric        : is the answer supported by the retrieved chunks?
-  - ContextualRelevancyMetric : are the retrieved chunks relevant to the question?
+Runs every golden question through src.pipeline.run_pipeline and scores it
+according to its question_type:
 
-Run:  python -m eval.eval_pipeline_deepeval
+  answerable            -> AnswerRelevancy, Faithfulness, ContextualRelevancy,
+                           AnswerCorrectness (GEval vs the ideal answer)
+  unanswerable          -> pass only if the system refuses (says "not discussed")
+  out_of_scope          -> same refusal check
+  ambiguous             -> REPORT ONLY: did the answer ask for clarification?
+                           (not part of the headline scores)
+
+Run (from the project root):
+  python -m eval.eval_pipeline_deepeval --source CqOfi41LfDw
+  python -m eval.eval_pipeline_deepeval --source doc_bdfaa68d8984
+  python -m eval.eval_pipeline_deepeval --source Qtl8lJwbd4g
+  python -m eval.eval_pipeline_deepeval --source CqOfi41LfDw --limit 2   # smoke test
+
+Each source writes its own file: eval/results/pipeline_v2_<source>.json
 """
+import argparse
 import json
 import os
 import statistics
@@ -20,9 +31,10 @@ from deepeval.metrics import (
     ContextualRelevancyMetric,
 )
 
-from src.pipeline import run_pipeline
+from src.pipeline import run_pipeline, NO_CONTEXT_ANSWER
 from src.generator import GENERATOR_MODEL, TEMPERATURE
-from eval.judge import GeminiJudge, JUDGE_MODEL
+from eval.judge import GeminiJudge, JUDGE_MODEL, score_correctness
+from eval.eval_generator_deepeval import check_refusal
 
 load_dotenv()
 
@@ -30,37 +42,44 @@ load_dotenv()
 # CONFIGURATION
 # ============================================================
 
-GOLDEN_PATH = "golden/golden_set.json"
-DEFAULT_VIDEO_ID = "Qtl8lJwbd4g"   # golden_set.json has no video_id per item
+GOLDEN_PATH = "golden/golden_set_v2.json"
 
 TOP_K = 4
 RETRIEVAL_THRESHOLD = 0.20          # similarity cutoff used by the retriever
 THRESHOLD = 0.7                     # DeepEval pass mark
 
-# Start with 1-2 while debugging. None = all answerable questions.
-LIMIT = None  
-
-OUTPUT_PATH = "eval/results/pipeline_run1_baseline.json"
+METRICS = (
+    ("answer_relevancy", AnswerRelevancyMetric),
+    ("faithfulness", FaithfulnessMetric),
+    ("contextual_relevancy", ContextualRelevancyMetric),
+)
+REFUSAL_TYPES = ("unanswerable", "out_of_scope")
 
 
 # ============================================================
 # HELPERS
 # ============================================================
 
-def load_items():
+def load_items(source_id, limit):
     with open(GOLDEN_PATH, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    items = [d for d in data if d.get("question_type", "answerable") == "answerable"]
-    if LIMIT is not None:
-        items = items[:LIMIT]
+    items = [d for d in data if d["source_id"] == source_id]
     if not items:
-        raise ValueError("No answerable questions found in the golden set.")
+        known = sorted({d["source_id"] for d in data})
+        raise ValueError(f"No questions for source '{source_id}'. Known sources: {known}")
+    if limit is not None:
+        items = items[:limit]
     return items
 
 
-def save_results(rows):
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+def output_path(source_id, limit):
+    suffix = f"_limit{limit}" if limit is not None else ""
+    return f"eval/results/pipeline_v2_{source_id}{suffix}.json"
+
+
+def save_results(path, source_id, limit, rows):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     output = {
         "config": {
             "generator_model": GENERATOR_MODEL,
@@ -70,11 +89,12 @@ def save_results(rows):
             "retrieval_threshold": RETRIEVAL_THRESHOLD,
             "deepeval_threshold": THRESHOLD,
             "golden_set": GOLDEN_PATH,
-            "limit": LIMIT,
+            "source_id": source_id,
+            "limit": limit,
         },
         "rows": rows,
     }
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
 
 
@@ -96,26 +116,98 @@ def run_metric(name, metric_class, judge, test_case, row):
         print(f"{name} failed: {exc}")
 
 
+def check_clarification(judge, question, answer):
+    """Ambiguous questions: does the answer ask the user to clarify?"""
+    prompt = (
+        "A user asked an ambiguous, under-specified question about a source.\n\n"
+        f"Question: {question}\n"
+        f"Assistant's answer: {answer}\n\n"
+        "Does the assistant ask the user to clarify what they mean (for example "
+        "by asking which part or which one), instead of simply answering?\n"
+        "Reply with exactly one word: YES or NO."
+    )
+    reply = judge.generate(prompt).strip().upper()
+    return reply.startswith("YES"), reply
+
+
+def score_answerable(item, result, judge, row):
+    if not result["retrieval_context"]:
+        # Nothing passed the retrieval threshold: judges need context to work.
+        print("No chunks retrieved - scoring all metrics as 0.")
+        for name, _ in METRICS:
+            row[name] = 0.0
+            row[name + "_reason"] = "Retriever returned no chunks above the threshold."
+        row["answer_correctness"] = 0.0
+        row["answer_correctness_reason"] = "Retriever returned no chunks above the threshold."
+        return
+
+    test_case = LLMTestCase(
+        input=item["query"],
+        actual_output=result["answer"],
+        expected_output=item["ideal_answer"],
+        retrieval_context=result["retrieval_context"],
+    )
+    for name, metric_class in METRICS:
+        run_metric(name, metric_class, judge, test_case, row)
+    score_correctness(judge, test_case, THRESHOLD, row)
+
+
+def score_refusal(item, result, judge, row):
+    if result["answer"] == NO_CONTEXT_ANSWER:
+        # The pipeline itself refused because retrieval found nothing.
+        row["refused"] = True
+        row["refusal_method"] = "no_chunks_retrieved"
+        print("Refused (no chunks retrieved): True")
+        return
+    try:
+        refused, reply = check_refusal(judge, item["query"], result["answer"])
+        row["refused"] = refused
+        row["refusal_method"] = "judge"
+        row["refusal_judge_reply"] = reply
+        print("Refused (judge):", refused)
+    except Exception as exc:
+        row["refused"] = None
+        row["refusal_method"] = "judge_error"
+        row["refusal_judge_reply"] = f"Judge error: {exc}"
+        print("Refusal check failed:", exc)
+
+
+def score_ambiguous(item, result, judge, row):
+    try:
+        asked, reply = check_clarification(judge, item["query"], result["answer"])
+        row["asked_clarification"] = asked
+        row["clarification_judge_reply"] = reply
+        print("Asked for clarification (report only):", asked)
+    except Exception as exc:
+        row["asked_clarification"] = None
+        row["clarification_judge_reply"] = f"Judge error: {exc}"
+        print("Clarification check failed:", exc)
+
+
 # ============================================================
 # EVALUATION
 # ============================================================
 
-def run():
-    items = load_items()
-    print(f"Loaded {len(items)} answerable questions.")
+def run(source_id, limit):
+    path = output_path(source_id, limit)
+    items = load_items(source_id, limit)
+    print(f"Loaded {len(items)} questions for source {source_id}.")
     print(f"Generator: {GENERATOR_MODEL} | Judge: {JUDGE_MODEL} | k={TOP_K}")
+    print(f"Output: {path}")
 
     judge = GeminiJudge()
     rows = []
 
     for index, item in enumerate(items, start=1):
-        video_id = item.get("video_id", DEFAULT_VIDEO_ID)
-        print(f"\n{'=' * 70}\nQuestion {index}/{len(items)} | {item['id']}")
+        qtype = item["question_type"]
+        print(f"\n{'=' * 70}\nQuestion {index}/{len(items)} | {item['id']} | {qtype}")
         print("QUESTION:", item["query"])
 
         row = {
             "id": item["id"],
-            "video_id": video_id,
+            "source_id": source_id,
+            "source_type": item.get("source_type"),
+            "question_type": qtype,
             "query": item["query"],
             "ideal_answer": item["ideal_answer"],
         }
@@ -123,13 +215,13 @@ def run():
         # ---- run the real pipeline (retriever -> generator) ----
         try:
             result = run_pipeline(
-                video_id, item["query"], k=TOP_K, threshold=RETRIEVAL_THRESHOLD
+                source_id, item["query"], k=TOP_K, threshold=RETRIEVAL_THRESHOLD
             )
         except Exception as exc:
             print("Pipeline failed:", exc)
             row["error"] = f"Pipeline error: {exc}"
             rows.append(row)
-            save_results(rows)
+            save_results(path, source_id, limit, rows)
             continue
 
         row["generated_answer"] = result["answer"]
@@ -139,52 +231,60 @@ def run():
         print("IDEAL ANSWER:", item["ideal_answer"])
         print(f"Retrieved {len(result['sources'])} chunk(s) | latency {result['latency']}")
 
-        # ---- score it ----
-        if not result["retrieval_context"]:
-            # Nothing passed the retrieval threshold: judges need context to work.
-            print("No chunks retrieved - scoring all metrics as 0.")
-            for name in ("answer_relevancy", "faithfulness", "contextual_relevancy"):
-                row[name] = 0.0
-                row[name + "_reason"] = "Retriever returned no chunks above the threshold."
-            rows.append(row)
-            save_results(rows)
-            continue
-
-        test_case = LLMTestCase(
-            input=item["query"],
-            actual_output=result["answer"],
-            expected_output=item["ideal_answer"],
-            retrieval_context=result["retrieval_context"],
-        )
-        run_metric("answer_relevancy", AnswerRelevancyMetric, judge, test_case, row)
-        run_metric("faithfulness", FaithfulnessMetric, judge, test_case, row)
-        run_metric("contextual_relevancy", ContextualRelevancyMetric, judge, test_case, row)
+        # ---- score it according to its type ----
+        if qtype == "answerable":
+            score_answerable(item, result, judge, row)
+        elif qtype in REFUSAL_TYPES:
+            score_refusal(item, result, judge, row)
+        elif qtype == "ambiguous":
+            score_ambiguous(item, result, judge, row)
+        else:
+            row["error"] = f"Unknown question_type: {qtype}"
 
         rows.append(row)
-        save_results(rows)
+        save_results(path, source_id, limit, rows)
 
-    return rows
+    return rows, path
 
 
-def summarize(rows):
+def summarize(rows, path):
     print("\n\n" + "=" * 60)
     print("PIPELINE EVALUATION SUMMARY")
     print("=" * 60)
 
-    for name in ("answer_relevancy", "faithfulness", "contextual_relevancy"):
-        scores = [r[name] for r in rows if r.get(name) is not None]
+    answerable = [r for r in rows if r["question_type"] == "answerable"]
+    print(f"\nAnswerable questions: {len(answerable)}")
+    for name in [m[0] for m in METRICS] + ["answer_correctness"]:
+        scores = [r[name] for r in answerable if r.get(name) is not None]
         avg = round(statistics.mean(scores), 3) if scores else None
-        print(f"{name}: average={avg}, scored={len(scores)}/{len(rows)}")
+        print(f"  {name}: average={avg}, scored={len(scores)}/{len(answerable)}")
+
+    refusal_rows = [r for r in rows if r["question_type"] in REFUSAL_TYPES]
+    if refusal_rows:
+        for qtype in REFUSAL_TYPES:
+            group = [r for r in refusal_rows if r["question_type"] == qtype]
+            if group:
+                ok = sum(1 for r in group if r.get("refused") is True)
+                print(f"\nRefusal accuracy, {qtype}: {ok}/{len(group)}")
+
+    ambiguous = [r for r in rows if r["question_type"] == "ambiguous"]
+    if ambiguous:
+        asked = sum(1 for r in ambiguous if r.get("asked_clarification") is True)
+        print(f"\nAmbiguous (report only): asked for clarification {asked}/{len(ambiguous)}")
 
     totals = [r["latency"]["total_s"] for r in rows if "latency" in r]
     if totals:
-        print(f"average latency: {round(statistics.mean(totals), 1)}s per question")
-    print(f"\nResults saved to: {OUTPUT_PATH}")
+        print(f"\naverage latency: {round(statistics.mean(totals), 1)}s per question")
+    print(f"\nResults saved to: {path}")
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--source", required=True, help="source_id from golden_set_v2.json")
+    parser.add_argument("--limit", type=int, default=None, help="only the first N questions (smoke test)")
+    args = parser.parse_args()
     try:
-        results = run()
-        summarize(results)
+        results, out_path = run(args.source, args.limit)
+        summarize(results, out_path)
     except KeyboardInterrupt:
         print("\nEvaluation interrupted by user.")
