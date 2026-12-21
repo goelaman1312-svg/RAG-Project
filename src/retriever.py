@@ -1,5 +1,5 @@
 from typing import List, Dict, Any, Optional
-from src.config import OLLAMA_BASE_URL, RETRIEVAL_MODE
+from src.config import OLLAMA_BASE_URL, RETRIEVAL_MODE, RERANKER_MODEL, RERANK_CANDIDATES
 from langchain_ollama import OllamaEmbeddings
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
@@ -86,7 +86,7 @@ def retrieve(
         return _vector_search(video_id, question, k, threshold)
     if mode == "hybrid":
         return _hybrid_search(video_id, question, k, threshold)
-    raise NotImplementedError(f"Retrieval mode {mode!r} is not built yet.")
+    return _hybrid_rerank_search(video_id, question, k, threshold)
 
 
 def _vector_search(video_id: str, question: str, k: int, threshold: float) -> List[Dict[str, Any]]:
@@ -188,6 +188,30 @@ def _hybrid_search(video_id: str, question: str, k: int, threshold: float) -> Li
             "page": info["meta"].get("page"),
         })
     return sources
+
+
+# ------------------------------------------------------------- reranker
+_reranker = None
+
+
+def _get_reranker():
+    """Load the reranker model once (the first call downloads it if needed)."""
+    global _reranker
+    if _reranker is None:
+        from sentence_transformers import CrossEncoder
+        _reranker = CrossEncoder(RERANKER_MODEL)
+    return _reranker
+
+
+def _hybrid_rerank_search(video_id: str, question: str, k: int, threshold: float) -> List[Dict[str, Any]]:
+    """Hybrid search finds more candidates than we need, then a reranker model
+    reads the question together with each candidate and keeps the best k."""
+    candidates = _hybrid_search(video_id, question, max(k, RERANK_CANDIDATES), threshold)
+    if len(candidates) <= 1:
+        return candidates
+    scores = _get_reranker().predict([(question, c["text"]) for c in candidates])
+    ranked = sorted(zip(candidates, scores), key=lambda pair: float(pair[1]), reverse=True)
+    return [c for c, _ in ranked[:k]]
 
 
 def count_chunks(video_id: str) -> int:
