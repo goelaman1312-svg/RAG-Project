@@ -11,7 +11,7 @@ import json
 import statistics
 import sys
 
-PIPELINE_METRICS = ("answer_relevancy", "faithfulness", "contextual_relevancy", "answer_correctness")
+PIPELINE_METRICS = ("answer_relevancy", "faithfulness", "contextual_relevancy", "answer_correctness", "answer_completeness")
 
 
 def avg(rows, key):

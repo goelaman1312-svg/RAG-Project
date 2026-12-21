@@ -7,7 +7,10 @@ from deepeval.test_case import LLMTestCase
 from deepeval.metrics import FaithfulnessMetric, AnswerRelevancyMetric
 
 from src.generator import generate_answer, GENERATOR_MODEL, TEMPERATURE
-from eval.judge import GeminiJudge, JUDGE_MODEL, score_correctness, run_metadata
+from eval.judge import (
+    GeminiJudge, JUDGE_MODEL, score_correctness, score_completeness,
+    run_metadata, force_utf8_output,
+)
 
 load_dotenv()
 
@@ -164,6 +167,7 @@ def run():
             )
             run_metric("answer_relevancy", AnswerRelevancyMetric, judge, test_case, row)
             score_correctness(judge, test_case, THRESHOLD, row)
+            score_completeness(judge, test_case, THRESHOLD, row)
         else:
             try:
                 refused, reply = check_refusal(judge, item["query"], answer)
@@ -186,7 +190,7 @@ def summarize(rows):
     print("GENERATOR EVALUATION SUMMARY")
     print("=" * 60)
 
-    for name in ("faithfulness", "answer_relevancy", "answer_correctness"):
+    for name in ("faithfulness", "answer_relevancy", "answer_correctness", "answer_completeness"):
         scores = [r[name] for r in rows if r.get(name) is not None]
         total = sum(1 for r in rows if r["question_type"] == "answerable")
         avg = round(statistics.mean(scores), 3) if scores else None
@@ -199,6 +203,7 @@ def summarize(rows):
 
 
 if __name__ == "__main__":
+    force_utf8_output()
     try:
         results = run()
         summarize(results)

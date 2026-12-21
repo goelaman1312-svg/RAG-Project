@@ -4,7 +4,7 @@ Runs every golden question through src.pipeline.run_pipeline and scores it
 according to its question_type:
 
   answerable            -> AnswerRelevancy, Faithfulness, ContextualRelevancy,
-                           AnswerCorrectness (GEval vs the ideal answer)
+                           AnswerCorrectness and AnswerCompleteness (GEval vs the ideal answer)
   unanswerable          -> pass only if the system refuses (says "not discussed")
   out_of_scope          -> same refusal check
   ambiguous             -> REPORT ONLY: did the answer ask for clarification?
@@ -15,6 +15,7 @@ Run (from the project root):
   python -m eval.eval_pipeline_deepeval --source doc_bdfaa68d8984
   python -m eval.eval_pipeline_deepeval --source Qtl8lJwbd4g
   python -m eval.eval_pipeline_deepeval --source CqOfi41LfDw --limit 2   # smoke test
+  python -m eval.eval_pipeline_deepeval --source doc_bdfaa68d8984 --resume  # continue an interrupted run
 
 Each source writes its own file: eval/results/pipeline_v2_<source>.json
 """
@@ -33,7 +34,10 @@ from deepeval.metrics import (
 
 from src.pipeline import run_pipeline, NO_CONTEXT_ANSWER
 from src.generator import GENERATOR_MODEL, TEMPERATURE
-from eval.judge import GeminiJudge, JUDGE_MODEL, score_correctness, run_metadata
+from eval.judge import (
+    GeminiJudge, JUDGE_MODEL, score_correctness, score_completeness,
+    run_metadata, force_utf8_output,
+)
 from eval.eval_generator_deepeval import check_refusal
 
 load_dotenv()
@@ -138,8 +142,9 @@ def score_answerable(item, result, judge, row):
         for name, _ in METRICS:
             row[name] = 0.0
             row[name + "_reason"] = "Retriever returned no chunks above the threshold."
-        row["answer_correctness"] = 0.0
-        row["answer_correctness_reason"] = "Retriever returned no chunks above the threshold."
+        for extra in ("answer_correctness", "answer_completeness"):
+            row[extra] = 0.0
+            row[extra + "_reason"] = "Retriever returned no chunks above the threshold."
         return
 
     test_case = LLMTestCase(
@@ -151,6 +156,7 @@ def score_answerable(item, result, judge, row):
     for name, metric_class in METRICS:
         run_metric(name, metric_class, judge, test_case, row)
     score_correctness(judge, test_case, THRESHOLD, row)
+    score_completeness(judge, test_case, THRESHOLD, row)
 
 
 def score_refusal(item, result, judge, row):
@@ -189,9 +195,38 @@ def score_ambiguous(item, result, judge, row):
 # EVALUATION
 # ============================================================
 
-def run(source_id, limit):
+def load_finished_rows(path):
+    """For --resume: return {question id: saved row} for questions that already
+    finished without a pipeline error. Refuses if the saved run used different
+    settings, so results from two different setups are never mixed."""
+    if not os.path.exists(path):
+        print(f"--resume: no saved file at {path}, starting from question 1.")
+        return {}
+    with open(path, "r", encoding="utf-8") as f:
+        saved = json.load(f)
+    old, now = saved["config"], run_metadata(GOLDEN_PATH)
+    expected = {
+        "golden_hash": now["golden_hash"],
+        "generator_model": GENERATOR_MODEL,
+        "judge": JUDGE_MODEL,
+        "top_k": TOP_K,
+        "retrieval_threshold": RETRIEVAL_THRESHOLD,
+    }
+    for key, value in expected.items():
+        if old.get(key) != value:
+            raise RuntimeError(
+                f"Cannot resume: saved run has {key}={old.get(key)!r} but now it is "
+                f"{value!r}. Run again without --resume."
+            )
+    finished = {r["id"]: r for r in saved["rows"] if "error" not in r}
+    print(f"--resume: keeping {len(finished)} finished question(s) from {path}.")
+    return finished
+
+
+def run(source_id, limit, resume=False):
     path = output_path(source_id, limit)
     items = load_items(source_id, limit)
+    finished = load_finished_rows(path) if resume else {}
     print(f"Loaded {len(items)} questions for source {source_id}.")
     print(f"Generator: {GENERATOR_MODEL} | Judge: {JUDGE_MODEL} | k={TOP_K}")
     print(f"Output: {path}")
@@ -201,6 +236,10 @@ def run(source_id, limit):
 
     for index, item in enumerate(items, start=1):
         qtype = item["question_type"]
+        if item["id"] in finished:
+            print(f"\nQuestion {index}/{len(items)} | {item['id']} already finished - skipped.")
+            rows.append(finished[item["id"]])
+            continue
         print(f"\n{'=' * 70}\nQuestion {index}/{len(items)} | {item['id']} | {qtype}")
         print("QUESTION:", item["query"])
 
@@ -255,7 +294,7 @@ def summarize(rows, path):
 
     answerable = [r for r in rows if r["question_type"] == "answerable"]
     print(f"\nAnswerable questions: {len(answerable)}")
-    for name in [m[0] for m in METRICS] + ["answer_correctness"]:
+    for name in [m[0] for m in METRICS] + ["answer_correctness", "answer_completeness"]:
         scores = [r[name] for r in answerable if r.get(name) is not None]
         avg = round(statistics.mean(scores), 3) if scores else None
         print(f"  {name}: average={avg}, scored={len(scores)}/{len(answerable)}")
@@ -280,12 +319,15 @@ def summarize(rows, path):
 
 
 if __name__ == "__main__":
+    force_utf8_output()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", required=True, help="source_id from golden_set_v2.json")
     parser.add_argument("--limit", type=int, default=None, help="only the first N questions (smoke test)")
+    parser.add_argument("--resume", action="store_true",
+                        help="keep finished questions from the saved file and run only the rest")
     args = parser.parse_args()
     try:
-        results, out_path = run(args.source, args.limit)
+        results, out_path = run(args.source, args.limit, resume=args.resume)
         summarize(results, out_path)
     except KeyboardInterrupt:
         print("\nEvaluation interrupted by user.")

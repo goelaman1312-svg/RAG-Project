@@ -104,35 +104,68 @@ CORRECTNESS_STEPS = [
 ]
 
 
-def score_correctness(judge, test_case, threshold, row):
-    """Add 'answer_correctness' and its reason to `row` using a DeepEval GEval metric.
+COMPLETENESS_STEPS = [
+    "Split the input question into its separate parts (a question can ask "
+    "for several things at once).",
+    "Read the expected output and list the key points it contains.",
+    "Check that the actual output answers every part of the question and "
+    "includes every key point from the expected output, allowing different wording.",
+    "Penalize each missing part or missing key point. Do NOT penalize wrong "
+    "facts here (correctness is judged separately), extra detail, style or length.",
+    "Give a high score only if nothing asked for is missing; give a low score "
+    "if the actual output answers only part of the question.",
+]
 
-    Needs test_case.input, actual_output and expected_output.
-    """
+
+def _geval(judge, test_case, threshold, row, key, name, steps):
+    """Run one DeepEval GEval metric and store `key` and `key_reason` in `row`."""
     from deepeval.metrics import GEval
     from deepeval.test_case import SingleTurnParams
 
     try:
         metric = GEval(
-            name="Answer Correctness",
+            name=name,
             evaluation_params=[
                 SingleTurnParams.INPUT,
                 SingleTurnParams.ACTUAL_OUTPUT,
                 SingleTurnParams.EXPECTED_OUTPUT,
             ],
-            evaluation_steps=CORRECTNESS_STEPS,
+            evaluation_steps=steps,
             model=judge,
             threshold=threshold,
             async_mode=False,
         )
         metric.measure(test_case)
-        row["answer_correctness"] = float(metric.score) if metric.score is not None else None
-        row["answer_correctness_reason"] = metric.reason
-        print(f"answer_correctness: {row['answer_correctness']}")
+        row[key] = float(metric.score) if metric.score is not None else None
+        row[key + "_reason"] = metric.reason
+        print(f"{key}: {row[key]}")
     except Exception as exc:
-        row["answer_correctness"] = None
-        row["answer_correctness_reason"] = f"Judge error: {type(exc).__name__}: {exc}"
-        print(f"answer_correctness failed: {exc}")
+        row[key] = None
+        row[key + "_reason"] = f"Judge error: {type(exc).__name__}: {exc}"
+        print(f"{key} failed: {exc}")
+
+
+def score_correctness(judge, test_case, threshold, row):
+    """Adds 'answer_correctness': are the facts right compared with the ideal answer?"""
+    _geval(judge, test_case, threshold, row, "answer_correctness",
+           "Answer Correctness", CORRECTNESS_STEPS)
+
+
+def score_completeness(judge, test_case, threshold, row):
+    """Adds 'answer_completeness': does the answer cover every part of the question?"""
+    _geval(judge, test_case, threshold, row, "answer_completeness",
+           "Answer Completeness", COMPLETENESS_STEPS)
+
+
+def force_utf8_output():
+    """Windows consoles can crash on symbols such as the square-root sign.
+    Call this once at program start so printing never fails."""
+    import sys
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
 
 
 # ----------------------------------------------------------------------
