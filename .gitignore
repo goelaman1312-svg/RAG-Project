@@ -9,3 +9,6 @@ __pycache__/
 
 # Local vector database (rebuilt by re-adding sources)
 chroma_store/
+
+# Private notes (never commit)
+PROJECT_NOTES.md
