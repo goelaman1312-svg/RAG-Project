@@ -33,6 +33,7 @@ from deepeval.metrics import (
 )
 
 from src.pipeline import run_pipeline, NO_CONTEXT_ANSWER
+from src.config import RERANK_CANDIDATES
 from src.generator import GENERATOR_MODEL, TEMPERATURE
 from eval.judge import (
     GeminiJudge, JUDGE_MODEL, score_correctness, score_completeness,
@@ -49,7 +50,7 @@ load_dotenv()
 GOLDEN_PATH = "golden/golden_set_v2.json"
 
 TOP_K = 4
-RETRIEVAL_THRESHOLD = 0.20          # similarity cutoff used by the retriever
+RETRIEVAL_THRESHOLD = 0.20          # default cutoff = the saved baselines; change it with --threshold
 THRESHOLD = 0.7                     # DeepEval pass mark
 
 METRICS = (
@@ -77,14 +78,16 @@ def load_items(source_id, limit):
     return items
 
 
-def output_path(source_id, limit, mode):
+def output_path(source_id, limit, mode, threshold):
     suffix = f"_limit{limit}" if limit is not None else ""
     # "vector" keeps the original file names, so the saved baselines are never overwritten.
     prefix = "pipeline_v2" if mode == "vector" else f"pipeline_v2_{mode}"
+    if threshold != RETRIEVAL_THRESHOLD:  # a different cutoff gets its own file name
+        suffix += f"_t{threshold:g}"
     return f"eval/results/{prefix}_{source_id}{suffix}.json"
 
 
-def save_results(path, source_id, limit, rows, mode):
+def save_results(path, source_id, limit, rows, mode, threshold):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     output = {
         "config": {
@@ -93,7 +96,8 @@ def save_results(path, source_id, limit, rows, mode):
             "judge": JUDGE_MODEL,
             "search_mode": mode,
             "top_k": TOP_K,
-            "retrieval_threshold": RETRIEVAL_THRESHOLD,
+            "retrieval_threshold": threshold,
+            "rerank_candidates": RERANK_CANDIDATES,
             "deepeval_threshold": THRESHOLD,
             "golden_set": GOLDEN_PATH,
             "source_id": source_id,
@@ -198,7 +202,7 @@ def score_ambiguous(item, result, judge, row):
 # EVALUATION
 # ============================================================
 
-def load_finished_rows(path, mode):
+def load_finished_rows(path, mode, threshold):
     """For --resume: return {question id: saved row} for questions that already
     finished without a pipeline error. Refuses if the saved run used different
     settings, so results from two different setups are never mixed."""
@@ -214,7 +218,7 @@ def load_finished_rows(path, mode):
         "judge": JUDGE_MODEL,
         "search_mode": mode,
         "top_k": TOP_K,
-        "retrieval_threshold": RETRIEVAL_THRESHOLD,
+        "retrieval_threshold": threshold,
     }
     for key, value in expected.items():
         # files saved before --mode existed were all made with the "vector" search
@@ -229,12 +233,12 @@ def load_finished_rows(path, mode):
     return finished
 
 
-def run(source_id, limit, mode="vector", resume=False):
-    path = output_path(source_id, limit, mode)
+def run(source_id, limit, mode="vector", resume=False, threshold=RETRIEVAL_THRESHOLD):
+    path = output_path(source_id, limit, mode, threshold)
     items = load_items(source_id, limit)
-    finished = load_finished_rows(path, mode) if resume else {}
+    finished = load_finished_rows(path, mode, threshold) if resume else {}
     print(f"Loaded {len(items)} questions for source {source_id}.")
-    print(f"Generator: {GENERATOR_MODEL} | Judge: {JUDGE_MODEL} | k={TOP_K} | search: {mode}")
+    print(f"Generator: {GENERATOR_MODEL} | Judge: {JUDGE_MODEL} | k={TOP_K} | search: {mode} | cutoff: {threshold}")
     print(f"Output: {path}")
 
     judge = GeminiJudge()
@@ -261,13 +265,13 @@ def run(source_id, limit, mode="vector", resume=False):
         # ---- run the real pipeline (retriever -> generator) ----
         try:
             result = run_pipeline(
-                source_id, item["query"], k=TOP_K, threshold=RETRIEVAL_THRESHOLD, mode=mode
+                source_id, item["query"], k=TOP_K, threshold=threshold, mode=mode
             )
         except Exception as exc:
             print("Pipeline failed:", exc)
             row["error"] = f"Pipeline error: {exc}"
             rows.append(row)
-            save_results(path, source_id, limit, rows, mode)
+            save_results(path, source_id, limit, rows, mode, threshold)
             continue
 
         row["generated_answer"] = result["answer"]
@@ -288,7 +292,7 @@ def run(source_id, limit, mode="vector", resume=False):
             row["error"] = f"Unknown question_type: {qtype}"
 
         rows.append(row)
-        save_results(path, source_id, limit, rows, mode)
+        save_results(path, source_id, limit, rows, mode, threshold)
 
     return rows, path
 
@@ -331,11 +335,13 @@ if __name__ == "__main__":
     parser.add_argument("--limit", type=int, default=None, help="only the first N questions (smoke test)")
     parser.add_argument("--mode", default="vector", choices=["vector", "hybrid", "hybrid_rerank"],
                         help="search method to test (default vector = the saved baseline setup)")
+    parser.add_argument("--threshold", type=float, default=RETRIEVAL_THRESHOLD,
+                        help="minimum similarity score for a chunk (default 0.20 = the saved baselines)")
     parser.add_argument("--resume", action="store_true",
                         help="keep finished questions from the saved file and run only the rest")
     args = parser.parse_args()
     try:
-        results, out_path = run(args.source, args.limit, mode=args.mode, resume=args.resume)
+        results, out_path = run(args.source, args.limit, mode=args.mode, resume=args.resume, threshold=args.threshold)
         summarize(results, out_path)
     except KeyboardInterrupt:
         print("\nEvaluation interrupted by user.")
