@@ -19,7 +19,7 @@ import re
 import statistics
 import sys
 
-from src.config import CHUNK_WINDOW_SEC
+from src.config import CHUNK_WINDOW_SEC, RETRIEVAL_MODE
 from src.retriever import retrieve, is_ingested
 
 GOLDEN_PATH = "golden/golden_set_v2.json"
@@ -141,6 +141,7 @@ def summarize(rows):
 
 
 def run(name, k, threshold, mode):
+    mode = mode or RETRIEVAL_MODE  # record the method that really ran
     items = load_answerable()
     for source in {i["source_id"] for i in items}:
         if not is_ingested(source):
@@ -163,7 +164,7 @@ def run(name, k, threshold, mode):
                 "config": {
                     "name": name,
                     "golden_set": GOLDEN_PATH,
-                    "search_mode": mode or "default (RETRIEVAL_MODE)",
+                    "search_mode": mode,
                     "top_k": k,
                     "retrieval_threshold": threshold,
                     "chunk_window_sec": CHUNK_WINDOW_SEC,

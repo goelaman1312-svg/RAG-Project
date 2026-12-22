@@ -1,5 +1,8 @@
 from typing import List, Dict, Any, Optional
-from src.config import OLLAMA_BASE_URL, RETRIEVAL_MODE, RERANKER_MODEL, RERANK_CANDIDATES
+from src.config import (
+    OLLAMA_BASE_URL, RETRIEVAL_MODE, RETRIEVAL_K, RETRIEVAL_THRESHOLD,
+    RERANKER_MODEL, RERANK_CANDIDATES,
+)
 from langchain_ollama import OllamaEmbeddings
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
@@ -73,13 +76,15 @@ VALID_MODES = ("vector", "hybrid", "hybrid_rerank")
 def retrieve(
     video_id: str,
     question: str,
-    k: int = 4,
-    threshold: float = 0.20,
+    k: Optional[int] = None,
+    threshold: Optional[float] = None,
     mode: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
-    """Find the best chunks for a question. `mode` picks the search method;
-    when not given, RETRIEVAL_MODE from the settings is used."""
+    """Find the best chunks for a question. `mode`, `k` and `threshold` fall back
+    to RETRIEVAL_MODE, RETRIEVAL_K and RETRIEVAL_THRESHOLD from the settings."""
     mode = mode or RETRIEVAL_MODE
+    k = RETRIEVAL_K if k is None else k
+    threshold = RETRIEVAL_THRESHOLD if threshold is None else threshold
     if mode not in VALID_MODES:
         raise ValueError(f"Unknown retrieval mode {mode!r}. Choose one of: {', '.join(VALID_MODES)}")
     if mode == "vector":

@@ -10,9 +10,12 @@ CHUNK_OVERLAP_SEC = int(os.getenv("CHUNK_OVERLAP_SEC", "10"))
 
 # How the retriever searches: "vector" (meaning search, the original behaviour),
 # "hybrid" (meaning + keyword search) or "hybrid_rerank" (hybrid + reranker).
-RETRIEVAL_MODE = os.getenv("RETRIEVAL_MODE", "vector")
+# Defaults below were chosen by the Step 5 tuning (eval/results/tuning_step5.json).
+RETRIEVAL_MODE = os.getenv("RETRIEVAL_MODE", "hybrid_rerank")
+RETRIEVAL_K = int(os.getenv("RETRIEVAL_K", "4"))                    # chunks given to the answer model
+RETRIEVAL_THRESHOLD = float(os.getenv("RETRIEVAL_THRESHOLD", "0.50"))  # minimum meaning-similarity score
 
 # Reranker (used by the "hybrid_rerank" mode): a small model that re-scores the
 # candidate chunks against the question. Downloaded once from Hugging Face.
 RERANKER_MODEL = os.getenv("RERANKER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
-RERANK_CANDIDATES = int(os.getenv("RERANK_CANDIDATES", "12"))
+RERANK_CANDIDATES = int(os.getenv("RERANK_CANDIDATES", "8"))

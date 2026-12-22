@@ -6,11 +6,12 @@ src/generator.py unchanged, so the whole system can be evaluated in one call.
 import time
 from typing import Any, Dict, List, Optional
 
+from src.config import RETRIEVAL_K, RETRIEVAL_THRESHOLD
 from src.retriever import retrieve
 from src.generator import generate_answer
 
-DEFAULT_K = 4
-DEFAULT_THRESHOLD = 0.20
+DEFAULT_K = RETRIEVAL_K
+DEFAULT_THRESHOLD = RETRIEVAL_THRESHOLD
 
 NO_CONTEXT_ANSWER = "This is not discussed in the video."
 
