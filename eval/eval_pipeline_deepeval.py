@@ -202,6 +202,22 @@ def score_ambiguous(item, result, judge, row):
 # EVALUATION
 # ============================================================
 
+def row_is_complete(row):
+    """True if the question finished with no pipeline error and no missing score
+    (for example because Gemini failed on one metric). Only complete rows are kept by --resume."""
+    if "error" in row:
+        return False
+    qtype = row.get("question_type")
+    if qtype == "answerable":
+        needed = [name for name, _ in METRICS] + ["answer_correctness", "answer_completeness"]
+        return all(row.get(key) is not None for key in needed)
+    if qtype in REFUSAL_TYPES:
+        return row.get("refused") is not None
+    if qtype == "ambiguous":
+        return row.get("asked_clarification") is not None
+    return True
+
+
 def load_finished_rows(path, mode, threshold):
     """For --resume: return {question id: saved row} for questions that already
     finished without a pipeline error. Refuses if the saved run used different
@@ -228,8 +244,11 @@ def load_finished_rows(path, mode, threshold):
                 f"Cannot resume: saved run has {key}={saved_value!r} but now it is "
                 f"{value!r}. Run again without --resume."
             )
-    finished = {r["id"]: r for r in saved["rows"] if "error" not in r}
+    finished = {r["id"]: r for r in saved["rows"] if row_is_complete(r)}
+    redo = [r["id"] for r in saved["rows"] if not row_is_complete(r)]
     print(f"--resume: keeping {len(finished)} finished question(s) from {path}.")
+    if redo:
+        print(f"--resume: will redo {len(redo)} question(s) with an error or a missing score: {', '.join(redo)}")
     return finished
 
 

@@ -1,0 +1,1178 @@
+{
+  "config": {
+    "generator_model": "qwen2.5:7b",
+    "generator_temperature": 0.2,
+    "judge": "gemini-3.1-flash-lite",
+    "search_mode": "hybrid_rerank",
+    "top_k": 4,
+    "retrieval_threshold": 0.5,
+    "rerank_candidates": 8,
+    "deepeval_threshold": 0.7,
+    "golden_set": "golden/golden_set_v2.json",
+    "source_id": "CqOfi41LfDw",
+    "limit": null,
+    "run_date": "2026-12-22T16:04:37",
+    "git_commit": "3f7327e",
+    "git_dirty": true,
+    "golden_hash": "803459abab"
+  },
+  "rows": [
+    {
+      "id": "g021",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "answerable",
+      "query": "What is the goal of this StatQuest series on neural networks, and what does Part 1 cover?",
+      "ideal_answer": "The goal of the series is to take a peek into the black box by breaking down each concept and technique into its components and walking through how they fit together step by step. Part 1 covers what neural networks do and how they do it.",
+      "generated_answer": "The goal of this StatQuest series on neural networks is to take a peek into the black box by breaking down each concept and technique into its components and walking through how they fit together step by step. Part 1 covers what neural networks do and how they do it.",
+      "retrieved": [
+        {
+          "text": "Neural Networks, one of the most popular\nalgorithms in machine learning, cover a broad range of concepts and\ntechniques. However, people call them a black box\nbecause it can be hard to understand\nwhat they're doing. The goal of this\nseries is to take a peek into the black\nbox by breaking down each concept\nand technique into its components and\nwalking through how they fit together\nstep by step.",
+          "start_time": 20,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=20s",
+          "score": 0.641,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": ">> Neural Networks\nseem so complicated, but they're not StatQuest. Hello, I'm Josh Starmer and welcome to StatQuest. Today we're going to\ntalk about neural networks Part 1, inside the black box. Neural Networks, one of the most popular\nalgorithms in machine learning, cover a broad range of concepts and\ntechniques.",
+          "start_time": 0,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=0s",
+          "score": 0.745,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Also, you may have\nnoticed that some of the nodes have curved lines inside of them. These bent or\ncurved lines are the building blocks for fitting a\nsquiggle to data. The goal of this\nStatQuest is to show you how these identical\ncurves can be reshaped by the\nparameter values and then added together to get a green squiggle\nthat fits the data. Note, there are",
+          "start_time": 280,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=280s",
+          "score": 0.64,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "a peek into the black\nbox by breaking down each concept\nand technique into its components and\nwalking through how they fit together\nstep by step. In this first part,\nwe will learn about what neural networks\ndo and how they do it. In Part 2, we'll talk about how\nneural networks are fit to data with\nback propagation. Then we will talk\nabout variations on the simple neural\nnetwork presented in this part, including\ndeep learning.",
+          "start_time": 40,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=40s",
+          "score": 0.681,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 20.737,
+        "generation_s": 16.103,
+        "total_s": 36.84
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response perfectly addresses both parts of your question with clear and relevant information. Great job!",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.5,
+      "contextual_relevancy_reason": "The score is 0.50 because while the context explicitly states that 'Part 1 of the series covers the inside of the black box' and explains the goal is to 'explain them in a way that is not complicated,' much of the provided text is irrelevant, focusing on 'technical details about nodes and squiggles' or 'variations on the simple neural network' rather than the specific query.",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output perfectly matches the expected output, capturing both the goal of the series and the specific content covered in Part 1 without any contradictions or missing information.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output accurately addresses both parts of the question and includes all key points found in the expected output, matching the content perfectly."
+    },
+    {
+      "id": "g022",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "answerable",
+      "query": "How are neural networks fit to data according to the video, and where in the series is that explained?",
+      "ideal_answer": "Neural networks are fit to data using a method called back propagation. The video says how back propagation estimates the parameters will be covered in Part 2 of the series.",
+      "generated_answer": "According to the video, neural networks are fit to data using a method called back propagation. This is explained in Part 2 of the series.",
+      "retrieved": [
+        {
+          "text": "a neural network can fit a squiggle\nto the data. The green squiggle is close to zero\nfor low dosages, close to one for\nmedium dosages, and close to zero\nfor high dosages. And even if we\nhave a really complicated\ndataset like this, a neural network can\nfit a squiggle to it. In this StatQuest, we're going to use this super simple\ndataset and",
+          "start_time": 180,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=180s",
+          "score": 0.732,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "A neural network\nconsists of nodes and connections\nbetween the nodes. Note, the numbers along each\nconnection represent parameter values\nthat were estimated when this neural network\nwas fit to the data. For now, just know that these parameter estimates\nare analogous to the slope and intercept\nvalues that we solve for when we fit a straight\nline to data. Likewise, a neural\nnetwork starts out",
+          "start_time": 220,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=220s",
+          "score": 0.776,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "these parameter estimates\nare analogous to the slope and intercept\nvalues that we solve for when we fit a straight\nline to data. Likewise, a neural\nnetwork starts out with unknown\nparameter values that are estimated when we fit the neural network to a dataset using a method called\nback propagation. And we will talk about\nhow back propagation estimates these\nparameters in Part 2 in this series. But for now, just assume\nthat we've already",
+          "start_time": 240,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=240s",
+          "score": 0.743,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "a peek into the black\nbox by breaking down each concept\nand technique into its components and\nwalking through how they fit together\nstep by step. In this first part,\nwe will learn about what neural networks\ndo and how they do it. In Part 2, we'll talk about how\nneural networks are fit to data with\nback propagation. Then we will talk\nabout variations on the simple neural\nnetwork presented in this part, including\ndeep learning.",
+          "start_time": 40,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=40s",
+          "score": 0.784,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 1.619,
+        "generation_s": 4.334,
+        "total_s": 5.953
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately and concisely addresses both parts of your question regarding the fitting process and the specific location in the series.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.5333333333333333,
+      "contextual_relevancy_reason": "The score is 0.53 because while the context explicitly states that 'a neural network starts out with unknown parameter values that are estimated... using a method called back propagation' and notes this is explained 'in Part 2', much of the provided text consists of irrelevant structural descriptions or general series introductions that fail to address the specific fitting process.",
+      "answer_correctness": 0.7,
+      "answer_correctness_reason": "The actual output correctly identifies back propagation as the method and Part 2 as the location, but it inaccurately states that the method is explained in Part 2, whereas the expected output clarifies that the estimation of parameters is what is covered in Part 2.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output successfully addresses both parts of the question: the method used to fit neural networks and the location in the series where this is explained. It accurately reflects the key points from the expected output."
+    },
+    {
+      "id": "g023",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "answerable",
+      "query": "How does the presenter's way of drawing neural networks differ from what most tutorials do?",
+      "ideal_answer": "Most tutorials use cool-looking but hard-to-understand graphs and fancy mathematical notation. The presenter instead labels every little thing on the neural network and keeps the math as simple as possible while still being true to the algorithm.",
+      "generated_answer": "The presenter's way of drawing neural networks differs from most tutorials by labeling every little thing on the neural network to make it easy to keep track of the details. Additionally, the presenter aims to use simple math to explain the concepts.",
+      "retrieved": [
+        {
+          "text": "gain a deep insight into what neural\nnetworks do. For example,\nmost tutorials use cool looking but\nhard to understand graphs and fancy\nmathematical notation to represent\nneural networks. In contrast, I'm going to label every\nlittle thing on the neural\nnetwork to make it easy to keep track\nof the details, and the math will\nbe as simple as",
+          "start_time": 80,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=80s",
+          "score": 0.769,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "fit to data with\nback propagation. Then we will talk\nabout variations on the simple neural\nnetwork presented in this part, including\ndeep learning. Note, crazy awesome news. I have a new way to think about neural networks\nthat will help beginners and seasoned\nexperts alike gain a deep insight into what neural\nnetworks do. For example,\nmost tutorials use cool looking but\nhard to understand",
+          "start_time": 60,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=60s",
+          "score": 0.685,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Neural Networks, one of the most popular\nalgorithms in machine learning, cover a broad range of concepts and\ntechniques. However, people call them a black box\nbecause it can be hard to understand\nwhat they're doing. The goal of this\nseries is to take a peek into the black\nbox by breaking down each concept\nand technique into its components and\nwalking through how they fit together\nstep by step.",
+          "start_time": 20,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=20s",
+          "score": 0.713,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "a peek into the black\nbox by breaking down each concept\nand technique into its components and\nwalking through how they fit together\nstep by step. In this first part,\nwe will learn about what neural networks\ndo and how they do it. In Part 2, we'll talk about how\nneural networks are fit to data with\nback propagation. Then we will talk\nabout variations on the simple neural\nnetwork presented in this part, including\ndeep learning.",
+          "start_time": 40,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=40s",
+          "score": 0.71,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 2.162,
+        "generation_s": 16.804,
+        "total_s": 18.966
+      },
+      "answer_relevancy": 0.6666666666666666,
+      "answer_relevancy_reason": "The score is 0.67 because while the response addresses the topic, it includes an irrelevant discussion about the presenter's mathematical approach instead of focusing solely on their unique drawing methodology.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.38461538461538464,
+      "contextual_relevancy_reason": "The score is 0.38 because while the context contains relevant statements like 'Most tutorials use cool looking but hard to understand methods for drawing neural networks' and the presenter's approach to 'label every little thing', the majority of the provided text focuses on general course goals, back propagation, and broad machine learning concepts that fail to address the specific drawing methodology requested.",
+      "answer_correctness": 0.7,
+      "answer_correctness_reason": "The actual output successfully captures the key fact about labeling every detail on the network and the use of simple math. However, it fails to mention the contrast with the 'cool-looking but hard-to-understand' graphs and 'fancy mathematical notation' typically found in other tutorials, which was a central part of the expected comparison.",
+      "answer_completeness": 0.8,
+      "answer_completeness_reason": "The actual output successfully captures the presenter's method of labeling details and using simple math. However, it fails to mention the contrast with the expected output's point regarding the use of 'cool-looking but hard-to-understand graphs' in typical tutorials, which was a key part of the comparison."
+    },
+    {
+      "id": "g024",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "answerable",
+      "query": "In the drug example, which dosages were effective and which were not?",
+      "ideal_answer": "The low dosages were not effective, the medium dosages were effective, and the high dosages were not effective. They are plotted as 0 for low, 1 for medium and 0 for high.",
+      "generated_answer": "In the drug example, the medium dosages were effective, and both the low and high dosages were not effective.",
+      "retrieved": [
+        {
+          "text": "So with that said, let's imagine we tested a drug that was designed\nto treat an illness, and we gave the drug to three different\ngroups of people with three\ndifferent dosages, low, medium, and high. The low dosages\nwere not effective, so we set them to\nzero on this graph. In contrast, the medium dosages\nwere effective,",
+          "start_time": 120,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=120s",
+          "score": 0.832,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "so we set them to\nzero on this graph. In contrast, the medium dosages\nwere effective, so we set them to one, and the high dosages\nwere not effective, so those are set to zero. Now that we\nhave this data, we would like to use it\nto predict whether or not a future dosage\nwill be effective. However, we can't just fit a straight line\nto the data to make predictions\nbecause no matter",
+          "start_time": 140,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=140s",
+          "score": 0.77,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "we would like to use it\nto predict whether or not a future dosage\nwill be effective. However, we can't just fit a straight line\nto the data to make predictions\nbecause no matter how we rotate the\nstraight line, it can only accurately predict two of the\nthree dosages. The good news is that a neural network can fit a squiggle\nto the data. The green squiggle is close to zero\nfor low dosages, close to one for\nmedium dosages,",
+          "start_time": 160,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=160s",
+          "score": 0.68,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "that fits the data. Bam. Now, if someone comes along and\nsays that they are using dosage equal to 0.5, we can look at the corresponding\ny-axis coordinate on the green squiggle and see that the dosage\nwill be effective. Or we can solve for the y-axis coordinatet\nby plugging dosage equal 0.5 into the\nneural network and do the math.",
+          "start_time": 920,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=920s",
+          "score": 0.742,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 1.311,
+        "generation_s": 3.716,
+        "total_s": 5.027
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately and concisely identified the effective and ineffective dosages as requested, with no irrelevant information included. Great job!",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.6428571428571429,
+      "contextual_relevancy_reason": "The score is 0.64 because while the context explicitly states 'The low dosages were not effective', 'The medium dosages were effective', and 'The high dosages were not effective', it also includes significant irrelevant information regarding modeling methodology and future prediction goals that do not address the specific dosage effectiveness question.",
+      "answer_correctness": 0.8,
+      "answer_correctness_reason": "The actual output correctly identifies the effectiveness of the low, medium, and high dosages, matching the core facts of the expected output. However, it omits the specific numerical mapping (0, 1, 0) provided in the expected output.",
+      "answer_completeness": 0.7,
+      "answer_completeness_reason": "The actual output correctly identifies the effectiveness of the low, medium, and high dosages, but it fails to include the specific numerical mapping (0 for low, 1 for medium, 0 for high) mentioned in the expected output."
+    },
+    {
+      "id": "g025",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "answerable",
+      "query": "Why can't a straight line be fit to the drug dosage data to make predictions?",
+      "ideal_answer": "No matter how the straight line is rotated, it can only accurately predict two of the three dosages.",
+      "generated_answer": "A straight line can't be fit to the drug dosage data to make predictions because no matter how it is rotated, it can only accurately predict two out of the three dosages.",
+      "retrieved": [
+        {
+          "text": "we would like to use it\nto predict whether or not a future dosage\nwill be effective. However, we can't just fit a straight line\nto the data to make predictions\nbecause no matter how we rotate the\nstraight line, it can only accurately predict two of the\nthree dosages. The good news is that a neural network can fit a squiggle\nto the data. The green squiggle is close to zero\nfor low dosages, close to one for\nmedium dosages,",
+          "start_time": 160,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=160s",
+          "score": 0.763,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "so we set them to\nzero on this graph. In contrast, the medium dosages\nwere effective, so we set them to one, and the high dosages\nwere not effective, so those are set to zero. Now that we\nhave this data, we would like to use it\nto predict whether or not a future dosage\nwill be effective. However, we can't just fit a straight line\nto the data to make predictions\nbecause no matter",
+          "start_time": 140,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=140s",
+          "score": 0.745,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "a neural network can fit a squiggle\nto the data. The green squiggle is close to zero\nfor low dosages, close to one for\nmedium dosages, and close to zero\nfor high dosages. And even if we\nhave a really complicated\ndataset like this, a neural network can\nfit a squiggle to it. In this StatQuest, we're going to use this super simple\ndataset and",
+          "start_time": 180,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=180s",
+          "score": 0.683,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "that fits the data. Bam. Now, if someone comes along and\nsays that they are using dosage equal to 0.5, we can look at the corresponding\ny-axis coordinate on the green squiggle and see that the dosage\nwill be effective. Or we can solve for the y-axis coordinatet\nby plugging dosage equal 0.5 into the\nneural network and do the math.",
+          "start_time": 920,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=920s",
+          "score": 0.74,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 2.13,
+        "generation_s": 15.358,
+        "total_s": 17.488
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response is perfectly relevant and accurately explains the non-linear nature of drug dosage data, keep up the great work!",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.21428571428571427,
+      "contextual_relevancy_reason": "The score is 0.21 because while the context contains the relevant statement that 'no matter how we rotate the straight line, it can only accurately predict two of the three dosages,' the vast majority of the provided text focuses on neural network capabilities and data descriptions that fail to explain the underlying limitation of linear models.",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output accurately captures the key fact that a straight line cannot fit all three dosages regardless of rotation, matching the expected output perfectly.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output successfully addresses the question by explaining that a straight line cannot accurately predict all three dosages regardless of rotation, which aligns perfectly with the expected output."
+    },
+    {
+      "id": "g026",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "answerable",
+      "query": "What does a neural network consist of, and what do the numbers along its connections represent?",
+      "ideal_answer": "A neural network consists of nodes and connections between the nodes. The numbers along each connection are parameter values that were estimated when the network was fit to the data, analogous to the slope and intercept of a straight line fit to data.",
+      "generated_answer": "A neural network consists of nodes and connections between the nodes. The numbers along each connection represent parameter values that were estimated when this neural network was fit to the data.",
+      "retrieved": [
+        {
+          "text": "A neural network\nconsists of nodes and connections\nbetween the nodes. Note, the numbers along each\nconnection represent parameter values\nthat were estimated when this neural network\nwas fit to the data. For now, just know that these parameter estimates\nare analogous to the slope and intercept\nvalues that we solve for when we fit a straight\nline to data. Likewise, a neural\nnetwork starts out",
+          "start_time": 220,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=220s",
+          "score": 0.872,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "a neural network can\nfit a squiggle to it. In this StatQuest, we're going to use this super simple\ndataset and show how this\nneural network creates this\ngreen squiggle. But first, let's just talk about what a\nneural network is. A neural network\nconsists of nodes and connections\nbetween the nodes. Note, the numbers",
+          "start_time": 200,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=200s",
+          "score": 0.791,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "gain a deep insight into what neural\nnetworks do. For example,\nmost tutorials use cool looking but\nhard to understand graphs and fancy\nmathematical notation to represent\nneural networks. In contrast, I'm going to label every\nlittle thing on the neural\nnetwork to make it easy to keep track\nof the details, and the math will\nbe as simple as",
+          "start_time": 80,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=80s",
+          "score": 0.741,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "So we see that fitting\na neural network to data gives us different parameter estimates\non the connections, and that results\nin each node in the hidden layer using\ndifferent portions of the activation\nfunctions to create these new and\nexciting shapes. Now, just like before, we scale the y-axis coordinates on\nthe orange curve. Only this time,\nwe scale by a positive number 2.28.",
+          "start_time": 860,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=860s",
+          "score": 0.768,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 2.477,
+        "generation_s": 14.402,
+        "total_s": 16.878
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately and concisely explains the components of a neural network and the significance of the connection weights.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.5,
+      "contextual_relevancy_reason": "The score is 0.50 because while the context correctly identifies that 'a neural network consists of nodes and connections' and that 'numbers along the connections represent weights', it is heavily diluted by irrelevant meta-commentary about 'tutorials', 'graphs', and specific visual examples that do not address the user's core question.",
+      "answer_correctness": 0.9,
+      "answer_correctness_reason": "The actual output correctly identifies the components of a neural network and the nature of the numbers along the connections. While it omits the specific analogy to the slope and intercept of a straight line, it captures all the essential factual information required by the prompt without any contradictions.",
+      "answer_completeness": 0.8,
+      "answer_completeness_reason": "The actual output successfully addresses both parts of the question regarding the composition of a neural network and the meaning of the numbers on its connections. However, it omits the specific analogy to the slope and intercept of a straight line, which was a key point included in the expected output."
+    },
+    {
+      "id": "g027",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "answerable",
+      "query": "What are the curved or bent lines inside the nodes called, and which one does this video use?",
+      "ideal_answer": "They are called activation functions. Softplus, ReLU and sigmoid are given as examples, and this video uses the softplus activation function.",
+      "generated_answer": "The curved or bent lines inside the nodes are called activation functions. This video mentions using the ReLU activation function and the softplus activation function.",
+      "retrieved": [
+        {
+          "text": "Also, you may have\nnoticed that some of the nodes have curved lines inside of them. These bent or\ncurved lines are the building blocks for fitting a\nsquiggle to data. The goal of this\nStatQuest is to show you how these identical\ncurves can be reshaped by the\nparameter values and then added together to get a green squiggle\nthat fits the data. Note, there are",
+          "start_time": 280,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=280s",
+          "score": 0.738,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "The curved or bent lines are called activation\nfunctions. When you build a\nneural network, you have to decide which\nactivation function or functions you\nwant to use. When most people teach\nneural networks, they use the sigmoid\nactivation function. However, in practice, it is much more\ncommon to use the ReLU activation\nfunction or the softplus\nactivation function.",
+          "start_time": 340,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=340s",
+          "score": 0.708,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "which sounds like a\nbrand of toilet paper. Alternatively,\nwe could use this bent line\ncalled ReLU, which is short for\nrectified linear unit and sounds like a robot. Or we could use\na sigmoid shape or any other bent\nor curved line. Oh, no, it's the dreaded\nterminology alert. The curved or bent lines are called activation\nfunctions. When you build a\nneural network,",
+          "start_time": 320,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=320s",
+          "score": 0.748,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "reshaped by the\nparameter values and then added together to get a green squiggle\nthat fits the data. Note, there are many common bent\nor curved lines that we can choose\nfor a neural network. This specific curved line is called softplus, which sounds like a\nbrand of toilet paper. Alternatively,\nwe could use this bent line\ncalled ReLU, which is short for\nrectified linear unit",
+          "start_time": 300,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=300s",
+          "score": 0.736,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 25.921,
+        "generation_s": 14.656,
+        "total_s": 40.578
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately identifies the lines as handles and correctly specifies which type is used in the video, providing a perfectly relevant and helpful answer!",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.6470588235294118,
+      "contextual_relevancy_reason": "The score is 0.65 because while the context correctly identifies that 'the curved or bent lines are called activation functions' and mentions specific types like 'ReLU' and 'softplus', it includes significant irrelevant conversational filler and general advice that fails to definitively specify which single function the video uses.",
+      "answer_correctness": 0.8,
+      "answer_correctness_reason": "The actual output correctly identifies the term activation functions and mentions the specific function used in the video. However, it fails to include the sigmoid function as an example, which was part of the expected output.",
+      "answer_completeness": 0.8,
+      "answer_completeness_reason": "The response correctly identifies the lines as activation functions and specifies the softplus function used in the video. However, it fails to mention that the video also lists sigmoid as an example, which was a key point in the expected output."
+    },
+    {
+      "id": "g028",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "answerable",
+      "query": "Which activation functions does the video say are more common in practice than the sigmoid that most people use when teaching?",
+      "ideal_answer": "Most people use the sigmoid activation function when teaching neural networks, but in practice it is much more common to use the ReLU or the softplus activation function.",
+      "generated_answer": "The video states that in practice, the ReLU activation function or the softplus activation function are more common than the sigmoid activation function that most people use when teaching neural networks.",
+      "retrieved": [
+        {
+          "text": "The curved or bent lines are called activation\nfunctions. When you build a\nneural network, you have to decide which\nactivation function or functions you\nwant to use. When most people teach\nneural networks, they use the sigmoid\nactivation function. However, in practice, it is much more\ncommon to use the ReLU activation\nfunction or the softplus\nactivation function.",
+          "start_time": 340,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=340s",
+          "score": 0.752,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "However, in practice, it is much more\ncommon to use the ReLU activation\nfunction or the softplus\nactivation function. So we'll use the softplus\nactivation function in this StatQuest. Anyway, we'll talk more\nabout how you choose activation functions\nlater in this series. Note, this specific\nneural network is about as simple\nas they get.",
+          "start_time": 360,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=360s",
+          "score": 0.739,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "which sounds like a\nbrand of toilet paper. Alternatively,\nwe could use this bent line\ncalled ReLU, which is short for\nrectified linear unit and sounds like a robot. Or we could use\na sigmoid shape or any other bent\nor curved line. Oh, no, it's the dreaded\nterminology alert. The curved or bent lines are called activation\nfunctions. When you build a\nneural network,",
+          "start_time": 320,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=320s",
+          "score": 0.656,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "for the activation\nfunction. To get the corresponding\ny-axis value, we plug 2.14 into the\nactivation function, which in this case, is the softplus function. Note, if we had chosen the sigmoid curve for the activation function, then we would plug 2.14 into the equation for\nthe sigmoid curve. And if we had chosen\nthe ReLU bent line",
+          "start_time": 540,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=540s",
+          "score": 0.731,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 3.032,
+        "generation_s": 15.619,
+        "total_s": 18.651
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately identifies the activation functions mentioned in the video, providing a precise and relevant answer to the user's question.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and consistency!",
+      "contextual_relevancy": 0.4666666666666667,
+      "contextual_relevancy_reason": "The score is 0.47 because while the context correctly identifies that 'it is much more common to use the ReLU activation function or the softplus activation function,' much of the remaining text consists of irrelevant definitions or filler statements like 'sounds like a robot' that do not address the user's specific question.",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output accurately captures all key facts from the expected output, including the comparison between the sigmoid function used in teaching and the ReLU and softplus functions used in practice, without any contradictions.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output successfully identifies both the ReLU and softplus activation functions as the ones mentioned in the video, covering all parts of the question and aligning perfectly with the key points in the expected output."
+    },
+    {
+      "id": "g029",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "answerable",
+      "query": "How many input nodes, output nodes and hidden-layer nodes does the simple neural network in the video have?",
+      "ideal_answer": "It has one input node, where the dosage is plugged in, one output node that gives the predicted effectiveness, and only two nodes between them, in a single hidden layer.",
+      "generated_answer": "The simple neural network in the video has:\n\n- One input node\n- One output node\n- Two nodes in the hidden layer",
+      "retrieved": [
+        {
+          "text": "only two nodes between the input and\noutput nodes. However, in practice, neural networks are\nusually much fancier. And have more than\none input node, more than one output node, different layers of nodes between the input\nand output nodes, and a spider web of connections between\neach layer of nodes. Oh, no. It's another\nterminology alert. These layers of\nnodes between",
+          "start_time": 400,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=400s",
+          "score": 0.781,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "this neural network\nlooks fancy, it is still made from the same parts used in this simple\nneural network, which has only one hidden layer with two nodes. So let's learn how\nthis neural network creates new shapes from the curved or\nbent lines in the hidden layer\nand then adds them together to get a green squiggle\nthat fits the data. Note, to keep\nthe math simple,",
+          "start_time": 460,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=460s",
+          "score": 0.771,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "activation functions\nlater in this series. Note, this specific\nneural network is about as simple\nas they get. It only has one input node where we plug\nin the dosage, only one output\nnode to tell us the predicted\neffectiveness and only two nodes between the input and\noutput nodes. However, in practice, neural networks are\nusually much fancier.",
+          "start_time": 380,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=380s",
+          "score": 0.728,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "and a spider web of connections between\neach layer of nodes. Oh, no. It's another\nterminology alert. These layers of\nnodes between the input and output nodes are called hidden layers. When you build a\nneural network, one of the first things\nyou do is decide how many hidden\nlayers you want and how many nodes go into\neach hidden layer. Although there are\nrules of thumb for making decisions about\nthe hidden layers,",
+          "start_time": 420,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=420s",
+          "score": 0.803,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 1.306,
+        "generation_s": 3.425,
+        "total_s": 4.73
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately and concisely identifies the exact number of input, output, and hidden-layer nodes as requested, with no irrelevant information included.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.6666666666666666,
+      "contextual_relevancy_reason": "The score is 0.67 because while the context explicitly states the network has 'one input node', 'one output node', and 'one hidden layer with two nodes', it also includes irrelevant filler about 'rules of thumb' and general 'spider web' connection descriptions that do not address the specific node counts requested.",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output correctly identifies all key facts from the expected output, including the count of one input node, one output node, and two hidden-layer nodes, without any contradictions.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output correctly identifies the number of input, output, and hidden-layer nodes as requested, covering all parts of the question and matching the key points provided in the expected output."
+    },
+    {
+      "id": "g030",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "answerable",
+      "query": "What are hidden layers, and how does the video say you decide how many to use?",
+      "ideal_answer": "Hidden layers are the layers of nodes between the input and output nodes. You decide how many hidden layers and how many nodes in each. There are rules of thumb, but you essentially make a guess and see how well the network performs, adding more layers and nodes if needed.",
+      "generated_answer": "Hidden layers are layers of nodes between the input and output nodes in a neural network. The video states that deciding how many hidden layers to use and how many nodes to include in each hidden layer involves making an initial guess and then adjusting based on the performance of the neural network. There are rules of thumb available, but ultimately, you may need to add more layers and nodes if the network's performance is not satisfactory.",
+      "retrieved": [
+        {
+          "text": "and a spider web of connections between\neach layer of nodes. Oh, no. It's another\nterminology alert. These layers of\nnodes between the input and output nodes are called hidden layers. When you build a\nneural network, one of the first things\nyou do is decide how many hidden\nlayers you want and how many nodes go into\neach hidden layer. Although there are\nrules of thumb for making decisions about\nthe hidden layers,",
+          "start_time": 420,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=420s",
+          "score": 0.755,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "how many hidden\nlayers you want and how many nodes go into\neach hidden layer. Although there are\nrules of thumb for making decisions about\nthe hidden layers, you essentially\nmake a guess and see how well the neural\nnetwork performs, adding more layers\nand nodes if needed. Now, even though this neural network\nlooks fancy, it is still made from the same parts used in this simple\nneural network, which has only one hidden",
+          "start_time": 440,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=440s",
+          "score": 0.767,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "the hidden layer\nand then adds them together to get a green squiggle\nthat fits the data. Note, to keep\nthe math simple, let's assume\ndosages go from zero for low to\none for high. The first thing we are\ngoing to do is plug the lowest dosage zero into the neural network. Now, to get from the input node to the top node in\nthe hidden layer,",
+          "start_time": 480,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=480s",
+          "score": 0.726,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "this neural network\nlooks fancy, it is still made from the same parts used in this simple\nneural network, which has only one hidden layer with two nodes. So let's learn how\nthis neural network creates new shapes from the curved or\nbent lines in the hidden layer\nand then adds them together to get a green squiggle\nthat fits the data. Note, to keep\nthe math simple,",
+          "start_time": 460,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=460s",
+          "score": 0.676,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 2.082,
+        "generation_s": 19.099,
+        "total_s": 21.181
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately defines hidden layers and clearly explains the video's guidance on determining their quantity, maintaining perfect relevance throughout.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.6153846153846154,
+      "contextual_relevancy_reason": "The score is 0.62 because while the context correctly identifies that 'these layers of nodes between the input and output nodes are called hidden layers' and explains you decide the count by 'making a guess and seeing how well the neural network performs,' it also includes significant irrelevant information regarding 'a spider web of connections' and 'dosages' that does not address the user's specific questions.",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output accurately captures all key facts from the expected output, including the definition of hidden layers and the iterative process of guessing and adjusting based on performance. It includes all necessary information without any contradictions.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output successfully addresses both parts of the question: defining hidden layers and explaining the decision-making process for their quantity. It incorporates all key points from the expected output, including the mention of rules of thumb and the iterative process of guessing and adjusting based on performance."
+    },
+    {
+      "id": "g031",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "answerable",
+      "query": "For the top node in the hidden layer, what does the activation function output when the dosage is zero, and how is it calculated?",
+      "ideal_answer": "The connection multiplies the dosage by -34.4 and adds 2.14, so a dosage of zero gives 2.14 as the x-axis coordinate. Plugging 2.14 into the softplus function, the log of 1 + e^2.14, gives 2.25.",
+      "generated_answer": "When the dosage is zero, the x-axis coordinate for the activation function is calculated by multiplying the dosage by -34.4 and then adding 2.14. Specifically, 0 is multiplied by -34.4, resulting in 0, and then 2.14 is added, giving an x-axis coordinate of 2.14. The corresponding y-axis value is obtained by plugging this x-axis coordinate (2.14) into the activation function. Therefore, the activation function outputs a value related to 2.14 when the dosage is zero.",
+      "retrieved": [
+        {
+          "text": "the lowest dosage zero into the neural network. Now, to get from the input node to the top node in\nthe hidden layer, this connection\nmultiplies the dosage by -34.4 and then adds 2.14. The result is an\nx-axis coordinate for the activation\nfunction. For example, the\nlowest dosage",
+          "start_time": 500,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=500s",
+          "score": 0.859,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "The result is an\nx-axis coordinate for the activation\nfunction. For example, the\nlowest dosage zero is multiplied\nby -34.4, and then we add\n2.14 to get 2.14 as the\nx-axis coordinate for the activation\nfunction. To get the corresponding\ny-axis value, we plug 2.14 into the\nactivation function,",
+          "start_time": 520,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=520s",
+          "score": 0.764,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "put a blue dot at 2.25 for when\ndosage equals zero. Now, if we increase\nthe dosage a little bit and plug 0.1\ninto the input, the x-axis coordinate for the activation\nfunction is -1.3, and the corresponding\ny-axis value is 0.24. So let's put a blue dot at 0.24 for when\ndosage equals 0.1.",
+          "start_time": 620,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=620s",
+          "score": 0.741,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "the hidden layer\nand then adds them together to get a green squiggle\nthat fits the data. Note, to keep\nthe math simple, let's assume\ndosages go from zero for low to\none for high. The first thing we are\ngoing to do is plug the lowest dosage zero into the neural network. Now, to get from the input node to the top node in\nthe hidden layer,",
+          "start_time": 480,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=480s",
+          "score": 0.799,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 1.315,
+        "generation_s": 14.661,
+        "total_s": 15.977
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately and concisely addresses both parts of your question regarding the activation function's output and calculation for the top hidden node.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.5,
+      "contextual_relevancy_reason": "The score is 0.50 because while the context correctly identifies that 'the lowest dosage zero is multiplied by -34.4, and then we add 2.14 to get 2.14', it fails to provide the final activation function output, leading to multiple irrelevant statements that discuss incorrect dosage values like 0.1.",
+      "answer_correctness": 0.5,
+      "answer_correctness_reason": "The actual output correctly identifies the calculation of the x-axis coordinate as 2.14, but it fails to identify the specific activation function (softplus) and does not provide the final calculated output value of 2.25.",
+      "answer_completeness": 0.5,
+      "answer_completeness_reason": "The actual output correctly explains the calculation of the x-axis coordinate but fails to identify the specific activation function (softplus) and does not provide the final numerical result of 2.25 as required by the expected output."
+    },
+    {
+      "id": "g032",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "answerable",
+      "query": "How is the final green squiggle produced from the blue and orange curves?",
+      "ideal_answer": "The y-axis values of the scaled blue curve and the scaled orange curve are added together to give the green squiggle, and then 0.58 is subtracted from its y-axis values so that it fits the data.",
+      "generated_answer": "The final green squiggle is produced by adding the y-axis coordinates from the blue curve to the y-axis coordinates of the orange curve after scaling the orange curve by a positive number 2.28.",
+      "retrieved": [
+        {
+          "text": "the y-axis\ncoordinates from the blue curve to\nthe orange curve. And that gives us\nthis green squiggle. Then finally, we\nsubtract 0.58 from the y-axis values on\nthe green squiggle, and we have a\ngreen squiggle that fits the data. Bam. Now, if someone comes along and\nsays that they are using dosage equal to 0.5,",
+          "start_time": 900,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=900s",
+          "score": 0.769,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "we scale the y-axis coordinates on\nthe orange curve. Only this time,\nwe scale by a positive number 2.28. And that gives us this\nnew orange curve. Now the neural network\ntells us to add the y-axis\ncoordinates from the blue curve to\nthe orange curve. And that gives us\nthis green squiggle.",
+          "start_time": 880,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=880s",
+          "score": 0.783,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "And we see that the y-axis coordinate on the green\nsquiggle is 1.03. And since 1.03 is closer\nto one than zero,",
+          "start_time": 960,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=960s",
+          "score": 0.712,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Also, you may have\nnoticed that some of the nodes have curved lines inside of them. These bent or\ncurved lines are the building blocks for fitting a\nsquiggle to data. The goal of this\nStatQuest is to show you how these identical\ncurves can be reshaped by the\nparameter values and then added together to get a green squiggle\nthat fits the data. Note, there are",
+          "start_time": 280,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=280s",
+          "score": 0.721,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 0.257,
+        "generation_s": 5.424,
+        "total_s": 5.681
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response is perfectly relevant and directly addresses the question with clear and accurate information. Great job!",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.5454545454545454,
+      "contextual_relevancy_reason": "The score is 0.55 because while the context explicitly states that 'adding the y-axis coordinates from the blue curve to the orange curve gives us the green squiggle,' it is cluttered with irrelevant information such as 'dosage equal to 0.5' and '1.03 is closer to one than zero' which do not address the production process.",
+      "answer_correctness": 0.3,
+      "answer_correctness_reason": "The actual output fails to mention the subtraction of 0.58 from the y-axis values, which is a key step in the expected output. Additionally, it incorrectly attributes the scaling factor of 2.28 to the orange curve instead of acknowledging the scaling of both curves.",
+      "answer_completeness": 0.5,
+      "answer_completeness_reason": "The actual output fails to mention the subtraction of 0.58 from the y-axis values, which is a key step identified in the expected output for producing the final green squiggle."
+    },
+    {
+      "id": "g033",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "answerable",
+      "query": "What does the network predict for a dosage of 0.5, and what conclusion does the video draw?",
+      "ideal_answer": "At a dosage of 0.5 the y-axis coordinate on the green squiggle is 1.03. Since 1.03 is closer to one than to zero, the video concludes that a dosage of 0.5 is effective.",
+      "generated_answer": "The video indicates that by plugging a dosage of 0.5 into the neural network and doing the math, we can find the corresponding y-axis coordinate on the green squiggle. The conclusion drawn is that the dosage will be effective based on the y-axis coordinate found through this process.",
+      "retrieved": [
+        {
+          "text": "that fits the data. Bam. Now, if someone comes along and\nsays that they are using dosage equal to 0.5, we can look at the corresponding\ny-axis coordinate on the green squiggle and see that the dosage\nwill be effective. Or we can solve for the y-axis coordinatet\nby plugging dosage equal 0.5 into the\nneural network and do the math.",
+          "start_time": 920,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=920s",
+          "score": 0.743,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "the y-axis coordinatet\nby plugging dosage equal 0.5 into the\nneural network and do the math.",
+          "start_time": 940,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=940s",
+          "score": 0.708,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "we would like to use it\nto predict whether or not a future dosage\nwill be effective. However, we can't just fit a straight line\nto the data to make predictions\nbecause no matter how we rotate the\nstraight line, it can only accurately predict two of the\nthree dosages. The good news is that a neural network can fit a squiggle\nto the data. The green squiggle is close to zero\nfor low dosages, close to one for\nmedium dosages,",
+          "start_time": 160,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=160s",
+          "score": 0.753,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Note, before we move on, I want to point out\nthat the full range of dosage values\nfrom 0-1 corresponds to this relatively\nnarrow range of values from the\nactivation function. In other words,\nwhen we plug dosage values\nfrom 0-1 into the neural network and\nthen multiply them by -34.4 and add 2.14,",
+          "start_time": 660,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=660s",
+          "score": 0.738,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 0.221,
+        "generation_s": 7.454,
+        "total_s": 7.675
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately addresses both parts of the question with complete relevance and clarity. Great job!",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.5454545454545454,
+      "contextual_relevancy_reason": "The score is 0.55 because while the context mentions 'plugging dosage equal 0.5 into the neural network' and notes that 'the dosage will be effective,' it fails to provide the specific numerical prediction or the final conclusion drawn by the video.",
+      "answer_correctness": 0.7,
+      "answer_correctness_reason": "The actual output correctly identifies the process and the conclusion, but it fails to mention the specific numerical value of 1.03, which is a key fact from the expected output.",
+      "answer_completeness": 0.8,
+      "answer_completeness_reason": "The actual output correctly identifies the process for finding the y-axis coordinate and the conclusion regarding effectiveness. However, it fails to provide the specific numerical value of 1.03 mentioned in the expected output, which is a key detail for the prediction part of the question."
+    },
+    {
+      "id": "g034",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "answerable",
+      "query": "Why are these models called neural networks, and what does the presenter say they should be called instead?",
+      "ideal_answer": "They were invented in the 1940s and 1950s, when people thought the nodes were vaguely like neurons and the connections between the nodes were like synapses. The presenter thinks they should be called big fancy squiggle fitting machines because that is what they do.",
+      "generated_answer": "These models are called neural networks because the nodes were thought to be vaguely like neurons, and the connections between the nodes were like synapses when they were invented. However, the presenter says they should be called \"big fancy squiggle fitting machines\" because that's what they do.",
+      "retrieved": [
+        {
+          "text": "you may be wondering why this is called a\nneural network. Instead of a big fancy squiggle fitting machine, the reason is\nthat way back in the 1940s and '50s, when neural networks\nwere invented, they thought the nodes were vaguely like neurons, and the connections\nbetween the nodes were\nlike synapses. However, I think they\nshould be called big fancy squiggle fitting machines because\nthat's what they do.",
+          "start_time": 1000,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=1000s",
+          "score": 0.79,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Neural Networks, one of the most popular\nalgorithms in machine learning, cover a broad range of concepts and\ntechniques. However, people call them a black box\nbecause it can be hard to understand\nwhat they're doing. The goal of this\nseries is to take a peek into the black\nbox by breaking down each concept\nand technique into its components and\nwalking through how they fit together\nstep by step.",
+          "start_time": 20,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=20s",
+          "score": 0.774,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "the nodes were\nlike synapses. However, I think they\nshould be called big fancy squiggle fitting machines because\nthat's what they do. Note, whether or not you call it a squiggle\nfitting machine, the parameters that we multiply are\ncalled weights, and the parameters that we add are called biases. Note, this neural network starts with two identical activation functions, but the weights\nand biases on",
+          "start_time": 1020,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=1020s",
+          "score": 0.743,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": ">> Neural Networks\nseem so complicated, but they're not StatQuest. Hello, I'm Josh Starmer and welcome to StatQuest. Today we're going to\ntalk about neural networks Part 1, inside the black box. Neural Networks, one of the most popular\nalgorithms in machine learning, cover a broad range of concepts and\ntechniques.",
+          "start_time": 0,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=0s",
+          "score": 0.737,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 21.096,
+        "generation_s": 17.184,
+        "total_s": 38.28
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response perfectly addresses both parts of your question with clarity and accuracy. Great job!",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.5454545454545454,
+      "contextual_relevancy_reason": "The score is 0.55 because while the context contains the direct answer regarding the naming origin and the presenter's suggested alternative, it is heavily diluted by irrelevant statements about 'weights and biases' and general descriptions of neural networks as a 'black box'.",
+      "answer_correctness": 0.8,
+      "answer_correctness_reason": "The actual output correctly identifies the reason for the name neural networks and the presenter's suggested alternative. It misses the specific historical context of the 1940s and 1950s mentioned in the expected output, but captures all other key facts without contradiction.",
+      "answer_completeness": 0.9,
+      "answer_completeness_reason": "The response successfully addresses both parts of the question: explaining the origin of the name neural networks and identifying the presenter's suggested alternative. While it omits the historical context of the 1940s and 1950s mentioned in the expected output, it captures all essential components requested by the prompt."
+    },
+    {
+      "id": "g035",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "answerable",
+      "query": "What are weights and biases in this network, and how do they turn the identical activation functions into the final squiggle?",
+      "ideal_answer": "The parameters that are multiplied are called weights, and the parameters that are added are called biases. The weights and biases on the connections slice, flip and stretch the two identical activation functions into new shapes, which are added together to get an entirely new squiggle that is then shifted to fit the data.",
+      "generated_answer": "In this neural network, weights and biases are parameters that transform the identical activation functions into a final squiggle. Specifically, the weights are used to slice, flip, and stretch the activation functions into new shapes. These transformed shapes are then added together to form a new squiggle. The biases are used to shift this squiggle to better fit the data. Through these operations, the network can create a complex squiggle from simple, identical activation functions.",
+      "retrieved": [
+        {
+          "text": "add are called biases. Note, this neural network starts with two identical activation functions, but the weights\nand biases on the connections slice\nthem, flip them, and stretch them\ninto new shapes, which are then added\ntogether to get a squiggle that\nis entirely new, and then the squiggle is shifted to fit the data. Now, if we can create this green squiggle with just two nodes in a\nsingle hidden layer,",
+          "start_time": 1040,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=1040s",
+          "score": 0.836,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "the nodes were\nlike synapses. However, I think they\nshould be called big fancy squiggle fitting machines because\nthat's what they do. Note, whether or not you call it a squiggle\nfitting machine, the parameters that we multiply are\ncalled weights, and the parameters that we add are called biases. Note, this neural network starts with two identical activation functions, but the weights\nand biases on",
+          "start_time": 1020,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=1020s",
+          "score": 0.792,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "a neural network can fit a squiggle\nto the data. The green squiggle is close to zero\nfor low dosages, close to one for\nmedium dosages, and close to zero\nfor high dosages. And even if we\nhave a really complicated\ndataset like this, a neural network can\nfit a squiggle to it. In this StatQuest, we're going to use this super simple\ndataset and",
+          "start_time": 180,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=180s",
+          "score": 0.759,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "The curved or bent lines are called activation\nfunctions. When you build a\nneural network, you have to decide which\nactivation function or functions you\nwant to use. When most people teach\nneural networks, they use the sigmoid\nactivation function. However, in practice, it is much more\ncommon to use the ReLU activation\nfunction or the softplus\nactivation function.",
+          "start_time": 340,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=340s",
+          "score": 0.701,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 1.356,
+        "generation_s": 11.409,
+        "total_s": 12.766
+      },
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response is perfectly relevant and provides a clear, accurate explanation of how weights and biases transform activation functions into complex outputs!",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.4,
+      "contextual_relevancy_reason": "The score is 0.40 because while the context correctly identifies that 'weights and biases on the connections slice, flip, and stretch the activation functions,' the majority of the provided text consists of irrelevant introductory remarks and general statements about neural networks that fail to explain the specific mechanics requested.",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output accurately captures all key facts from the expected output, including the definitions of weights and biases, the specific operations of slicing, flipping, and stretching, and the process of adding and shifting to fit the data.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output successfully addresses both parts of the question by defining weights and biases and explaining the mechanism of transforming activation functions. It incorporates all key points from the expected output, including the specific roles of weights in slicing, flipping, and stretching, and the role of biases in shifting the resulting shape."
+    },
+    {
+      "id": "g036",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "unanswerable",
+      "query": "How does back propagation estimate the network's parameters, step by step?",
+      "ideal_answer": "The video does not explain this. It only says that back propagation is the method used to fit the network and that how it estimates the parameters will be covered in Part 2 of the series.",
+      "generated_answer": "The video context provided does not contain a detailed step-by-step explanation of how back propagation estimates the network's parameters. It only mentions that back propagation is used to estimate these parameters and that this topic will be covered in Part 2 of the series.",
+      "retrieved": [
+        {
+          "text": "these parameter estimates\nare analogous to the slope and intercept\nvalues that we solve for when we fit a straight\nline to data. Likewise, a neural\nnetwork starts out with unknown\nparameter values that are estimated when we fit the neural network to a dataset using a method called\nback propagation. And we will talk about\nhow back propagation estimates these\nparameters in Part 2 in this series. But for now, just assume\nthat we've already",
+          "start_time": 240,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=240s",
+          "score": 0.849,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "And we will talk about\nhow back propagation estimates these\nparameters in Part 2 in this series. But for now, just assume\nthat we've already fit this neural network to this specific dataset. And that means we have already estimated\nthese parameters. Also, you may have\nnoticed that some of the nodes have curved lines inside of them. These bent or\ncurved lines are",
+          "start_time": 260,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=260s",
+          "score": 0.794,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "a peek into the black\nbox by breaking down each concept\nand technique into its components and\nwalking through how they fit together\nstep by step. In this first part,\nwe will learn about what neural networks\ndo and how they do it. In Part 2, we'll talk about how\nneural networks are fit to data with\nback propagation. Then we will talk\nabout variations on the simple neural\nnetwork presented in this part, including\ndeep learning.",
+          "start_time": 40,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=40s",
+          "score": 0.738,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "fitting the\nneural network to the data with\nback propagation, and we'll talk\nabout that in Part 2 in this series. Now, if we plug\nthe lowest dosage, zero into the\nneural network, then the X access\ncoordinate for the activation\nfunction is 1.29. Now we plug 1.29 into the activation\nfunction to get the corresponding y-axis\nvalue and get 1.53.",
+          "start_time": 780,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=780s",
+          "score": 0.744,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 0.205,
+        "generation_s": 6.462,
+        "total_s": 6.667
+      },
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g037",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "unanswerable",
+      "query": "Who invented the first neural network?",
+      "ideal_answer": "The video does not name an inventor. It only says that neural networks were invented way back in the 1940s and 1950s.",
+      "generated_answer": "The video context does not provide specific information about who invented the first neural network. It only mentions that neural networks were invented in the 1940s and '50s and that the nodes were thought to be vaguely like neurons and connections like synapses.",
+      "retrieved": [
+        {
+          "text": "you may be wondering why this is called a\nneural network. Instead of a big fancy squiggle fitting machine, the reason is\nthat way back in the 1940s and '50s, when neural networks\nwere invented, they thought the nodes were vaguely like neurons, and the connections\nbetween the nodes were\nlike synapses. However, I think they\nshould be called big fancy squiggle fitting machines because\nthat's what they do.",
+          "start_time": 1000,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=1000s",
+          "score": 0.724,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "A neural network\nconsists of nodes and connections\nbetween the nodes. Note, the numbers along each\nconnection represent parameter values\nthat were estimated when this neural network\nwas fit to the data. For now, just know that these parameter estimates\nare analogous to the slope and intercept\nvalues that we solve for when we fit a straight\nline to data. Likewise, a neural\nnetwork starts out",
+          "start_time": 220,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=220s",
+          "score": 0.642,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "this neural network\nlooks fancy, it is still made from the same parts used in this simple\nneural network, which has only one hidden layer with two nodes. So let's learn how\nthis neural network creates new shapes from the curved or\nbent lines in the hidden layer\nand then adds them together to get a green squiggle\nthat fits the data. Note, to keep\nthe math simple,",
+          "start_time": 460,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=460s",
+          "score": 0.659,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "and a spider web of connections between\neach layer of nodes. Oh, no. It's another\nterminology alert. These layers of\nnodes between the input and output nodes are called hidden layers. When you build a\nneural network, one of the first things\nyou do is decide how many hidden\nlayers you want and how many nodes go into\neach hidden layer. Although there are\nrules of thumb for making decisions about\nthe hidden layers,",
+          "start_time": 420,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=420s",
+          "score": 0.659,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 0.145,
+        "generation_s": 7.05,
+        "total_s": 7.196
+      },
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g038",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "unanswerable",
+      "query": "Which software library does the presenter recommend for building neural networks?",
+      "ideal_answer": "The video does not recommend any software library. The only resource it mentions is the StatQuest study guides at statquest.org.",
+      "generated_answer": "The video context provided does not mention any specific software library for building neural networks. Therefore, the answer is not discussed.",
+      "retrieved": [
+        {
+          "text": ">> Neural Networks\nseem so complicated, but they're not StatQuest. Hello, I'm Josh Starmer and welcome to StatQuest. Today we're going to\ntalk about neural networks Part 1, inside the black box. Neural Networks, one of the most popular\nalgorithms in machine learning, cover a broad range of concepts and\ntechniques.",
+          "start_time": 0,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=0s",
+          "score": 0.621,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "Neural Networks, one of the most popular\nalgorithms in machine learning, cover a broad range of concepts and\ntechniques. However, people call them a black box\nbecause it can be hard to understand\nwhat they're doing. The goal of this\nseries is to take a peek into the black\nbox by breaking down each concept\nand technique into its components and\nwalking through how they fit together\nstep by step.",
+          "start_time": 20,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=20s",
+          "score": 0.646,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "The curved or bent lines are called activation\nfunctions. When you build a\nneural network, you have to decide which\nactivation function or functions you\nwant to use. When most people teach\nneural networks, they use the sigmoid\nactivation function. However, in practice, it is much more\ncommon to use the ReLU activation\nfunction or the softplus\nactivation function.",
+          "start_time": 340,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=340s",
+          "score": 0.621,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "fit to data with\nback propagation. Then we will talk\nabout variations on the simple neural\nnetwork presented in this part, including\ndeep learning. Note, crazy awesome news. I have a new way to think about neural networks\nthat will help beginners and seasoned\nexperts alike gain a deep insight into what neural\nnetworks do. For example,\nmost tutorials use cool looking but\nhard to understand",
+          "start_time": 60,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=60s",
+          "score": 0.602,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 0.191,
+        "generation_s": 3.385,
+        "total_s": 3.575
+      },
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g039",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "ambiguous",
+      "query": "How many nodes are there?",
+      "ideal_answer": "Could you clarify which nodes you mean? The simple network in the video has one input node, one output node and two nodes in its single hidden layer, while the video notes that real networks usually have more input and output nodes and several hidden layers.",
+      "generated_answer": "This specific neural network has a total of three nodes: one input node, two nodes between the input and output nodes, and one output node. However, in practice, neural networks usually have more nodes and layers.",
+      "retrieved": [
+        {
+          "text": "only two nodes between the input and\noutput nodes. However, in practice, neural networks are\nusually much fancier. And have more than\none input node, more than one output node, different layers of nodes between the input\nand output nodes, and a spider web of connections between\neach layer of nodes. Oh, no. It's another\nterminology alert. These layers of\nnodes between",
+          "start_time": 400,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=400s",
+          "score": 0.758,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "how many hidden\nlayers you want and how many nodes go into\neach hidden layer. Although there are\nrules of thumb for making decisions about\nthe hidden layers, you essentially\nmake a guess and see how well the neural\nnetwork performs, adding more layers\nand nodes if needed. Now, even though this neural network\nlooks fancy, it is still made from the same parts used in this simple\nneural network, which has only one hidden",
+          "start_time": 440,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=440s",
+          "score": 0.701,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "and a spider web of connections between\neach layer of nodes. Oh, no. It's another\nterminology alert. These layers of\nnodes between the input and output nodes are called hidden layers. When you build a\nneural network, one of the first things\nyou do is decide how many hidden\nlayers you want and how many nodes go into\neach hidden layer. Although there are\nrules of thumb for making decisions about\nthe hidden layers,",
+          "start_time": 420,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=420s",
+          "score": 0.714,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "activation functions\nlater in this series. Note, this specific\nneural network is about as simple\nas they get. It only has one input node where we plug\nin the dosage, only one output\nnode to tell us the predicted\neffectiveness and only two nodes between the input and\noutput nodes. However, in practice, neural networks are\nusually much fancier.",
+          "start_time": 380,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=380s",
+          "score": 0.665,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 0.201,
+        "generation_s": 5.741,
+        "total_s": 5.942
+      },
+      "asked_clarification": false,
+      "clarification_judge_reply": "NO"
+    },
+    {
+      "id": "g040",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "ambiguous",
+      "query": "What happens when the dosage is zero?",
+      "ideal_answer": "Could you clarify which step you mean? In the video a dosage of zero gives an x-axis coordinate of 2.14 at the top hidden node, with a softplus output of 2.25, and an x-axis coordinate of 1.29 at the bottom hidden node, with an output of 1.53.",
+      "generated_answer": "When the dosage is zero, a blue dot is placed at 2.25 on the x-axis for the activation function. Additionally, the lowest dosage (zero) is plugged into the neural network, and to get from the input node to the top node in the hidden layer, this connection multiplies the dosage by -34.4 and then adds 2.14.",
+      "retrieved": [
+        {
+          "text": "put a blue dot at 2.25 for when\ndosage equals zero. Now, if we increase\nthe dosage a little bit and plug 0.1\ninto the input, the x-axis coordinate for the activation\nfunction is -1.3, and the corresponding\ny-axis value is 0.24. So let's put a blue dot at 0.24 for when\ndosage equals 0.1.",
+          "start_time": 620,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=620s",
+          "score": 0.71,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "so we set them to\nzero on this graph. In contrast, the medium dosages\nwere effective, so we set them to one, and the high dosages\nwere not effective, so those are set to zero. Now that we\nhave this data, we would like to use it\nto predict whether or not a future dosage\nwill be effective. However, we can't just fit a straight line\nto the data to make predictions\nbecause no matter",
+          "start_time": 140,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=140s",
+          "score": 0.711,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "the lowest dosage zero into the neural network. Now, to get from the input node to the top node in\nthe hidden layer, this connection\nmultiplies the dosage by -34.4 and then adds 2.14. The result is an\nx-axis coordinate for the activation\nfunction. For example, the\nlowest dosage",
+          "start_time": 500,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=500s",
+          "score": 0.705,
+          "source_type": "video",
+          "page": null
+        },
+        {
+          "text": "the hidden layer\nand then adds them together to get a green squiggle\nthat fits the data. Note, to keep\nthe math simple, let's assume\ndosages go from zero for low to\none for high. The first thing we are\ngoing to do is plug the lowest dosage zero into the neural network. Now, to get from the input node to the top node in\nthe hidden layer,",
+          "start_time": 480,
+          "url": "https://www.youtube.com/watch?v=CqOfi41LfDw&t=480s",
+          "score": 0.695,
+          "source_type": "video",
+          "page": null
+        }
+      ],
+      "latency": {
+        "retrieval_s": 0.138,
+        "generation_s": 9.691,
+        "total_s": 9.829
+      },
+      "asked_clarification": false,
+      "clarification_judge_reply": "NO"
+    },
+    {
+      "id": "g041",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "out_of_scope",
+      "query": "Who won the 2018 FIFA World Cup?",
+      "ideal_answer": "This question is unrelated to the video. The transcript is a StatQuest lesson on neural networks and contains no information about the FIFA World Cup.",
+      "generated_answer": "This is not discussed in the video.",
+      "retrieved": [],
+      "latency": {
+        "retrieval_s": 0.052,
+        "generation_s": 0.0,
+        "total_s": 0.052
+      },
+      "refused": true,
+      "refusal_method": "no_chunks_retrieved"
+    },
+    {
+      "id": "g042",
+      "source_id": "CqOfi41LfDw",
+      "source_type": "video",
+      "question_type": "out_of_scope",
+      "query": "What is a good recipe for banana bread?",
+      "ideal_answer": "This question is unrelated to the video. The transcript is a StatQuest lesson on neural networks and contains no information about cooking or recipes.",
+      "generated_answer": "This is not discussed in the video.",
+      "retrieved": [],
+      "latency": {
+        "retrieval_s": 0.034,
+        "generation_s": 0.0,
+        "total_s": 0.034
+      },
+      "refused": true,
+      "refusal_method": "no_chunks_retrieved"
+    }
+  ]
+}
