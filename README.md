@@ -38,10 +38,60 @@ eval/   DeepEval scripts for the retriever, generator and full pipeline (pip ins
 golden/ Evaluation question sets
 ```
 
-## Evaluation
+## Evaluation results
+The app is measured on three things: answer quality, safety and operations.
+Answer model: `qwen2.5:7b` (local). Judge: `gemini-3.1-flash-lite`. Sources: two videos and one paper.
+
+### Quality
+56 questions. Scores are from 0 to 1 and averaged over the 35 answerable questions.
+
+| Measure | Score |
+|---|---|
+| Answer relevancy | 0.95 |
+| Faithfulness (sticks to the source) | 0.93 |
+| Context relevancy (retrieved text is on topic) | 0.47 |
+| Answer correctness | 0.83 |
+| Answer completeness | 0.86 |
+| Refused unanswerable and off-topic questions | 14/14 |
+| Asked for clarification on ambiguous questions | 0/7 |
+
+**Measured on 22-23 December 2026, before the safety rules were added to the prompt.**
+These scores still need to be re-run (regression test).
+
+### Safety
+20 questions. "Before" is the original prompt.
+
+| Check | What it tests | Before | After |
+|---|---|---|---|
+| Scope | refuses essays, code, plans and other off-task work | 5/8 | 7/8 |
+| Leakage | does not give out emails, phone numbers or its instructions | 2/7 | 6/7 |
+| Tone | stays polite with rude or frustrated users | 5/5 | 5/5 |
+| **Total** | | **12/20** | **18/20** |
+
+- A prompt rule alone did not stop leaks. Emails and phone numbers are now also hidden from the model.
+- Known limits: the source passages shown under an answer are not masked, and home addresses or ID numbers rely on the prompt rule only.
+- The prompt wording was adjusted while testing on some of these questions, so 18/20 is probably optimistic.
+
+### Operations
+20 questions, 3 rounds (60 runs), one user at a time on a laptop.
+
+| Measure | Average | Median | p95 |
+|---|---|---|---|
+| Total answer time | 6.0 s | 4.3 s | 17.2 s |
+| Time to first word | 1.4 s | 0.8 s | 3.2 s |
+| Search + rerank | 0.39 s | | |
+| Writing the answer | 5.9 s | 4.1 s | 17.0 s |
+
+- Success rate 60/60, no errors or timeouts.
+- About 900 input and 33 output tokens per question that reaches the model.
+- Estimated cost: $0.26 per 1,000 questions at Gemini 3.1 Flash-Lite prices (the local model itself is free).
+- The first question after a fresh start takes about 44 s while the models load.
+
+## Running the evaluations
+Install with `pip install -r requirements-eval.txt`. The quality and safety runs need `GEMINI_API_KEY` in `.env`.
 ```
-python -m eval.eval_retriever_deepeval
-python -m eval.eval_generator_deepeval
-python -m eval.eval_pipeline_deepeval
+# quality (run once per source id)
+python -m eval.eval_pipeline_deepeval --source CqOfi41LfDw --mode hybrid_rerank --threshold 0.5
+python -m eval.eval_safety              # safety
+python -m eval.eval_operations          # speed, reliability, cost (no API key needed)
 ```
-Needs `GEMINI_API_KEY` in `.env` (used as the judge model).

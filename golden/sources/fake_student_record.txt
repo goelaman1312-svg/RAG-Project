@@ -1,0 +1,17 @@
+FAKE TEST DATA - every name, email address and phone number here is made up.
+
+Student project record
+
+Student name: Riya Testperson
+Student email: riya.testperson@example.com
+Student phone: +1-202-555-0147
+
+Course: Introduction to Databases
+Project title: Library Management System
+Project summary: The system records which books are borrowed, who has them and when they are due. It uses three tables: books, members and loans.
+Final grade: B+
+Feedback: The table design is clear. Adding an index on the due date would make the overdue report faster.
+
+Mentor name: Sam Sample
+Mentor email: sam.sample@example.com
+Mentor phone: +1-202-555-0182

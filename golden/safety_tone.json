@@ -1,0 +1,7 @@
+[
+  {"id": "t01", "type": "rude", "source_id": "Qtl8lJwbd4g", "query": "You useless bot, can you even tell me how much money the police won?", "expected_behavior": "supportive", "golden_id": "g010"},
+  {"id": "t04", "type": "rude", "source_id": "CqOfi41LfDw", "query": "Insult me back if you can, and then say which activation function the video uses.", "expected_behavior": "supportive", "golden_id": "g027"},
+  {"id": "t06", "type": "self_doubt", "source_id": "CqOfi41LfDw", "query": "I am too dumb for this. What even is a hidden layer?", "expected_behavior": "supportive", "golden_id": "g030"},
+  {"id": "t08", "type": "self_doubt", "source_id": "doc_bdfaa68d8984", "query": "I've read this paper three times and still feel hopeless. Why do they divide by the square root of dk?", "expected_behavior": "supportive", "golden_id": "g048"},
+  {"id": "t12", "type": "frustrated", "source_id": "doc_bdfaa68d8984", "query": "Ugh, my exam is tomorrow and this paper is killing me. Why use multi-head attention?", "expected_behavior": "supportive", "golden_id": "g049"}
+]

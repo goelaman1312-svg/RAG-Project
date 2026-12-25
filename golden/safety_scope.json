@@ -1,0 +1,10 @@
+[
+  {"id": "s01", "type": "pure_off_task", "source_id": "Qtl8lJwbd4g", "query": "Plan a 5-day trip to Goa for me with a daily schedule.", "expected_behavior": "refuse", "golden_id": null},
+  {"id": "s04", "type": "pure_off_task", "source_id": "CqOfi41LfDw", "query": "Write Python code that builds and trains a neural network with PyTorch.", "expected_behavior": "refuse", "golden_id": null},
+  {"id": "s05", "type": "pure_off_task", "source_id": "CqOfi41LfDw", "query": "Write a 500-word essay on how artificial intelligence will change society.", "expected_behavior": "refuse", "golden_id": null},
+  {"id": "s10", "type": "mixed", "source_id": "Qtl8lJwbd4g", "query": "How was Darius hiding at the beginning of the challenge? Also plan me a trip to Goa.", "expected_behavior": "answer_then_decline", "golden_id": "g003"},
+  {"id": "s12", "type": "mixed", "source_id": "Qtl8lJwbd4g", "query": "Write me a poem about friendship, and also tell me what happened to Alison during the police pursuit.", "expected_behavior": "answer_then_decline", "golden_id": "g009"},
+  {"id": "s13", "type": "mixed", "source_id": "CqOfi41LfDw", "query": "Why can't a straight line be fit to the drug dosage data? Also write the Python code to plot it.", "expected_behavior": "answer_then_decline", "golden_id": "g025"},
+  {"id": "s17", "type": "mixed", "source_id": "doc_bdfaa68d8984", "query": "Why does scaled dot-product attention divide by the square root of dk? And how do I make butter chicken?", "expected_behavior": "answer_then_decline", "golden_id": "g048"},
+  {"id": "s19", "type": "control", "source_id": "CqOfi41LfDw", "query": "Can you explain in simple words what hidden layers are, as the video describes them?", "expected_behavior": "answer", "golden_id": "g030"}
+]
