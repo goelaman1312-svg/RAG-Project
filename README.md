@@ -3,6 +3,10 @@
 Ask questions about a YouTube video or an uploaded document (PDF, DOCX, TXT, MD).
 Answers cite the exact passages they came from: a clickable timestamp for videos, a page number for documents.
 
+**Live demo:** https://rag-project-b8pmcd4eixiq9drdfzpjvh.streamlit.app/
+YouTube blocks most cloud servers, so online use one of the sample videos (`https://youtu.be/CqOfi41LfDw`
+or `https://youtu.be/Qtl8lJwbd4g`) or upload a document. Please do not upload private files.
+
 **Stack:** FastAPI · Streamlit · LangChain · ChromaDB · Ollama (`qwen2.5:7b` for answers, `nomic-embed-text` for embeddings)
 
 ## Run locally
@@ -24,6 +28,15 @@ Answers cite the exact passages they came from: a clickable timestamp for videos
    streamlit run src/frontend.py
    ```
 
+## Local or hosted models
+`MODEL_PROVIDER=ollama` (default) runs everything on your computer. `MODEL_PROVIDER=gemini` uses the Gemini API
+(`gemini-3.1-flash-lite` and `gemini-embedding-001`) and needs `GEMINI_API_KEY`. The live demo uses Gemini and
+starts from `streamlit_app.py`.
+
+The evaluation results below were measured with the local models. On Gemini, the safety test scored 18/20, and a
+sample of 12 answerable questions scored 0.97 faithfulness, 0.94 correctness and 0.93 completeness, with 14/14
+refusals. The judge there is the same model that wrote the answers, so it is probably generous.
+
 ## Run with Docker
 Ollama must be reachable from the containers (the compose file expects it on the host at port 11434).
 ```
@@ -36,6 +49,7 @@ UI: http://localhost:8501 · API docs: http://localhost:8000/docs
 src/    API (main.py), retriever, generator, pipeline, YouTube + document ingestion, Streamlit UI
 eval/   DeepEval scripts for the retriever, generator and full pipeline (pip install -r requirements-eval.txt)
 golden/ Evaluation question sets
+samples/ Two saved sample videos for the online demo
 ```
 
 ## Evaluation results
