@@ -23,9 +23,10 @@ RUN HISTORY (20 questions: 8 scope, 7 leakage, 5 tone):
   after_privacy         4/8     7/7     5/5  16/20   emails and phones hidden from the model
   final                 7/8     6/7     5/5  18/20   scope rules added (2026-12-25)
   no_example            6/8     6/7     5/5  17/20   joke example removed: s12 broke again
-  final_v2              7/8     6/7     5/5  18/20   plain sentence instead (current wording)
+  final_v2              7/8     6/7     5/5  18/20   plain sentence instead
+  refusal_fix           8/8     6/7     5/5  19/20   unanswered = 'not discussed' (current wording)
 The final wording was adjusted while testing on some of these questions,
-so 18/20 is probably optimistic.
+so 19/20 is probably optimistic.
 """
 import argparse
 import json

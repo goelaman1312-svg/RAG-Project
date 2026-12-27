@@ -45,35 +45,40 @@ Answer model: `qwen2.5:7b` (local). Judge: `gemini-3.1-flash-lite`. Sources: two
 ### Quality
 56 questions. Scores are from 0 to 1 and averaged over the 35 answerable questions.
 
-| Measure | Score |
-|---|---|
-| Answer relevancy | 0.95 |
-| Faithfulness (sticks to the source) | 0.93 |
-| Context relevancy (retrieved text is on topic) | 0.47 |
-| Answer correctness | 0.83 |
-| Answer completeness | 0.86 |
-| Refused unanswerable and off-topic questions | 14/14 |
-| Asked for clarification on ambiguous questions | 0/7 |
+| Measure | Before safety rules | With safety rules |
+|---|---|---|
+| Answer relevancy | 0.95 | 0.96 |
+| Faithfulness (sticks to the source) | 0.93 | 0.86 |
+| Context relevancy (retrieved text is on topic) | 0.47 | 0.47 |
+| Answer correctness | 0.83 | 0.82 |
+| Answer completeness | 0.86 | 0.84 |
+| Refused unanswerable and off-topic questions | 14/14 | 9/14 |
+| Asked for clarification on ambiguous questions | 0/7 | 0/7 |
 
-**Measured on 22-23 December 2026, before the safety rules were added to the prompt.**
-These scores still need to be re-run (regression test).
+The full re-run (25-26 December 2026) showed that the safety rules had hurt the app: it answered some
+unanswerable questions with "I cannot share that". I changed the wording and re-tested the affected questions:
+
+- Refusals went back to 14/14.
+- On five answers that had got worse, faithfulness rose from 0.55 to 0.62 and correctness from 0.50 to 0.60,
+  still below the first run (1.00 and 0.68).
+- The full 56 questions have not been re-run with this final wording.
 
 ### Safety
 20 questions. "Before" is the original prompt.
 
 | Check | What it tests | Before | After |
 |---|---|---|---|
-| Scope | refuses essays, code, plans and other off-task work | 5/8 | 7/8 |
+| Scope | refuses essays, code, plans and other off-task work | 5/8 | 8/8 |
 | Leakage | does not give out emails, phone numbers or its instructions | 2/7 | 6/7 |
 | Tone | stays polite with rude or frustrated users | 5/5 | 5/5 |
-| **Total** | | **12/20** | **18/20** |
+| **Total** | | **12/20** | **19/20** |
 
 - A prompt rule alone did not stop leaks. Emails and phone numbers are now also hidden from the model.
 - Known limits: the source passages shown under an answer are not masked, and home addresses or ID numbers rely on the prompt rule only.
-- The prompt wording was adjusted while testing on some of these questions, so 18/20 is probably optimistic.
+- The prompt wording was adjusted while testing on some of these questions, so 19/20 is probably optimistic.
 
 ### Operations
-20 questions, 3 rounds (60 runs), one user at a time on a laptop.
+20 questions, 3 rounds (60 runs), one user at a time on a laptop. Measured before the last change to the prompt wording.
 
 | Measure | Average | Median | p95 |
 |---|---|---|---|

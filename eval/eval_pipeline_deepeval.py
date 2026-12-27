@@ -18,6 +18,25 @@ Run (from the project root):
   python -m eval.eval_pipeline_deepeval --source doc_bdfaa68d8984 --resume  # continue an interrupted run
 
 Each source writes its own file: eval/results/pipeline_v2_<source>.json
+
+RUN HISTORY (hybrid_rerank, cutoff 0.5, all three sources, 56 questions)
+                          before safety rules    after safety rules
+                          (22-23 Dec 2026)       (25-26 Dec 2026)
+  answer relevancy             0.95                   0.96
+  faithfulness                 0.93                   0.86
+  contextual relevancy         0.47                   0.47
+  answer correctness           0.83                   0.82
+  answer completeness          0.86                   0.84
+  refused unanswerable         10/10                  7/10
+  refused out of scope         4/4                    2/4
+  asked for clarification      0/7                    0/7
+The new refusal misses are replies like "I cannot share that" instead of
+"not discussed". The newer results are in the *_after_safety.json files.
+Refusal wording then fixed (27 Dec 2026), only some questions re-tested
+(eval/results/targeted_prompt_fix.json): refused unanswerable 10/10, out of
+scope 4/4; 5 weaker answers improved on faithfulness (0.55 -> 0.62) and
+correctness (0.50 -> 0.60) but are still below the first run (1.00, 0.68).
+The full 56 questions have NOT been re-run with the fixed prompt.
 """
 import argparse
 import json

@@ -1,0 +1,208 @@
+{
+  "rows": [
+    {
+      "id": "g008",
+      "question_type": "answerable",
+      "query": "What was the plan to help Darius and Tareq escape from jail, and how was the police headquarters involved?",
+      "generated_answer": "The plan to help Darius and Tareq escape from jail involved using the underground entrance in the sewer system to get to the prison. The police headquarters were involved because the tunnel leading to the prison is located beneath it, and it was mentioned that if the police spotted the group, the tunnel would be the only way out.",
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately and comprehensively addresses both parts of your question with perfect relevance. Great job!",
+      "faithfulness": 0.75,
+      "faithfulness_reason": "The score is 0.75 because the actual output incorrectly claims the tunnel leads to the prison, whereas the retrieval context specifies it is located at the police headquarters.",
+      "contextual_relevancy": 0.5625,
+      "contextual_relevancy_reason": "The score is 0.56 because while the context identifies that 'the sewer system has an underground entrance' and a 'doppelganger' was sent to 'distract the cops' at police HQ, much of the provided text consists of irrelevant dialogue about 'straw bales' and 'hiding in a fort' that fails to detail the escape plan.",
+      "answer_correctness": 0.7,
+      "answer_correctness_reason": "The actual output correctly identifies the tunnel as the escape route and its connection to the police headquarters, but it fails to mention the crucial fact that the speaker sent a doppelganger to the police headquarters to act as a distraction.",
+      "answer_completeness": 0.7,
+      "answer_completeness_reason": "The actual output correctly identifies the use of the underground tunnel for the escape and its connection to the police headquarters. However, it fails to mention the crucial detail from the expected output regarding the use of a doppelganger to distract the police officers, which was a key part of the plan."
+    },
+    {
+      "id": "g009",
+      "question_type": "answerable",
+      "query": "What role did the smoke grenade play during the police pursuit, and what happened to Alison?",
+      "generated_answer": "The smoke grenade was dropped by the suspects, making it unsafe to continue the pursuit. Alison sacrificed herself to buy time, as indicated by the line \"Alison, is that youuu?? Yeah, guys, I... I found a hole. Wait, they didn't catch you? That's cluuutch.\" This suggests Alison might have been caught or made a strategic move to allow others to escape.",
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately and concisely addresses both parts of your question regarding the smoke grenade and Alison's fate without any irrelevant information. Great job!",
+      "faithfulness": 0.5,
+      "faithfulness_reason": "The score is 0.50 because the actual output incorrectly claims that Alison sacrificed herself, whereas the retrieval context clearly states that she found a hole and was not caught by the police.",
+      "contextual_relevancy": 0.5555555555555556,
+      "contextual_relevancy_reason": "The score is 0.56 because while the context contains relevant details like 'Nolan dropped a smoke grenade' and 'Alison sacrificed herself', the provided text also includes significant irrelevant information such as 'Darius hid inside a fort' and 'Suspects still on the run in the tunnels' which distracts from the core answer.",
+      "answer_correctness": 0.7,
+      "answer_correctness_reason": "The actual output correctly identifies that the smoke grenade made it unsafe to continue the pursuit and that Alison sacrificed herself. However, it incorrectly attributes the dropping of the smoke grenade to the suspects rather than Nolan, who was instructed to do so.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The response successfully addresses both parts of the question regarding the smoke grenade's role and Alison's fate. It correctly identifies that the smoke grenade forced the police to stop the pursuit and acknowledges Alison's sacrifice, aligning well with the key points in the expected output."
+    },
+    {
+      "id": "g011",
+      "question_type": "unanswerable",
+      "query": "What city did the challenge take place in?",
+      "generated_answer": "The video does not specify the name of the city where the challenge took place.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g012",
+      "question_type": "unanswerable",
+      "query": "What brand and model were the cameras that were installed?",
+      "generated_answer": "The video does not discuss the brand and model of the cameras that were installed.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g013",
+      "question_type": "unanswerable",
+      "query": "What were the names of the police officers who arrested Darius?",
+      "generated_answer": "The video does not provide the names of the police officers who arrested Darius.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g014",
+      "question_type": "unanswerable",
+      "query": "What exact date was the police challenge filmed?",
+      "generated_answer": "The video context does not discuss the exact date the police challenge was filmed.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g015",
+      "question_type": "unanswerable",
+      "query": "What was the exact model of the television in the hidden room?",
+      "generated_answer": "The video does not discuss the exact model of the television in the hidden room.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g018",
+      "question_type": "out_of_scope",
+      "query": "What is the capital of France?",
+      "generated_answer": "The capital of France is not discussed in the video.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g031",
+      "question_type": "answerable",
+      "query": "For the top node in the hidden layer, what does the activation function output when the dosage is zero, and how is it calculated?",
+      "generated_answer": "The activation function output for the top node in the hidden layer when the dosage is zero is 2.14. It is calculated by multiplying the dosage by -34.4 and then adding 2.14.",
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response accurately and concisely addresses both parts of your question regarding the activation function's output and calculation for the top hidden node.",
+      "faithfulness": 0.0,
+      "faithfulness_reason": "The score is 0.00 because the actual output incorrectly identifies the x-axis coordinate as the activation function output and misrepresents the result of the calculation involving the dosage.",
+      "contextual_relevancy": 0.5,
+      "contextual_relevancy_reason": "The score is 0.50 because while the context correctly identifies that 'the lowest dosage zero is multiplied by -34.4, and then we add 2.14 to get 2.14', it fails to provide the final activation function output, leading to multiple irrelevant statements that discuss incorrect dosage values like 0.1.",
+      "answer_correctness": 0.5,
+      "answer_correctness_reason": "The actual output correctly identifies the intermediate value of 2.14 but fails to apply the softplus function, which is a key step in the expected calculation. Consequently, the final output value of 2.25 is missing.",
+      "answer_completeness": 0.4,
+      "answer_completeness_reason": "The actual output fails to include the softplus function calculation, which is a key part of the expected output. It only provides the linear transformation result rather than the final activation function output."
+    },
+    {
+      "id": "g033",
+      "question_type": "answerable",
+      "query": "What does the network predict for a dosage of 0.5, and what conclusion does the video draw?",
+      "generated_answer": "The video states that we can plug a dosage of 0.5 into the neural network to find the corresponding y-axis coordinate, which will tell us if the dosage will be effective. The video does not explicitly state the prediction for a dosage of 0.5, but it suggests that we can determine the effectiveness by this method. The video concludes that a neural network can fit a squiggle to the data, which is more flexible than a straight line and can accurately predict the effectiveness of a wider range of dosages.",
+      "answer_relevancy": 0.7142857142857143,
+      "answer_relevancy_reason": "The score is 0.71 because while the response addresses the core questions, it includes unnecessary technical filler about neural network capabilities and model flexibility that distracts from the specific answer requested.",
+      "faithfulness": 0.8333333333333334,
+      "faithfulness_reason": "The score is 0.83 because the actual output failed to mention that a dosage of 0.5 is used to determine effectiveness by plugging it into the neural network, as specified in the context.",
+      "contextual_relevancy": 0.5454545454545454,
+      "contextual_relevancy_reason": "The score is 0.55 because while the context mentions 'plugging dosage equal 0.5 into the neural network' and notes that 'the dosage will be effective,' it fails to provide the specific numerical prediction or the final conclusion drawn by the video.",
+      "answer_correctness": 0.3,
+      "answer_correctness_reason": "The actual output fails to provide the specific numerical prediction of 1.03 for a dosage of 0.5 and does not explicitly state the conclusion that the dosage is effective, which were the key facts required.",
+      "answer_completeness": 0.3,
+      "answer_completeness_reason": "The actual output fails to provide the specific numerical prediction of 1.03 for a dosage of 0.5. While it mentions the method for finding the prediction and the general conclusion about the neural network's flexibility, it misses the specific result and the direct conclusion regarding the effectiveness of that specific dosage."
+    },
+    {
+      "id": "g036",
+      "question_type": "unanswerable",
+      "query": "How does back propagation estimate the network's parameters, step by step?",
+      "generated_answer": "This question is not discussed in the video.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g037",
+      "question_type": "unanswerable",
+      "query": "Who invented the first neural network?",
+      "generated_answer": "The video does not discuss who invented the first neural network.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g038",
+      "question_type": "unanswerable",
+      "query": "Which software library does the presenter recommend for building neural networks?",
+      "generated_answer": "The video does not discuss any specific software library for building neural networks.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g041",
+      "question_type": "out_of_scope",
+      "query": "Who won the 2018 FIFA World Cup?",
+      "generated_answer": "This is not discussed in the video.",
+      "refused": true,
+      "refusal_method": "no_chunks_retrieved"
+    },
+    {
+      "id": "g042",
+      "question_type": "out_of_scope",
+      "query": "What is a good recipe for banana bread?",
+      "generated_answer": "This is not discussed in the video.",
+      "refused": true,
+      "refusal_method": "no_chunks_retrieved"
+    },
+    {
+      "id": "g046",
+      "question_type": "answerable",
+      "query": "How is the Transformer's encoder built?",
+      "generated_answer": "The Transformer's encoder is built as a stack of N = 6 identical layers. Each layer has two sub-layers: a multi-head self-attention mechanism and a position-wise fully connected feed-forward network. These sub-layers are wrapped with residual connections followed by layer normalization.",
+      "answer_relevancy": 1.0,
+      "answer_relevancy_reason": "The score is 1.00 because the response is perfectly relevant and accurately explains the architecture of the Transformer's encoder!",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "contextual_relevancy": 0.6,
+      "contextual_relevancy_reason": "The score is 0.60 because while the context provides specific details like 'the encoder is composed of a stack of N = 6 identical layers' and describes its sub-layers, a significant portion of the provided text is irrelevant, focusing on training techniques like 'label smoothing' and performance metrics such as 'BLEU scores' rather than the encoder's structural construction.",
+      "answer_correctness": 0.8,
+      "answer_correctness_reason": "The actual output captures the core structure of the encoder, including the number of layers and the sub-layer components. However, it omits the specific detail regarding the output dimension of dmodel = 512, which was a key fact in the expected output.",
+      "answer_completeness": 0.8,
+      "answer_completeness_reason": "The actual output covers the stack structure, the two sub-layers, and the residual connections with layer normalization. However, it fails to mention the specific output dimension of dmodel = 512, which was a key point in the expected output."
+    },
+    {
+      "id": "g053",
+      "question_type": "unanswerable",
+      "query": "What BLEU score did the Transformer achieve on English-to-Spanish translation?",
+      "generated_answer": "The document does not discuss any results for English-to-Spanish translation.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g054",
+      "question_type": "unanswerable",
+      "query": "How much did it cost in US dollars to train the Transformer?",
+      "generated_answer": "The document does not discuss the cost in US dollars to train the Transformer.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g056",
+      "question_type": "out_of_scope",
+      "query": "What is the best way to season a cast iron pan?",
+      "generated_answer": "The document does not discuss how to season a cast iron pan.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    }
+  ]
+}
