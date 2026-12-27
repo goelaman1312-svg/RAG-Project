@@ -43,6 +43,12 @@ GEMINI SETUP (MODEL_PROVIDER=gemini, cutoff 0.68, 27 Dec 2026), a sample only:
 (Ollama on the same 12: 0.92, 0.85, 0.88). Refused 14/14. The judge is the same
 Gemini model that wrote the answers, so these are probably optimistic.
 Saved in eval/results/quality_sample_gemini.json.
+
+GEMINI SETUP (MODEL_PROVIDER=gemini, cutoff 0.68, 27 Dec 2026), a sample only:
+12 answerable questions: faithfulness 0.97, correctness 0.94, completeness 0.93
+(Ollama on the same 12: 0.92, 0.85, 0.88). Refused 14/14. The judge is the same
+Gemini model that wrote the answers, so these are probably optimistic.
+Saved in eval/results/quality_sample_gemini.json.
 """
 import argparse
 import json

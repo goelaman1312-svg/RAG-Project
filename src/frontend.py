@@ -220,6 +220,10 @@ with st.sidebar:
                 else:
                     st.error(f"({resp.status_code}) {api_error(resp)}")
 
+    # Set only by the online version (streamlit_app.py)
+    if os.getenv("DEMO_NOTE"):
+        st.info(os.getenv("DEMO_NOTE"))
+
     # Library of everything added this session
     if st.session_state.sources:
         st.markdown('<div class="label">Your sources</div>', unsafe_allow_html=True)
