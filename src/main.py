@@ -123,7 +123,7 @@ def chat_stream(payload: ChatRequest):
 
         try:
             for chunk in llm.stream(build_prompt(payload.question, sources)):
-                yield json.dumps({"type": "token", "data": chunk.content}) + "\n"
+                yield json.dumps({"type": "token", "data": chunk.text}) + "\n"
         except Exception:
             yield json.dumps({"type": "token", "data": "\n\n⚠️ The model stopped responding. Please try again."}) + "\n"
 

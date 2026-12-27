@@ -1,9 +1,9 @@
 from typing import List, Dict, Any, Optional
 from src.config import (
-    OLLAMA_BASE_URL, RETRIEVAL_MODE, RETRIEVAL_K, RETRIEVAL_THRESHOLD,
+    MODEL_PROVIDER, RETRIEVAL_MODE, RETRIEVAL_K, RETRIEVAL_THRESHOLD,
     RERANKER_MODEL, RERANK_CANDIDATES,
 )
-from langchain_ollama import OllamaEmbeddings
+from src.models import make_embeddings
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 import re
@@ -14,11 +14,12 @@ from rank_bm25 import BM25Okapi
 
 
 DB_DIR = str(Path(__file__).resolve().parent.parent / "chroma_store")
-COLLECTION = "youtube_chunks"
+# Each provider gets its own collection: their embeddings cannot be mixed.
+COLLECTION = "youtube_chunks" if MODEL_PROVIDER == "ollama" else f"youtube_chunks_{MODEL_PROVIDER}"
 
 _store = None
 
-embeddings = OllamaEmbeddings(model="nomic-embed-text", base_url=OLLAMA_BASE_URL)
+embeddings = make_embeddings()
 
 
 def get_store() -> Chroma:

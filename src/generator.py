@@ -1,18 +1,13 @@
 import re
 from typing import List, Dict, Any
 
-from langchain_ollama import ChatOllama
+from src.config import ANSWER_MODEL
+from src.models import make_llm
 
-from src.config import OLLAMA_BASE_URL, LLM_MODEL
-
-GENERATOR_MODEL = LLM_MODEL
+GENERATOR_MODEL = ANSWER_MODEL
 TEMPERATURE = 0.2
 
-llm = ChatOllama(
-    model=GENERATOR_MODEL,
-    base_url=OLLAMA_BASE_URL,
-    temperature=TEMPERATURE,
-)
+llm = make_llm(TEMPERATURE)
 
 
 def _label(s: Dict[str, Any]) -> str:
@@ -98,4 +93,4 @@ def build_prompt(question: str, sources: List[Dict[str, Any]]) -> str:
 def generate_answer(question: str, sources: List[Dict[str, Any]]) -> str:
     """Needs only a question and context chunks. The retriever is not involved."""
     response = llm.invoke(build_prompt(question, sources))
-    return response.content
+    return response.text

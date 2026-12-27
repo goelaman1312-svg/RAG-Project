@@ -37,6 +37,12 @@ Refusal wording then fixed (27 Dec 2026), only some questions re-tested
 scope 4/4; 5 weaker answers improved on faithfulness (0.55 -> 0.62) and
 correctness (0.50 -> 0.60) but are still below the first run (1.00, 0.68).
 The full 56 questions have NOT been re-run with the fixed prompt.
+
+GEMINI SETUP (MODEL_PROVIDER=gemini, cutoff 0.68, 27 Dec 2026), a sample only:
+12 answerable questions: faithfulness 0.97, correctness 0.94, completeness 0.93
+(Ollama on the same 12: 0.92, 0.85, 0.88). Refused 14/14. The judge is the same
+Gemini model that wrote the answers, so these are probably optimistic.
+Saved in eval/results/quality_sample_gemini.json.
 """
 import argparse
 import json

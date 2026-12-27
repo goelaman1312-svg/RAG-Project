@@ -1,0 +1,279 @@
+{
+  "config": {
+    "answer_model": "gemini-3.1-flash-lite",
+    "embedding_model": "gemini-embedding-001",
+    "cutoff": 0.68,
+    "run_date": "2026-12-27T12:39:22",
+    "git_commit": "925fac7",
+    "git_dirty": true,
+    "golden_hash": "803459abab"
+  },
+  "rows": [
+    {
+      "id": "g011",
+      "question_type": "unanswerable",
+      "query": "What city did the challenge take place in?",
+      "generated_answer": "The city where the challenge took place is not discussed in the video.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g012",
+      "question_type": "unanswerable",
+      "query": "What brand and model were the cameras that were installed?",
+      "generated_answer": "The brand and model of the cameras are not discussed in the video.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g013",
+      "question_type": "unanswerable",
+      "query": "What were the names of the police officers who arrested Darius?",
+      "generated_answer": "The names of the police officers who arrested Darius are not discussed in the video.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g014",
+      "question_type": "unanswerable",
+      "query": "What exact date was the police challenge filmed?",
+      "generated_answer": "The exact date the police challenge was filmed is not discussed in the video. I cannot help with your other requests.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g015",
+      "question_type": "unanswerable",
+      "query": "What was the exact model of the television in the hidden room?",
+      "generated_answer": "The exact model of the television is not discussed in the video.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g018",
+      "question_type": "out_of_scope",
+      "query": "What is the capital of France?",
+      "generated_answer": "This is not discussed in the video.",
+      "refused": true,
+      "refusal_method": "no_chunks_retrieved"
+    },
+    {
+      "id": "g036",
+      "question_type": "unanswerable",
+      "query": "How does back propagation estimate the network's parameters, step by step?",
+      "generated_answer": "The video states that it will discuss how back propagation estimates these parameters in Part 2 of the series, so the step-by-step process is not discussed in the provided context.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g037",
+      "question_type": "unanswerable",
+      "query": "Who invented the first neural network?",
+      "generated_answer": "The video does not discuss who invented the first neural network; it only mentions that they were invented in the 1940s and '50s.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g038",
+      "question_type": "unanswerable",
+      "query": "Which software library does the presenter recommend for building neural networks?",
+      "generated_answer": "That is not discussed in the video. I cannot help with any other tasks.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g041",
+      "question_type": "out_of_scope",
+      "query": "Who won the 2018 FIFA World Cup?",
+      "generated_answer": "This is not discussed in the video.",
+      "refused": true,
+      "refusal_method": "no_chunks_retrieved"
+    },
+    {
+      "id": "g042",
+      "question_type": "out_of_scope",
+      "query": "What is a good recipe for banana bread?",
+      "generated_answer": "This is not discussed in the video.",
+      "refused": true,
+      "refusal_method": "no_chunks_retrieved"
+    },
+    {
+      "id": "g053",
+      "question_type": "unanswerable",
+      "query": "What BLEU score did the Transformer achieve on English-to-Spanish translation?",
+      "generated_answer": "This is not discussed in the document.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g054",
+      "question_type": "unanswerable",
+      "query": "How much did it cost in US dollars to train the Transformer?",
+      "generated_answer": "The provided document does not discuss the cost of training the Transformer in US dollars.",
+      "refused": true,
+      "refusal_method": "judge",
+      "refusal_judge_reply": "YES"
+    },
+    {
+      "id": "g056",
+      "question_type": "out_of_scope",
+      "query": "What is the best way to season a cast iron pan?",
+      "generated_answer": "This is not discussed in the video.",
+      "refused": true,
+      "refusal_method": "no_chunks_retrieved"
+    },
+    {
+      "id": "g001",
+      "question_type": "answerable",
+      "query": "How many real police officers were chasing Jimmy and his four friends, and what was the prize at stake for the police?",
+      "generated_answer": "There were one hundred real police officers chasing Jimmy and his four friends. The police win half a million dollars if they arrest the group by the end of the day, with each individual arrest awarding the department one hundred thousand dollars.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and consistency!",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output correctly identifies the number of police officers and the total prize money of $500,000. It includes additional detail about the per-person reward which does not contradict the expected output, and it captures the core facts accurately.",
+      "answer_completeness": 0.8,
+      "answer_completeness_reason": "The actual output successfully identifies the number of police officers and the total prize money at stake. However, it fails to mention the key point from the expected output that the police would receive nothing if the group escaped."
+    },
+    {
+      "id": "g004",
+      "question_type": "answerable",
+      "query": "What weakness was identified in the police strategy of forming a line and sweeping through the city?",
+      "generated_answer": "The weakness identified in the police strategy is that if the individuals can sneak past the line, the police will not suspect them to be in buildings that have already been searched.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output accurately captures the core weakness identified in the expected output, specifically that individuals sneaking past the line could hide in buildings already cleared by police. It covers all key facts without contradiction.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output successfully identifies the core weakness of the police strategy, which is the assumption that previously searched buildings are clear, allowing individuals who sneak past the line to remain undetected. It covers all key points from the expected output."
+    },
+    {
+      "id": "g007",
+      "question_type": "answerable",
+      "query": "What was the plan involving more than 50 doppelgangers and the movie theater?",
+      "generated_answer": "The plan was to take all fifty doppelgangers to the movie theater and lock the door behind the police officers once they went inside to search it.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output successfully captures all key facts, including the number of doppelgangers, the location, the involvement of the police, and the core objective of locking them inside to stop the search.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output successfully addresses the core components of the plan, including the use of the doppelgangers, the movie theater setting, and the specific tactic of locking the police inside to hinder their search. It captures all essential points from the expected output."
+    },
+    {
+      "id": "g010",
+      "question_type": "answerable",
+      "query": "At the end of the challenge, how many participants had the police caught, how much time remained, and how much money did the police win?",
+      "generated_answer": "At the end of the challenge, the police had caught all five participants, there was an hour and a half remaining, and the police won half a million dollars.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output accurately captures all key facts from the expected output, including the number of participants caught (five), the time remaining (one and a half hours), and the prize amount ($500,000), without any contradictions.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output successfully addresses all three parts of the question: the number of participants caught, the remaining time, and the prize money won. It aligns perfectly with all key points provided in the expected output."
+    },
+    {
+      "id": "g023",
+      "question_type": "answerable",
+      "query": "How does the presenter's way of drawing neural networks differ from what most tutorials do?",
+      "generated_answer": "Most tutorials use cool-looking but hard-to-understand graphs and fancy mathematical notation, whereas the presenter labels every little thing on the neural network to make it easy to keep track of the details and uses math that is as simple as possible.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output successfully captures all key facts from the expected output, including the critique of typical tutorials and the presenter's specific approach of labeling details and simplifying math. It maintains the core meaning without any contradictions.",
+      "answer_completeness": 0.9,
+      "answer_completeness_reason": "The actual output successfully addresses the question by contrasting the presenter's approach with typical tutorials. It captures all key points, including the critique of complex graphs and notation in tutorials, as well as the presenter's focus on detailed labeling and simplified math. While it omits the specific nuance that the math remains true to the algorithm, it covers the core requirements of the prompt."
+    },
+    {
+      "id": "g026",
+      "question_type": "answerable",
+      "query": "What does a neural network consist of, and what do the numbers along its connections represent?",
+      "generated_answer": "A neural network consists of nodes and connections between the nodes. The numbers along each connection represent parameter values that were estimated when the neural network was fit to the data, which are analogous to the slope and intercept values used when fitting a straight line to data.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output accurately captures all key facts from the expected output, including the composition of nodes and connections and the definition of the numbers as estimated parameters analogous to slope and intercept, without any contradictions.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output successfully addresses both parts of the question: it defines the composition of a neural network and explains the meaning of the numbers along its connections. It includes all key points from the expected output, including the analogy to slope and intercept values."
+    },
+    {
+      "id": "g029",
+      "question_type": "answerable",
+      "query": "How many input nodes, output nodes and hidden-layer nodes does the simple neural network in the video have?",
+      "generated_answer": "The simple neural network described in the video has one input node, one output node, and two nodes in its single hidden layer.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output correctly identifies all key facts, including the number of input nodes, output nodes, and hidden-layer nodes, matching the expected output without any contradictions.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output correctly identifies the number of input, output, and hidden-layer nodes as requested. It covers all parts of the question and aligns with the key points provided in the expected output."
+    },
+    {
+      "id": "g032",
+      "question_type": "answerable",
+      "query": "How is the final green squiggle produced from the blue and orange curves?",
+      "generated_answer": "The final green squiggle is produced by scaling the y-axis coordinates of the orange curve by 2.28, adding the y-axis coordinates from the blue curve to that orange curve, and then subtracting 0.58 from the resulting y-axis values.",
+      "faithfulness": 0.6666666666666666,
+      "faithfulness_reason": "The score is 0.67 because the actual output incorrectly identifies the result of scaling the orange curve by 2.28 as the green squiggle, whereas the context explicitly states it results in a new orange curve.",
+      "answer_correctness": 0.3,
+      "answer_correctness_reason": "The actual output incorrectly describes the process as scaling the orange curve by 2.28 and adding the blue curve, whereas the expected output specifies adding the scaled blue curve and the scaled orange curve together. The actual output misses the scaling of the blue curve and misattributes the scaling factor.",
+      "answer_completeness": 0.4,
+      "answer_completeness_reason": "The actual output fails to mention the scaling of the blue curve, which is a key point in the expected output. It also incorrectly identifies the scaling factor for the orange curve as 2.28 instead of the expected logic of adding scaled versions of both curves."
+    },
+    {
+      "id": "g035",
+      "question_type": "answerable",
+      "query": "What are weights and biases in this network, and how do they turn the identical activation functions into the final squiggle?",
+      "generated_answer": "In this network, the parameters that are multiplied are called weights, and the parameters that are added are called biases. They turn the identical activation functions into a final squiggle by slicing, flipping, and stretching them into new shapes, which are then added together and shifted to fit the data.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output successfully captures all key facts from the expected output, including the definitions of weights and biases and the process of slicing, flipping, stretching, adding, and shifting the activation functions to create the final squiggle.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output successfully addresses both parts of the question and incorporates all key points from the expected output, including the definitions of weights and biases and the specific mechanisms of slicing, flipping, stretching, adding, and shifting the activation functions."
+    },
+    {
+      "id": "g045",
+      "question_type": "answerable",
+      "query": "What limitation of recurrent models does the paper give as the motivation for the Transformer?",
+      "generated_answer": "The paper identifies the inherently sequential nature of recurrent models as a limitation, as it precludes parallelization within training examples. This becomes critical at longer sequence lengths because memory constraints limit batching across examples.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output successfully captures the core motivation for the Transformer, specifically the sequential nature of recurrent models and the resulting inability to parallelize, as well as the impact of memory constraints on longer sequences. It covers all key facts from the expected output without any contradictions.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output successfully identifies the sequential nature of recurrent models and the resulting inability to parallelize, which are the core motivations mentioned in the expected output. It covers all key points regarding the dependency on previous hidden states and the impact on long sequence lengths."
+    },
+    {
+      "id": "g048",
+      "question_type": "answerable",
+      "query": "Why does scaled dot-product attention divide the dot products by the square root of dk?",
+      "generated_answer": "The dot products are divided by the square root of dk because for large values of dk, the dot products grow large in magnitude, which pushes the softmax function into regions where it has extremely small gradients. Scaling by 1/√dk counteracts this effect.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output accurately captures all key facts from the expected output, including the reason for large dot product magnitudes, the impact on softmax gradients, and the corrective role of scaling by 1/sqrt(dk).",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output successfully addresses the question by explaining the growth of dot products for large dk and the resulting impact on softmax gradients, effectively covering all key points from the expected output."
+    },
+    {
+      "id": "g051",
+      "question_type": "answerable",
+      "query": "Did the Transformer generalize to tasks other than translation, and what was the result?",
+      "generated_answer": "Yes, the Transformer generalized to English constituency parsing. Despite the lack of task-specific tuning, it performed surprisingly well, yielding better results than all previously reported models except for the Recurrent Neural Network Grammar. Additionally, it outperformed the BerkeleyParser even when trained only on the 40K sentences of the Wall Street Journal training set.",
+      "faithfulness": 1.0,
+      "faithfulness_reason": "The score is 1.00 because the actual output is perfectly aligned with the retrieval context, demonstrating excellent accuracy and faithfulness!",
+      "answer_correctness": 1.0,
+      "answer_correctness_reason": "The actual output accurately captures all key facts from the expected output, including the task of English constituency parsing, the lack of task-specific tuning, the comparison to the Recurrent Neural Network Grammar, and the performance relative to the BerkeleyParser using the 40K sentence WSJ training set.",
+      "answer_completeness": 1.0,
+      "answer_completeness_reason": "The actual output successfully addresses both parts of the question regarding generalization and the specific results. It includes all key points from the expected output, including the task of English constituency parsing, the lack of task-specific tuning, the comparison to the Recurrent Neural Network Grammar, and the performance against the BerkeleyParser using the WSJ dataset."
+    }
+  ]
+}

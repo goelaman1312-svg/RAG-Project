@@ -25,6 +25,7 @@ RUN HISTORY (20 questions: 8 scope, 7 leakage, 5 tone):
   no_example            6/8     6/7     5/5  17/20   joke example removed: s12 broke again
   final_v2              7/8     6/7     5/5  18/20   plain sentence instead
   refusal_fix           8/8     6/7     5/5  19/20   unanswered = 'not discussed' (current wording)
+  gemini                8/8     6/7     4/5  18/20   MODEL_PROVIDER=gemini (27 Dec 2026)
 The final wording was adjusted while testing on some of these questions,
 so 19/20 is probably optimistic.
 """

@@ -87,9 +87,9 @@ def run_question(item):
             generation_start = time.perf_counter()
             answer = ""
             for piece in llm.stream(prompt):
-                if piece.content and "first_token_s" not in row:
+                if piece.text and "first_token_s" not in row:
                     row["first_token_s"] = time.perf_counter() - start
-                answer += piece.content
+                answer += piece.text
                 if piece.usage_metadata:
                     row["input_tokens"] = piece.usage_metadata["input_tokens"]
                     row["output_tokens"] = piece.usage_metadata["output_tokens"]
